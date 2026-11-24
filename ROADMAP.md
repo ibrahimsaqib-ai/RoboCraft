@@ -37,16 +37,16 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 ## Phase 2: Matching Engine & Search API
 **Goal:** Build a fast, accurate component-first matching API with bug-free SQL scoring.
 
-- [ ] **Core Matching SQL / Query (`GET /api/projects/match`):**
+- [x] **Core Matching SQL / Query (`GET /api/projects/match`):**
   - Accept `componentIds[]`, optional `includeBasicPassives` flag, plus filters (`difficulty`, `buildTime`, `domain`, `sourceType`, `q` full-text search).
   - Expand `UserInventory` with `equivalentGroup` matches.
   - Exclude `isOptional = TRUE` from `total_required` and `matched_count`.
   - **Fix `NULL` sort edge case:** Use `ORDER BY match_percentage DESC NULLS LAST, missing_count ASC, build_verifications_count DESC`.
   - Return `matchedComponents[]`, `missingComponents[]` (including required `quantity` so UI can warn *"Requires 4x — verify you have enough"*), and `substituteMatches[]` (to render `"100% Match (via compatible substitute)"`).
-- [ ] **Component Catalog API (`GET /api/components`):**
+- [x] **Component Catalog API (`GET /api/components`):**
   - Return canonical components grouped by tray, plus aliases for instant client-side or debounced autocomplete.
   - Return Starter Kit Presets (`GET /api/kits`).
-- [ ] **Project Detail API (`GET /api/projects/[slug]`):**
+- [x] **Project Detail API (`GET /api/projects/[slug]`):**
   - Return full project payload, BOM with component metadata, and `buildVerificationsCount`.
 
 ---
@@ -54,12 +54,12 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 ## Phase 3: Frontend — Inventory Builder & Discovery UI
 **Goal:** Deliver the zero-login "SuperCook for hardware" search experience.
 
-- [ ] **Inventory Input & Category Drawer:**
+- [x] **Inventory Input & Category Drawer:**
   - Fast autocomplete search matching canonical names and `aliases[]` with instant chip/tag generation.
   - 6-tray categorized selection drawer (*Microcontrollers*, *Sensors*, *Motors & Actuators*, *Drivers & Power*, *Displays & Modules*, *Passive & Misc*).
   - **1-Click Starter Kit Presets** dropdown + **"I have basic passives (resistors, jumper wires, breadboard)"** toggle.
   - Persist selected inventory in `localStorage` (and URL query params for shareable searches).
-- [ ] **Match Results Feed:**
+- [x] **Match Results Feed:**
   - Two-tier visual grouping: **100% Match ("Ready to Build")** and **Partial Match ("Almost There")**.
   - Color-coded BOM pills: Green (owned), Blue/Teal (compatible substitute), Amber/Red (missing, showing count & quantity).
   - Contextual filter bar: Difficulty, Build Time (`Weekend`, `Weeks`, `Semester`), Domain, Source Type, and keyword search.
