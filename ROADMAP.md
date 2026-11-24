@@ -19,15 +19,15 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 ## Phase 1: Complete Data Model & Seed Data
 **Goal:** Finalize a complete PostgreSQL schema (resolving spec gaps) and seed the Day-1 catalog.
 
-- [ ] **Complete Prisma Schema:**
+- [x] **Complete Prisma Schema:**
   - `User`: Add unique `username` (required for `/user/[username]` portfolio routes) alongside `id`, `email`, `name`, `avatarUrl`, `role` (`STUDENT`, `MODERATOR`, `ADMIN`), `githubUrl`.
   - `Component`: `id`, `name`, `slug`, `category` (align `ComponentCategory` enum with the 6 UI trays or map `DRIVER` + `POWER` cleanly in UI), `aliases[]`, `equivalentGroup`, `isCommonPassive` (boolean, for optional "Basic Workbench" toggle).
   - `Project`: Full fields for both `CURATED` and `COMMUNITY` types — `id`, `title`, `slug`, `summary`, `coverImageUrl`, `difficulty`, `buildTime`, `domain`, `sourceType`, `status` (`PENDING`, `APPROVED`, `REJECTED`), `externalUrl` (for curated), `markdownGuide` (for native), `pinoutTable` (JSON), `schematicUrl`, `githubUrl`, `youtubeUrl`, `cadUrl`, `tags[]`, `rejectionReason`.
   - `ProjectComponent`: `id`, `projectId`, `componentId`, `quantity`, `isOptional`, `notes` (unique on `[projectId, componentId]`).
   - `BuildVerification` & `Bookmark`: Unique per `[userId, projectId]`.
   - `ComponentRequest`: Track user-submitted missing part requests (`id`, `userId`, `name`, `category`, `notes`, `status`).
-- [ ] **Database Migrations:** Run initial Prisma migration and verify indexes on `Project(status)`, `Component(equivalentGroup)`, and `ProjectComponent(projectId, componentId)`.
-- [ ] **Seed Script (`prisma/seed.ts`):**
+- [ ] **Database Migrations:** Run initial Prisma migration and verify indexes on `Project(status)`, `Component(equivalentGroup)`, and `ProjectComponent(projectId, componentId)`. *(Requires `.env` with Supabase `DATABASE_URL` & `DIRECT_URL`)*
+- [x] **Seed Script (`prisma/seed.ts`):**
   - Seed canonical components across all 6 trays with `aliases[]` and conservative `equivalentGroup` mappings (avoiding unsafe 3.3V/5V or shield-incompatible groupings).
   - Seed **Starter Kit Presets** (e.g., *Arduino Uno Starter Kit*, *ESP32 IoT Kit*) so students can populate 20+ parts in one click.
   - Seed **40–60 curated starter projects** across Autonomous Robotics, IoT & Sensor Networks, and Home Automation & Security.

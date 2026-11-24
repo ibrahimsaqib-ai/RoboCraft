@@ -7,3 +7,193 @@ datasource db {
 generator client {
   provider = "prisma-client-js"
 }
+
+enum Role {
+  STUDENT
+  MODERATOR
+  ADMIN
+}
+
+enum ComponentCategory {
+  MCU
+  SENSOR
+  ACTUATOR
+  DRIVER
+  DISPLAY
+  POWER
+  MISC
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum BuildTime {
+  WEEKEND
+  WEEKS
+  SEMESTER
+}
+
+enum ProjectDomain {
+  ROBOTICS
+  IOT
+  HOME_AUTOMATION
+  COMPUTER_VISION
+  SENSOR_SYSTEMS
+  WEARABLES
+}
+
+enum SourceType {
+  CURATED
+  COMMUNITY
+}
+
+enum ProjectStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id                String              @id @default(uuid())
+  email             String              @unique
+  username          String              @unique
+  name              String?
+  avatarUrl         String?
+  role              Role                @default(STUDENT)
+  githubUrl         String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  projects          Project[]           @relation("AuthorProjects")
+  verifications     BuildVerification[]
+  bookmarks         Bookmark[]
+  componentRequests ComponentRequest[]
+}
+
+model Component {
+  id              String                @id @default(uuid())
+  name            String
+  slug            String                @unique
+  category        ComponentCategory
+  aliases         String[]              @default([])
+  equivalentGroup String?
+  isCommonPassive Boolean               @default(false)
+  createdAt       DateTime              @default(now())
+  projects        ProjectComponent[]
+  kitItems        StarterKitComponent[]
+
+  @@index([category])
+  @@index([equivalentGroup])
+}
+
+model StarterKit {
+  id          String                @id @default(uuid())
+  name        String
+  slug        String                @unique
+  description String
+  items       StarterKitComponent[]
+  createdAt   DateTime              @default(now())
+}
+
+model StarterKitComponent {
+  id          String     @id @default(uuid())
+  kitId       String
+  componentId String
+  kit         StarterKit @relation(fields: [kitId], references: [id], onDelete: Cascade)
+  component   Component  @relation(fields: [componentId], references: [id], onDelete: Cascade)
+
+  @@unique([kitId, componentId])
+}
+
+model Project {
+  id              String              @id @default(uuid())
+  title           String
+  slug            String              @unique
+  summary         String
+  coverImageUrl   String?
+  difficulty      Difficulty
+  buildTime       BuildTime
+  domain          ProjectDomain
+  sourceType      SourceType
+  status          ProjectStatus       @default(PENDING)
+  sourceSite      String?
+  externalUrl     String?
+  markdownGuide   String?
+  pinoutTable     Json?
+  schematicUrl    String?
+  githubUrl       String?
+  youtubeUrl      String?
+  cadUrl          String?
+  tags            String[]            @default([])
+  rejectionReason String?
+  authorId        String?
+  author          User?               @relation("AuthorProjects", fields: [authorId], references: [id], onDelete: SetNull)
+  components      ProjectComponent[]
+  verifications   BuildVerification[]
+  bookmarks       Bookmark[]
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+
+  @@index([status])
+  @@index([difficulty, buildTime, domain, sourceType])
+  @@index([authorId])
+}
+
+model ProjectComponent {
+  id          String    @id @default(uuid())
+  projectId   String
+  componentId String
+  quantity    Int       @default(1)
+  isOptional  Boolean   @default(false)
+  notes       String?
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  component   Component @relation(fields: [componentId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, componentId])
+  @@index([componentId])
+}
+
+model BuildVerification {
+  id        String   @id @default(uuid())
+  userId    String
+  projectId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, projectId])
+  @@index([projectId])
+}
+
+model Bookmark {
+  id        String   @id @default(uuid())
+  userId    String
+  projectId String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, projectId])
+  @@index([userId])
+}
+
+model ComponentRequest {
+  id        String            @id @default(uuid())
+  userId    String
+  name      String
+  category  ComponentCategory
+  notes     String?
+  status    RequestStatus     @default(PENDING)
+  createdAt DateTime          @default(now())
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([status])
+}
