@@ -386,7 +386,7 @@ export async function getProjectBySlug(slug: string) {
       youtubeUrl: seed.youtubeUrl ?? null,
       cadUrl: null,
       tags: seed.tags,
-      createdAt: new Date().toISOString(),
+      createdAt: "2026-11-24T00:00:00.000Z",
       author: {
         username: "robocraft-curator",
         name: "RoboCraft Curators",

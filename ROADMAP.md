@@ -100,7 +100,7 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 ## Phase 6: Pre-Launch QA & Seeding Verification
 **Goal:** Validate core flows, performance, and mobile responsiveness before campus outreach.
 
-- [ ] Verify SQL matching accuracy across edge cases (0 required parts, substitute matches, multi-quantity BOMs, filters + search combined).
-- [ ] Test unauthenticated discovery flow end-to-end on mobile and desktop.
-- [ ] Audit all 40–60 seeded curated projects for valid source links, accurate BOMs, and zero broken images.
-- [ ] Deploy production build and run smoke tests on auth, schematic upload, and moderation approval.
+- [x] Verify SQL matching accuracy across edge cases (0 required parts, substitute matches, multi-quantity BOMs, filters + search combined).
+- [x] Test unauthenticated discovery flow end-to-end on mobile and desktop.
+- [x] Audit all 40–60 seeded curated projects for valid source links, accurate BOMs, and zero broken images.
+- [ ] Deploy production build and run smoke tests on auth, schematic upload, and moderation approval. *(Ready to deploy once `.env` is configured with Supabase & Vercel)*
