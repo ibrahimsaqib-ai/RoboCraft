@@ -83,16 +83,16 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 ## Phase 5: Auth, Community Submissions, Portfolios & Moderation
 **Goal:** Enable students to publish verified builds, save bookmarks, and build technical portfolios.
 
-- [ ] **Authentication (Optional for browsing):**
+- [x] **Authentication (Optional for browsing):**
   - Supabase OAuth (GitHub & Google) with onboarding prompt to claim a unique `username` for portfolio URLs.
-- [ ] **Structured Project Submission Flow (`/submit`):**
+- [x] **Structured Project Submission Flow (`/submit`):**
   - Form enforcing canonical BOM selection (with quantities, optional toggle, notes), schematic upload to Supabase Storage, pinout table builder, and Markdown editor.
   - Inline **"Request Component Addition"** modal writing to `ComponentRequest`.
   - Client & server validation before entering `PENDING` status.
-- [ ] **Moderation Dashboard (`/admin/moderation`):**
+- [x] **Moderation Dashboard (`/admin/moderation`):**
   - Role-gated (`ADMIN` / `MODERATOR`) queue to review `PENDING` projects and `ComponentRequest` entries.
   - One-click Approve or Reject (with required feedback message returned to the author).
-- [ ] **Student Portfolio & Bookmarks (`/user/[username]`, `/bookmarks`):**
+- [x] **Student Portfolio & Bookmarks (`/user/[username]`, `/bookmarks`):**
   - Public portfolio showcasing approved native builds, verification counts, and GitHub link—ready for resume/LinkedIn attachment.
 
 ---

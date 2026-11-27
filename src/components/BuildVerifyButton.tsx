@@ -1,37 +1,77 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 
 interface BuildVerifyButtonProps {
+  slug: string;
   initialCount: number;
 }
 
-export function BuildVerifyButton({ initialCount }: BuildVerifyButtonProps) {
-  const [count] = useState(initialCount);
-  const [notice, setNotice] = useState<string | null>(null);
+export function BuildVerifyButton({
+  slug,
+  initialCount,
+}: BuildVerifyButtonProps) {
+  const [count, setCount] = useState(initialCount);
+  const [verified, setVerified] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [needsLogin, setNeedsLogin] = useState(false);
 
-  const handleClick = () => {
-    setNotice(
-      "Sign in with GitHub or Google (Phase 5) to record your verified build."
-    );
+  const handleClick = async () => {
+    setLoading(true);
+    setNeedsLogin(false);
+    try {
+      const res = await fetch(`/api/projects/${slug}/verify`, {
+        method: "POST",
+      });
+      if (res.status === 401) {
+        setNeedsLogin(true);
+        return;
+      }
+      if (res.ok) {
+        const data = (await res.json()) as { verified: boolean; count: number };
+        setVerified(data.verified);
+        setCount(data.count);
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="flex flex-col items-end gap-1.5">
       <button
         type="button"
+        disabled={loading}
         onClick={handleClick}
-        className="inline-flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100"
+        className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors ${
+          verified
+            ? "border-emerald-600 bg-emerald-600 text-white"
+            : "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+        }`}
       >
-        <ShieldCheck className="h-4 w-4 text-emerald-600" />
-        <span>I Built This</span>
-        <span className="rounded-md bg-white px-2 py-0.5 font-mono text-xs text-emerald-700 shadow-2xs">
+        <ShieldCheck
+          className={`h-4 w-4 ${verified ? "text-white" : "text-emerald-600"}`}
+        />
+        <span>{verified ? "Verified Build" : "I Built This"}</span>
+        <span
+          className={`rounded-md px-2 py-0.5 font-mono text-xs shadow-2xs ${
+            verified
+              ? "bg-emerald-700 text-white"
+              : "bg-white text-emerald-700"
+          }`}
+        >
           {count}
         </span>
       </button>
-      {notice && (
-        <p className="text-right text-xs text-slate-500">{notice}</p>
+      {needsLogin && (
+        <p className="text-right text-xs text-slate-600">
+          <Link href="/login" className="font-semibold text-emerald-700 underline">
+            Sign in
+          </Link>{" "}
+          to record your verified build.
+        </p>
       )}
     </div>
   );

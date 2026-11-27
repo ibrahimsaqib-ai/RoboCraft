@@ -21,12 +21,24 @@ export function Navbar() {
           </span>
         </div>
 
-        <nav className="flex items-center gap-4 text-sm font-medium text-slate-600">
+        <nav className="flex items-center gap-3 text-sm font-medium text-slate-600 sm:gap-4">
           <Link
             href="/"
             className="rounded-md px-2.5 py-1.5 transition-colors hover:bg-slate-100 hover:text-slate-900"
           >
             Discover
+          </Link>
+          <Link
+            href="/bookmarks"
+            className="hidden rounded-md px-2.5 py-1.5 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:inline-block"
+          >
+            Bookmarks
+          </Link>
+          <Link
+            href="/login"
+            className="rounded-md px-2.5 py-1.5 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          >
+            Sign In
           </Link>
           <Link
             href="/submit"

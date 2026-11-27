@@ -154,7 +154,10 @@ async function ProjectDetailContent({
             </div>
 
             {!isCurated && (
-              <BuildVerifyButton initialCount={project.buildVerificationsCount} />
+              <BuildVerifyButton
+                slug={project.slug}
+                initialCount={project.buildVerificationsCount}
+              />
             )}
           </div>
 

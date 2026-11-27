@@ -1,0 +1,761 @@
+"use client";
+
+import { useMemo, useState, type FormEvent } from "react";
+import Link from "next/link";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Plus,
+  Search,
+  Trash2,
+  Upload,
+} from "lucide-react";
+import type { CatalogComponent } from "@/lib/matching";
+import { SafeMarkdown } from "@/components/SafeMarkdown";
+import { createClient } from "@/lib/supabase/client";
+
+interface BomDraft {
+  component: CatalogComponent;
+  quantity: number;
+  isOptional: boolean;
+  notes: string;
+}
+
+interface PinoutDraft {
+  module: string;
+  pin: string;
+  targetPin: string;
+  notes: string;
+}
+
+interface SubmitProjectFormProps {
+  allComponents: CatalogComponent[];
+  isAuthenticated: boolean;
+}
+
+const MAX_SCHEMATIC_BYTES = 5 * 1024 * 1024; // 5 MB guardrail for 1 GB Supabase cap
+
+export function SubmitProjectForm({
+  allComponents,
+  isAuthenticated,
+}: SubmitProjectFormProps) {
+  const [title, setTitle] = useState("");
+  const [summary, setSummary] = useState("");
+  const [difficulty, setDifficulty] = useState("BEGINNER");
+  const [buildTime, setBuildTime] = useState("WEEKEND");
+  const [domain, setDomain] = useState("ROBOTICS");
+  const [tagsRaw, setTagsRaw] = useState("");
+
+  const [bomSearch, setBomSearch] = useState("");
+  const [bom, setBom] = useState<BomDraft[]>([]);
+
+  const [pinouts, setPinouts] = useState<PinoutDraft[]>([
+    { module: "", pin: "", targetPin: "", notes: "" },
+  ]);
+  const [markdownGuide, setMarkdownGuide] = useState(
+    "## Overview\nExplain how your build works and any calibration steps.\n\n### Assembly\n1. Wire components according to the pinout table.\n2. Flash firmware and test."
+  );
+  const [guideTab, setGuideTab] = useState<"write" | "preview">("write");
+
+  const [schematicUrl, setSchematicUrl] = useState("");
+  const [uploadingSchematic, setUploadingSchematic] = useState(false);
+  const [githubUrl, setGithubUrl] = useState("");
+  const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [cadUrl, setCadUrl] = useState("");
+
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [submittedSlug, setSubmittedSlug] = useState<string | null>(null);
+
+  // Request Component modal state
+  const [showReqModal, setShowReqModal] = useState(false);
+  const [reqName, setReqName] = useState("");
+  const [reqCategory, setReqCategory] = useState("SENSOR");
+  const [reqNotes, setReqNotes] = useState("");
+  const [reqStatusMsg, setReqStatusMsg] = useState<string | null>(null);
+
+  const bomIds = useMemo(
+    () => new Set(bom.map((b) => b.component.id)),
+    [bom]
+  );
+
+  const bomSuggestions = useMemo(() => {
+    const q = bomSearch.trim().toLowerCase();
+    if (!q) return [];
+    return allComponents
+      .filter(
+        (c) =>
+          !bomIds.has(c.id) &&
+          (c.name.toLowerCase().includes(q) ||
+            c.aliases.some((a) => a.toLowerCase().includes(q)))
+      )
+      .slice(0, 6);
+  }, [bomSearch, allComponents, bomIds]);
+
+  const handleAddBomItem = (comp: CatalogComponent) => {
+    setBom((prev) => [
+      ...prev,
+      { component: comp, quantity: 1, isOptional: false, notes: "" },
+    ]);
+    setBomSearch("");
+  };
+
+  const handleSchematicUpload = async (file: File | undefined) => {
+    if (!file) return;
+    setError(null);
+    if (file.size > MAX_SCHEMATIC_BYTES) {
+      setError("Schematic file must be 5 MB or smaller.");
+      return;
+    }
+
+    setUploadingSchematic(true);
+    try {
+      const supabase = createClient();
+      const ext = file.name.split(".").pop() ?? "png";
+      const filePath = `schematics/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const { error: uploadError } = await supabase.storage
+        .from("schematics")
+        .upload(filePath, file, { upsert: false });
+
+      if (uploadError) {
+        throw uploadError;
+      }
+
+      const { data } = supabase.storage.from("schematics").getPublicUrl(filePath);
+      setSchematicUrl(data.publicUrl);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Schematic upload failed. Ensure Supabase Storage bucket 'schematics' exists, or paste a public URL."
+      );
+    } finally {
+      setUploadingSchematic(false);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      const res = await fetch("/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title,
+          summary,
+          difficulty,
+          buildTime,
+          domain,
+          tags: tagsRaw
+            .split(",")
+            .map((t) => t.trim())
+            .filter(Boolean),
+          bom: bom.map((item) => ({
+            componentId: item.component.id,
+            quantity: item.quantity,
+            isOptional: item.isOptional,
+            notes: item.notes,
+          })),
+          pinoutTable: pinouts,
+          markdownGuide,
+          schematicUrl,
+          githubUrl,
+          youtubeUrl,
+          cadUrl,
+        }),
+      });
+
+      const data = (await res.json()) as {
+        error?: string;
+        project?: { slug: string };
+      };
+      if (!res.ok) {
+        setError(data.error ?? "Submission failed.");
+      } else {
+        setSubmittedSlug(data.project?.slug ?? "submitted");
+      }
+    } catch {
+      setError("Network error while submitting project.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleRequestComponent = async () => {
+    setReqStatusMsg(null);
+    try {
+      const res = await fetch("/api/components/request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: reqName,
+          category: reqCategory,
+          notes: reqNotes,
+        }),
+      });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        setReqStatusMsg(data.error ?? "Could not submit component request.");
+      } else {
+        setReqStatusMsg("Component request sent to moderators!");
+        setReqName("");
+        setReqNotes("");
+      }
+    } catch {
+      setReqStatusMsg("Network error sending request.");
+    }
+  };
+
+  if (submittedSlug) {
+    return (
+      <div className="rounded-2xl border border-emerald-200 bg-white p-8 text-center shadow-xs">
+        <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
+        <h2 className="mt-3 text-xl font-bold text-slate-900">
+          Project Submitted for Review!
+        </h2>
+        <p className="mt-2 text-sm text-slate-600">
+          Your project is now in the <strong>PENDING</strong> moderation queue. Once
+          approved by a moderator, it will appear in live component searches and on your
+          student portfolio.
+        </p>
+        <div className="mt-6 flex justify-center gap-3">
+          <Link
+            href="/"
+            className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+          >
+            Back to Discover
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      {!isAuthenticated && (
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-2.5 text-sm text-amber-900">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <span>
+              You must sign in with GitHub or Google before submitting a community
+              project.
+            </span>
+          </div>
+          <Link
+            href="/login"
+            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+          >
+            Sign In to Publish
+          </Link>
+        </div>
+      )}
+
+      {error && (
+        <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700">
+          {error}
+        </div>
+      )}
+
+      {/* Basic Info */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 className="text-base font-bold text-slate-900">1. Project Overview</h2>
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Project Title *
+            </label>
+            <input
+              type="text"
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="e.g. ESP32 Wi-Fi Plant Moisture Monitor"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Concise Summary *
+            </label>
+            <textarea
+              required
+              rows={3}
+              value={summary}
+              onChange={(e) => setSummary(e.target.value)}
+              placeholder="What does this system build, and what problem does it solve?"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Difficulty
+            </label>
+            <select
+              value={difficulty}
+              onChange={(e) => setDifficulty(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm"
+            >
+              <option value="BEGINNER">Beginner</option>
+              <option value="INTERMEDIATE">Intermediate</option>
+              <option value="ADVANCED">Advanced</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Estimated Build Time
+            </label>
+            <select
+              value={buildTime}
+              onChange={(e) => setBuildTime(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm"
+            >
+              <option value="WEEKEND">Weekend Project (1–2 days)</option>
+              <option value="WEEKS">Short-Term (1–2 weeks)</option>
+              <option value="SEMESTER">Semester / Capstone (1+ months)</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Domain
+            </label>
+            <select
+              value={domain}
+              onChange={(e) => setDomain(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm"
+            >
+              <option value="ROBOTICS">Robotics</option>
+              <option value="IOT">IoT & Sensor Networks</option>
+              <option value="HOME_AUTOMATION">Home Automation</option>
+              <option value="COMPUTER_VISION">Computer Vision</option>
+              <option value="SENSOR_SYSTEMS">Sensor Systems</option>
+              <option value="WEARABLES">Wearables</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Tags (comma-separated)
+            </label>
+            <input
+              type="text"
+              value={tagsRaw}
+              onChange={(e) => setTagsRaw(e.target.value)}
+              placeholder="esp32, pid, mqtt"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:bg-white focus:outline-none"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Canonical BOM Picker */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-bold text-slate-900">
+              2. Bill of Materials (Canonical Parts) *
+            </h2>
+            <p className="text-xs text-slate-500">
+              Select parts from the canonical catalog so students can match your project.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowReqModal(true)}
+            className="text-xs font-semibold text-emerald-700 hover:underline"
+          >
+            + Request Missing Component
+          </button>
+        </div>
+
+        <div className="relative mt-4">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            type="text"
+            value={bomSearch}
+            onChange={(e) => setBomSearch(e.target.value)}
+            placeholder="Search canonical components to add..."
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm focus:border-emerald-500 focus:bg-white focus:outline-none"
+          />
+          {bomSuggestions.length > 0 && (
+            <ul className="absolute z-20 mt-1 w-full rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
+              {bomSuggestions.map((comp) => (
+                <li key={comp.id}>
+                  <button
+                    type="button"
+                    onClick={() => handleAddBomItem(comp)}
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm hover:bg-emerald-50"
+                  >
+                    <span className="font-medium text-slate-900">{comp.name}</span>
+                    <Plus className="h-4 w-4 text-emerald-600" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        {bom.length > 0 && (
+          <div className="mt-4 flex flex-col gap-2">
+            {bom.map((item, idx) => (
+              <div
+                key={item.component.id}
+                className="grid grid-cols-1 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:grid-cols-12"
+              >
+                <div className="text-sm font-medium text-slate-900 sm:col-span-4">
+                  {item.component.name}
+                </div>
+                <div className="sm:col-span-2">
+                  <input
+                    type="number"
+                    min={1}
+                    max={99}
+                    value={item.quantity}
+                    onChange={(e) => {
+                      const val = Number(e.target.value) || 1;
+                      setBom((prev) =>
+                        prev.map((row, i) =>
+                          i === idx ? { ...row, quantity: val } : row
+                        )
+                      );
+                    }}
+                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+                    aria-label="Quantity"
+                  />
+                </div>
+                <label className="flex items-center gap-1.5 text-xs text-slate-700 sm:col-span-2">
+                  <input
+                    type="checkbox"
+                    checked={item.isOptional}
+                    onChange={(e) =>
+                      setBom((prev) =>
+                        prev.map((row, i) =>
+                          i === idx ? { ...row, isOptional: e.target.checked } : row
+                        )
+                      )
+                    }
+                  />
+                  Optional
+                </label>
+                <div className="sm:col-span-3">
+                  <input
+                    type="text"
+                    value={item.notes}
+                    onChange={(e) =>
+                      setBom((prev) =>
+                        prev.map((row, i) =>
+                          i === idx ? { ...row, notes: e.target.value } : row
+                        )
+                      )
+                    }
+                    placeholder="Notes (optional)"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs"
+                  />
+                </div>
+                <div className="flex justify-end sm:col-span-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBom((prev) => prev.filter((_, i) => i !== idx))
+                    }
+                    className="text-rose-600 hover:text-rose-700"
+                    aria-label="Remove component"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Schematic & Links */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 className="text-base font-bold text-slate-900">
+          3. Schematic & External Links
+        </h2>
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="sm:col-span-2">
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              Schematic (PNG / JPG / SVG / PDF, max 5 MB)
+            </label>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input
+                type="url"
+                value={schematicUrl}
+                onChange={(e) => setSchematicUrl(e.target.value)}
+                placeholder="Paste schematic URL or upload file..."
+                className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm"
+              />
+              <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                <Upload className="h-4 w-4" />
+                {uploadingSchematic ? "Uploading..." : "Upload File"}
+                <input
+                  type="file"
+                  accept=".png,.jpg,.jpeg,.svg,.pdf"
+                  className="hidden"
+                  onChange={(e) => handleSchematicUpload(e.target.files?.[0])}
+                />
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              GitHub Repository URL
+            </label>
+            <input
+              type="url"
+              value={githubUrl}
+              onChange={(e) => setGithubUrl(e.target.value)}
+              placeholder="https://github.com/..."
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              YouTube Demo URL
+            </label>
+            <input
+              type="url"
+              value={youtubeUrl}
+              onChange={(e) => setYoutubeUrl(e.target.value)}
+              placeholder="https://youtube.com/..."
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm"
+            />
+          </div>
+
+          <div className="sm:col-span-2">
+            <label className="mb-1 block text-xs font-semibold text-slate-700">
+              STL / CAD Enclosure URL
+            </label>
+            <input
+              type="url"
+              value={cadUrl}
+              onChange={(e) => setCadUrl(e.target.value)}
+              placeholder="https://printables.com/... or Thingiverse"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Pinout Table Builder */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-bold text-slate-900">
+            4. Pinout Wiring Table
+          </h2>
+          <button
+            type="button"
+            onClick={() =>
+              setPinouts((prev) => [
+                ...prev,
+                { module: "", pin: "", targetPin: "", notes: "" },
+              ])
+            }
+            className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add Row
+          </button>
+        </div>
+
+        <div className="mt-3 flex flex-col gap-2">
+          {pinouts.map((row, idx) => (
+            <div key={idx} className="grid grid-cols-1 gap-2 sm:grid-cols-12">
+              <input
+                type="text"
+                placeholder="Module (e.g. HC-SR04)"
+                value={row.module}
+                onChange={(e) =>
+                  setPinouts((prev) =>
+                    prev.map((r, i) =>
+                      i === idx ? { ...r, module: e.target.value } : r
+                    )
+                  )
+                }
+                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:col-span-3"
+              />
+              <input
+                type="text"
+                placeholder="Module Pin (e.g. TRIG)"
+                value={row.pin}
+                onChange={(e) =>
+                  setPinouts((prev) =>
+                    prev.map((r, i) =>
+                      i === idx ? { ...r, pin: e.target.value } : r
+                    )
+                  )
+                }
+                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:col-span-3"
+              />
+              <input
+                type="text"
+                placeholder="MCU Pin (e.g. D9)"
+                value={row.targetPin}
+                onChange={(e) =>
+                  setPinouts((prev) =>
+                    prev.map((r, i) =>
+                      i === idx ? { ...r, targetPin: e.target.value } : r
+                    )
+                  )
+                }
+                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:col-span-3"
+              />
+              <input
+                type="text"
+                placeholder="Notes"
+                value={row.notes}
+                onChange={(e) =>
+                  setPinouts((prev) =>
+                    prev.map((r, i) =>
+                      i === idx ? { ...r, notes: e.target.value } : r
+                    )
+                  )
+                }
+                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:col-span-2"
+              />
+              <button
+                type="button"
+                onClick={() =>
+                  setPinouts((prev) => prev.filter((_, i) => i !== idx))
+                }
+                className="flex items-center justify-center text-rose-600 hover:text-rose-700 sm:col-span-1"
+                aria-label="Remove pinout row"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Markdown Guide */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="flex items-center justify-between">
+          <h2 className="text-base font-bold text-slate-900">
+            5. Build Guide (Markdown) *
+          </h2>
+          <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setGuideTab("write")}
+              className={`rounded-md px-3 py-1 font-medium ${
+                guideTab === "write" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-500"
+              }`}
+            >
+              Write
+            </button>
+            <button
+              type="button"
+              onClick={() => setGuideTab("preview")}
+              className={`rounded-md px-3 py-1 font-medium ${
+                guideTab === "preview" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-500"
+              }`}
+            >
+              Preview
+            </button>
+          </div>
+        </div>
+
+        {guideTab === "write" ? (
+          <textarea
+            rows={10}
+            required
+            value={markdownGuide}
+            onChange={(e) => setMarkdownGuide(e.target.value)}
+            className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs leading-relaxed focus:border-emerald-500 focus:bg-white focus:outline-none"
+          />
+        ) : (
+          <div className="mt-3 min-h-[220px] rounded-xl border border-slate-200 bg-slate-50/50 p-4">
+            <SafeMarkdown content={markdownGuide} />
+          </div>
+        )}
+      </section>
+
+      <div className="flex justify-end">
+        <button
+          type="submit"
+          disabled={submitting || !isAuthenticated}
+          className="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {submitting ? "Submitting..." : "Submit Project for Moderation"}
+        </button>
+      </div>
+
+      {/* Request Missing Component Modal */}
+      {showReqModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <h3 className="text-base font-bold text-slate-900">
+              Request Component Addition
+            </h3>
+            <p className="mt-1 text-xs text-slate-500">
+              Moderators will review and add your part to the canonical catalog.
+            </p>
+            <div className="mt-4 flex flex-col gap-3">
+              <input
+                type="text"
+                value={reqName}
+                onChange={(e) => setReqName(e.target.value)}
+                placeholder="Component name (e.g. VL53L0X LiDAR)"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm"
+              />
+              <select
+                value={reqCategory}
+                onChange={(e) => setReqCategory(e.target.value)}
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm"
+              >
+                <option value="MCU">Microcontroller</option>
+                <option value="SENSOR">Sensor</option>
+                <option value="ACTUATOR">Motor / Actuator</option>
+                <option value="DRIVER">Driver</option>
+                <option value="POWER">Power</option>
+                <option value="DISPLAY">Display / Module</option>
+                <option value="MISC">Misc</option>
+              </select>
+              <input
+                type="text"
+                value={reqNotes}
+                onChange={(e) => setReqNotes(e.target.value)}
+                placeholder="Datasheet link or notes (optional)"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm"
+              />
+              {reqStatusMsg && (
+                <p className="text-xs font-medium text-emerald-700">{reqStatusMsg}</p>
+              )}
+              <div className="mt-2 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowReqModal(false);
+                    setReqStatusMsg(null);
+                  }}
+                  className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={handleRequestComponent}
+                  className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                >
+                  Send Request
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </form>
+  );
+}
