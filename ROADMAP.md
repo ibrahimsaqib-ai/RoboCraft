@@ -69,9 +69,9 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 ## Phase 4: Hybrid Project Detail Pages
 **Goal:** Render clean, copyright-safe curated pages and rich native community project pages.
 
-- [ ] **Curated External Project View:**
+- [x] **Curated External Project View:**
   - Original concise summary, cover image, difficulty/build-time badges, interactive owned-vs-missing BOM checklist, and prominent `"View Full Guide on [Source Site]"` CTA. Zero scraped code or copied schematics.
-- [ ] **Native Community Project View:**
+- [x] **Native Community Project View:**
   - Standardized BOM table (with quantities, optional flags, and notes).
   - **Interactive Schematic Viewer** supporting PNG/JPG/SVG/PDF with client-side pan & zoom.
   - Structured **Pinout Wiring Table** and sanitized **Markdown Guide** renderer.
