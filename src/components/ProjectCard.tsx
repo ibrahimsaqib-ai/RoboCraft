@@ -1,31 +1,22 @@
 import Link from "next/link";
-import {
-  AlertTriangle,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  ExternalLink,
-  Layers,
-  Repeat,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import type { MatchedProjectResult } from "@/lib/matching";
 
-const DIFFICULTY_STYLES: Record<string, string> = {
-  BEGINNER: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  INTERMEDIATE: "bg-sky-50 text-sky-700 border-sky-200",
-  ADVANCED: "bg-purple-50 text-purple-700 border-purple-200",
+const DIFFICULTY_LABELS: Record<string, string> = {
+  BEGINNER: "Beginner",
+  INTERMEDIATE: "Intermediate",
+  ADVANCED: "Advanced",
 };
 
 const BUILD_TIME_LABELS: Record<string, string> = {
-  WEEKEND: "Weekend (1–2 days)",
+  WEEKEND: "Weekend",
   WEEKS: "1–2 Weeks",
-  SEMESTER: "Semester / Capstone",
+  SEMESTER: "Semester",
 };
 
 const DOMAIN_LABELS: Record<string, string> = {
   ROBOTICS: "Robotics",
-  IOT: "IoT & Sensors",
+  IOT: "IoT",
   HOME_AUTOMATION: "Home Automation",
   COMPUTER_VISION: "Computer Vision",
   SENSOR_SYSTEMS: "Sensor Systems",
@@ -36,75 +27,63 @@ export function ProjectCard({ project }: { project: MatchedProjectResult }) {
   const isReady = project.matchTier === "READY";
   const isAlmost = project.matchTier === "ALMOST_THERE";
 
+  const missingPreview = project.missingComponents
+    .slice(0, 2)
+    .map((m) => (m.quantity > 1 ? `${m.componentName} (×${m.quantity})` : m.componentName))
+    .join(", ");
+  const extraMissing = project.missingComponents.length - 2;
+
+  const browsePreview = [
+    ...project.matchedComponents,
+    ...project.missingComponents,
+  ]
+    .slice(0, 3)
+    .map((b) => b.componentName)
+    .join(", ");
+  const totalShownInBrowse =
+    project.matchedComponents.length + project.missingComponents.length;
+
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-slate-300 hover:shadow-md">
+    <article className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all hover:border-slate-300 hover:shadow-sm">
       <div>
-        {/* Top Row: Match Tier + Source */}
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          {isReady && (
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${
-                project.hasSubstituteMatch
-                  ? "border-teal-200 bg-teal-50 text-teal-800"
-                  : "border-emerald-200 bg-emerald-50 text-emerald-800"
-              }`}
-            >
-              {project.hasSubstituteMatch ? (
-                <>
-                  <Repeat className="h-3.5 w-3.5" />
-                  100% Match (via compatible substitute)
-                </>
-              ) : (
-                <>
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  100% Match — Ready to Build
-                </>
-              )}
+        {/* Top Row: Match Status + Source */}
+        <div className="mb-2.5 flex items-center justify-between gap-2 text-xs">
+          {isReady ? (
+            <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-700">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              {project.hasSubstituteMatch
+                ? "Ready (compatible substitute)"
+                : "Ready to build"}
+            </span>
+          ) : isAlmost ? (
+            <span className="inline-flex items-center gap-1.5 font-semibold text-amber-700">
+              <span className="h-2 w-2 rounded-full bg-amber-500" />
+              {project.matchedCount}/{project.totalRequired} parts owned
+            </span>
+          ) : (
+            <span className="text-slate-500">
+              {project.totalRequired} required part{project.totalRequired === 1 ? "" : "s"}
             </span>
           )}
 
-          {isAlmost && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
-              <AlertTriangle className="h-3.5 w-3.5" />
-              {project.matchedCount} of {project.totalRequired} parts owned — Missing{" "}
-              {project.missingCount}
-            </span>
-          )}
-
-          {project.matchTier === "BROWSE" && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-              <Layers className="h-3.5 w-3.5" />
-              {project.totalRequired} required parts
-            </span>
-          )}
-
-          <div className="flex items-center gap-2">
-            <span
-              className={`rounded-md px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
-                project.sourceType === "COMMUNITY"
-                  ? "bg-indigo-50 text-indigo-700"
-                  : "bg-slate-100 text-slate-600"
-              }`}
-            >
-              {project.sourceType === "COMMUNITY"
-                ? "Community Original"
-                : project.sourceSite ?? "Curated Guide"}
-            </span>
+          <div className="flex items-center gap-2 text-[11px] text-slate-400">
             {project.buildVerificationsCount > 0 && (
-              <span
-                className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700"
-                title="Verified student builds"
-              >
-                <ShieldCheck className="h-3 w-3" />
+              <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
+                <ShieldCheck className="h-3.5 w-3.5" />
                 {project.buildVerificationsCount}
               </span>
             )}
+            <span className="truncate font-medium text-slate-500">
+              {project.sourceType === "COMMUNITY"
+                ? "Community"
+                : project.sourceSite ?? "Curated"}
+            </span>
           </div>
         </div>
 
         {/* Title & Summary */}
-        <Link href={`/projects/${project.slug}`} className="group block">
-          <h3 className="text-lg font-bold tracking-tight text-slate-900 group-hover:text-emerald-700">
+        <Link href={`/projects/${project.slug}`} className="block">
+          <h3 className="text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-emerald-700">
             {project.title}
           </h3>
         </Link>
@@ -112,93 +91,70 @@ export function ProjectCard({ project }: { project: MatchedProjectResult }) {
           {project.summary}
         </p>
 
-        {/* Metadata Badges */}
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-          <span
-            className={`rounded-md border px-2 py-0.5 font-medium ${
-              DIFFICULTY_STYLES[project.difficulty] ?? "bg-slate-50 text-slate-700"
-            }`}
-          >
-            {project.difficulty.charAt(0) + project.difficulty.slice(1).toLowerCase()}
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-slate-600">
-            <Clock className="h-3 w-3" />
-            {BUILD_TIME_LABELS[project.buildTime] ?? project.buildTime}
-          </span>
-          <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-slate-600">
-            {DOMAIN_LABELS[project.domain] ?? project.domain}
-          </span>
-        </div>
-
-        {/* BOM Pills */}
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.matchedComponents.map((item) => (
-            <span
-              key={item.componentId}
-              className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800"
-            >
-              ✓ {item.componentName}
-              {item.quantity > 1 && (
-                <span className="font-mono text-[10px] font-bold">×{item.quantity}</span>
-              )}
-            </span>
-          ))}
-
-          {project.substituteMatches.map((sub) => (
-            <span
-              key={sub.required.componentId}
-              className="inline-flex items-center gap-1 rounded-md border border-teal-200 bg-teal-50 px-2 py-0.5 text-[11px] font-medium text-teal-800"
-              title={`Your ${sub.ownedSubstitute.name} can substitute for ${sub.required.componentName}`}
-            >
-              ⇄ {sub.required.componentName} (via {sub.ownedSubstitute.name})
-            </span>
-          ))}
-
-          {project.missingComponents.map((item) => (
-            <span
-              key={item.componentId}
-              className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium ${
-                project.matchTier === "BROWSE"
-                  ? "border-slate-200 bg-slate-50 text-slate-700"
-                  : "border-rose-200 bg-rose-50 text-rose-700"
-              }`}
-            >
-              {project.matchTier === "BROWSE" ? "•" : "Missing:"} {item.componentName}
-              {item.quantity > 1 && (
-                <span className="font-mono text-[10px] font-bold">×{item.quantity}</span>
-              )}
-            </span>
-          ))}
-        </div>
-
-        {project.hasMultiQuantityRequired && project.matchTier !== "BROWSE" && (
-          <p className="mt-2.5 text-[11px] text-slate-500">
-            * Requires multiple units of at least one part (e.g. ×2 or ×4) — verify your stock.
-          </p>
-        )}
+        {/* Clean Metadata Line */}
+        <p className="mt-3 text-xs font-medium text-slate-400">
+          {DIFFICULTY_LABELS[project.difficulty] ?? project.difficulty}
+          {" · "}
+          {BUILD_TIME_LABELS[project.buildTime] ?? project.buildTime}
+          {" · "}
+          {DOMAIN_LABELS[project.domain] ?? project.domain}
+        </p>
       </div>
 
-      {/* Footer Actions */}
-      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
-        <Link
-          href={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
-        >
-          View Project & BOM
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-
-        {project.sourceType === "CURATED" && project.externalUrl && (
-          <a
-            href={project.externalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-800"
-          >
-            Original Guide
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+      {/* Bottom: Compact BOM Summary + Action */}
+      <div className="mt-4 border-t border-slate-100 pt-3">
+        {isAlmost && (
+          <div className="mb-2.5">
+            <div className="mb-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="h-full rounded-full bg-amber-500"
+                style={{ width: `${Math.min(100, project.matchPercentage)}%` }}
+              />
+            </div>
+            <p className="truncate text-xs text-slate-600">
+              <span className="font-medium text-rose-600">Missing:</span>{" "}
+              {missingPreview}
+              {extraMissing > 0 ? ` +${extraMissing} more` : ""}
+            </p>
+          </div>
         )}
+
+        {isReady && project.hasSubstituteMatch && (
+          <p className="mb-2.5 truncate text-xs text-teal-700">
+            Substitute:{" "}
+            {project.substituteMatches
+              .map((s) => `${s.ownedSubstitute.name} → ${s.required.componentName}`)
+              .join(", ")}
+          </p>
+        )}
+
+        {project.matchTier === "BROWSE" && browsePreview && (
+          <p className="mb-2.5 truncate text-xs text-slate-500">
+            {browsePreview}
+            {totalShownInBrowse > 3 ? ` +${totalShownInBrowse - 3} more` : ""}
+          </p>
+        )}
+
+        <div className="flex items-center justify-between text-xs">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="font-semibold text-slate-900 transition-colors hover:text-emerald-700"
+          >
+            View guide & BOM →
+          </Link>
+
+          {project.sourceType === "CURATED" && project.externalUrl && (
+            <a
+              href={project.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 text-slate-400 transition-colors hover:text-slate-700"
+            >
+              Source
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
