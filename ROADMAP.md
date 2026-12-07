@@ -104,3 +104,62 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 - [x] Test unauthenticated discovery flow end-to-end on mobile and desktop.
 - [x] Audit all 40–60 seeded curated projects for valid source links, accurate BOMs, and zero broken images.
 - [ ] Deploy production build and run smoke tests on auth, schematic upload, and moderation approval. *(Ready to deploy once `.env` is configured with Supabase & Vercel)*
+
+---
+
+## Phase 7: Brand Identity & Custom Logo System
+**Goal:** Give RoboCraft a distinctive, engineering-grade visual identity aligned with robotics and embedded systems.
+
+- [ ] **Custom SVG Logo (`BrandLogo.tsx`):** Design a unique geometric RoboCraft mark combining robotics/circuit-node geometry with a clean, scalable SVG icon + wordmark replacing the generic icon.
+- [ ] **App Icons & Metadata:** Add matching custom SVG app icon / `favicon` (`src/app/icon.svg`) and consistent brand palette tokens across the navbar, landing page, and auth screens.
+
+---
+
+## Phase 8: Landing Page, Sign-Up / Login Flow & Guest Access Rules
+**Goal:** Make `/` a welcoming entry point with clear onboarding for new and returning users while preserving guest discovery.
+
+- [ ] **Dedicated Landing Page (`/`):**
+  - First-stop homepage showcasing RoboCraft's core value proposition (*Select Your Kit → Match Projects → Build with an AI Teacher*), visual workflow preview, and featured hardware domains.
+  - Clear CTAs: **Create Free Account (`/signup`)**, **Sign In (`/login`)**, and **Explore Without Account (`/discover`)**.
+- [ ] **Dedicated Workbench Route (`/discover`):**
+  - Move the split-screen Inventory Builder + Project Match Feed from `/` to `/discover` so users land on the product overview first and enter the workbench cleanly.
+- [ ] **First-Time Sign Up (`/signup`) & Returning Login (`/login`):**
+  - Dedicated Sign Up flow for new users (GitHub/Google OAuth and Email/Password registration with unique `username` claim) alongside Login for returning users.
+  - Auth-aware `Navbar` showing signed-in user handle/avatar, `/bookmarks`, `/user/[username]`, `/admin/moderation` (for moderators), and Sign Out.
+- [ ] **Guest vs. Authenticated Guardrails:**
+  - *Guests* can browse `/discover`, load starter kits, match components, and read catalog project details without signing up.
+  - *Authenticated Login Required* for custom AI project generation, using the AI Project Mentor chatbot, publishing projects (`/submit`), bookmarking, and `"I Built This"` verification.
+
+---
+
+## Phase 9: Rich Project Build Guidance (Voltage, Code, Schematics & Step-by-Step)
+**Goal:** Ensure every native project page gives students everything required to wire, power, program, and test a build end-to-end.
+
+- [ ] **Power & Voltage Specifications:** Add structured `inputVoltage`, `logicLevel` (`3.3V` / `5V`), `powerSource`, and `safetyWarnings` fields to projects and display a dedicated **Power & Safety Card** on `/projects/[slug]`.
+- [ ] **Inline Code & Libraries Block:** Support `codeSnippet`, `codeLanguage` (Arduino C++ / MicroPython), and `requiredLibraries[]` with syntax formatting and a 1-click Copy button.
+- [ ] **Starter Schematics & Expanded Guides:** Add clean SVG wiring diagrams (`schematicUrl`) and full step-by-step instructions (*Wiring → Power Check → Upload Code → Calibration*) to native seed projects, plus wire the **Bookmark** toggle button on `/projects/[slug]`.
+
+---
+
+## Phase 10: Project Mentor AI Chatbot (Contextual Hardware Teacher)
+**Goal:** Give students an interactive teacher inside every project page to walk them through wiring, voltage safety, code, and troubleshooting.
+
+- [ ] **Interactive Mentor Panel (`ProjectMentorChat.tsx`):**
+  - Accessible on `/projects/[slug]` (slide-over drawer or side panel) and automatically grounded in the active project's BOM, pinout table, voltage specs, code, and build guide.
+  - Includes beginner-friendly quick prompt chips (*"Explain the wiring step by step"*, *"What power supply & voltage do I need?"*, *"Walk me through the code"*, *"Help debug my circuit"*).
+- [ ] **Login Gate & Safe UX:** Prompts guests to sign in (`/login` or `/signup`) before starting a mentor chat session, with streaming/loading indicators and clear safety disclaimers.
+
+---
+
+## Phase 11: NVIDIA NIM API Integration (Custom Project Generator & AI Backend)
+**Goal:** Power both runtime custom project generation (when no catalog match exists) and the AI Mentor chatbot using the NVIDIA API.
+
+- [ ] **Server-Side NVIDIA NIM Client (`src/lib/nvidia.ts`):**
+  - Configure `NVIDIA_API_KEY` and `NVIDIA_MODEL` in `.env.example` using the OpenAI-compatible NVIDIA endpoint (`https://integrate.api.nvidia.com/v1/chat/completions`).
+  - Keep all API keys strictly server-side with per-user rate limiting and canonical component validation (preventing prompt injection).
+- [ ] **Runtime Custom Project Generator (`POST /api/projects/generate`):**
+  - On `/discover`, when a **logged-in user's** selected parts yield no exact match (or when they click *"Generate Custom Project with AI"*), hit the NVIDIA API using their exact canonical components and active filters.
+  - Enforce a strict JSON output schema (`title`, `summary`, `difficulty`, `buildTime`, `domain`, `voltageSpecs`, `pinoutTable`, `codeSnippet`, `markdownGuide`, `safetyWarnings`) and render it natively in the project view + AI Mentor chat.
+  - Cache generated blueprints by sorted `componentIds` hash to conserve API credits, clearly badged as **`AI-Generated Blueprint — verify wiring & voltage levels before powering on`**.
+- [ ] **Mentor Chatbot Endpoint (`POST /api/chat/mentor`):**
+  - Connect Phase 10's `ProjectMentorChat` UI to the NVIDIA NIM API with the active project's full technical context.
