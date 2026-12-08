@@ -16,8 +16,11 @@ const SUPABASE_CONFIGURED = Boolean(
 );
 
 const CALLBACK_ERRORS: Record<string, string> = {
+  // Supabase confirms the email before this exchange runs, so a link opened
+  // in another browser or device still confirms the account; it just can't
+  // finish signing in there.
   auth_callback_failed:
-    "We couldn't complete sign-in. The link may have expired. Please try again.",
+    "We couldn't sign you in from that link. If you were confirming your email, it's confirmed: sign in below. Otherwise the link may have expired, so try again.",
 };
 
 const inputClass =

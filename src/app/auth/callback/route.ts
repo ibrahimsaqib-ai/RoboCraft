@@ -14,6 +14,7 @@ export async function GET(request: NextRequest) {
     if (!error) {
       return NextResponse.redirect(`${origin}${safeNext}`);
     }
+    console.warn("Auth callback code exchange failed:", error.message);
   }
 
   return NextResponse.redirect(`${origin}/login?error=auth_callback_failed`);

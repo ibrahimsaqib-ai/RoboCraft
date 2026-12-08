@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { io } from "next/cache";
 import type { Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { createClient } from "@/lib/supabase/server";
@@ -44,8 +45,12 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
     return null;
   }
 
-  // Outside the try: during prerendering cookies() signals Next.js to
-  // postpone this component, and that signal must not be swallowed.
+  // Prefetch prerenders resolve cookies, but the Supabase client checks the
+  // stored session's expiry with Date.now() as soon as it is created, which
+  // Cache Components forbids while prerendering. io() keeps the lookup out
+  // of every prerender; real requests pass straight through. Both awaits sit
+  // outside the try so their prerender signals are never swallowed.
+  await io();
   const supabase = await createClient();
 
   try {
