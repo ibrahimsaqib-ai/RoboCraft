@@ -1,5 +1,11 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
+import { UserMenu } from "@/components/UserMenu";
+import { getCurrentUser } from "@/lib/auth";
+
+const linkClass =
+  "whitespace-nowrap rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-100 hover:text-ink sm:px-3";
 
 export function Navbar() {
   return (
@@ -13,33 +19,57 @@ export function Navbar() {
           <BrandLogo />
         </Link>
 
-        <nav className="flex items-center gap-1 text-sm font-medium text-slate-600 sm:gap-2">
-          <Link
-            href="/"
-            className="rounded-lg px-3 py-1.5 transition-colors hover:bg-slate-100 hover:text-ink"
-          >
+        <nav className="flex items-center gap-0.5 text-sm font-medium text-slate-600 sm:gap-2">
+          <Link href="/discover" className={linkClass}>
             Discover
           </Link>
-          <Link
-            href="/bookmarks"
-            className="hidden rounded-lg px-3 py-1.5 transition-colors hover:bg-slate-100 hover:text-ink sm:inline-block"
-          >
-            Bookmarks
-          </Link>
-          <Link
-            href="/login"
-            className="rounded-lg px-3 py-1.5 transition-colors hover:bg-slate-100 hover:text-ink"
-          >
-            Sign in
-          </Link>
-          <Link
-            href="/submit"
-            className="ml-1 rounded-lg bg-ink px-3.5 py-1.5 text-white transition-colors hover:bg-ink-hover"
-          >
+          <Link href="/submit" className={`hidden sm:inline-block ${linkClass}`}>
             Publish
           </Link>
+          {/* The session lives in cookies, so the account area streams in
+              behind its own boundary and the rest of the bar stays static. */}
+          <Suspense fallback={<AccountPlaceholder />}>
+            <NavAccount />
+          </Suspense>
         </nav>
       </div>
     </header>
   );
+}
+
+async function NavAccount() {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    return (
+      <>
+        <Link href="/login" className={linkClass}>
+          Sign in
+        </Link>
+        <Link
+          href="/signup"
+          className="ml-1 whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-white transition-colors hover:bg-ink-hover sm:px-3.5"
+        >
+          Sign up
+        </Link>
+      </>
+    );
+  }
+
+  return (
+    <div className="ml-1">
+      <UserMenu
+        user={{
+          username: user.username,
+          name: user.name,
+          avatarUrl: user.avatarUrl,
+          isModerator: user.role === "ADMIN" || user.role === "MODERATOR",
+        }}
+      />
+    </div>
+  );
+}
+
+function AccountPlaceholder() {
+  return <span aria-hidden className="ml-1 h-8 w-32 animate-pulse rounded-lg bg-slate-100" />;
 }

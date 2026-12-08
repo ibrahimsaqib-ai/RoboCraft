@@ -118,15 +118,15 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 ## Phase 8: Landing Page, Sign-Up / Login Flow & Guest Access Rules
 **Goal:** Make `/` a welcoming entry point with clear onboarding for new and returning users while preserving guest discovery.
 
-- [ ] **Dedicated Landing Page (`/`):**
+- [x] **Dedicated Landing Page (`/`):**
   - First-stop homepage showcasing RoboCraft's core value proposition (*Select Your Kit → Match Projects → Build with an AI Teacher*), visual workflow preview, and featured hardware domains.
   - Clear CTAs: **Create Free Account (`/signup`)**, **Sign In (`/login`)**, and **Explore Without Account (`/discover`)**.
-- [ ] **Dedicated Workbench Route (`/discover`):**
+- [x] **Dedicated Workbench Route (`/discover`):**
   - Move the split-screen Inventory Builder + Project Match Feed from `/` to `/discover` so users land on the product overview first and enter the workbench cleanly.
-- [ ] **First-Time Sign Up (`/signup`) & Returning Login (`/login`):**
+- [x] **First-Time Sign Up (`/signup`) & Returning Login (`/login`):** *(Verify end-to-end once Supabase is configured)*
   - Dedicated Sign Up flow for new users (GitHub/Google OAuth and Email/Password registration with unique `username` claim) alongside Login for returning users.
   - Auth-aware `Navbar` showing signed-in user handle/avatar, `/bookmarks`, `/user/[username]`, `/admin/moderation` (for moderators), and Sign Out.
-- [ ] **Guest vs. Authenticated Guardrails:**
+- [x] **Guest vs. Authenticated Guardrails:**
   - *Guests* can browse `/discover`, load starter kits, match components, and read catalog project details without signing up.
   - *Authenticated Login Required* for custom AI project generation, using the AI Project Mentor chatbot, publishing projects (`/submit`), bookmarking, and `"I Built This"` verification.
 

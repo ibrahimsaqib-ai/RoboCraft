@@ -68,7 +68,7 @@ export function ProjectBomTable({
           </span>
         ) : (
           <span className="text-xs text-slate-500">
-            Select parts on Discover page to highlight owned items
+            Select parts on the Discover page to highlight owned items
           </span>
         )}
       </div>

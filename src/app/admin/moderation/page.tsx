@@ -41,7 +41,7 @@ async function ModerationContent() {
           submissions.
         </p>
         <Link
-          href="/login"
+          href="/login?next=/admin/moderation"
           className="mt-5 inline-flex rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white"
         >
           Sign In

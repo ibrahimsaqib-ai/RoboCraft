@@ -1,6 +1,8 @@
+import { cache } from "react";
 import type { Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { createClient } from "@/lib/supabase/server";
+import { sanitizeUsername, validateUsername } from "@/lib/username";
 
 export interface SessionUser {
   id: string;
@@ -31,26 +33,22 @@ function toSessionUser(u: SessionUser): SessionUser {
   };
 }
 
-function sanitizeUsername(raw: string): string {
-  const cleaned = raw
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]/g, "-")
-    .replace(/-+/g, "-")
-    .replace(/^-|-$/g, "");
-  return cleaned.slice(0, 24) || "maker";
-}
-
 /**
  * Returns the authenticated Prisma User if Supabase & Database are configured
- * and the user has an active session; otherwise returns null.
+ * and the user has an active session; otherwise returns null. Wrapped in
+ * React's cache() so the navbar and the page share one lookup per request.
+ * Reads cookies, so callers must render behind a <Suspense> boundary.
  */
-export async function getCurrentUser(): Promise<SessionUser | null> {
+export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   if (!isSupabaseConfigured() || !process.env.DATABASE_URL) {
     return null;
   }
 
+  // Outside the try: during prerendering cookies() signals Next.js to
+  // postpone this component, and that signal must not be swallowed.
+  const supabase = await createClient();
+
   try {
-    const supabase = await createClient();
     const {
       data: { user: authUser },
     } = await supabase.auth.getUser();
@@ -68,21 +66,28 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
     }
 
     const meta = authUser.user_metadata ?? {};
-    const baseHandle = sanitizeUsername(
-      (meta.user_name as string | undefined) ||
-        (meta.preferred_username as string | undefined) ||
-        authUser.email.split("@")[0] ||
-        "maker"
-    );
 
-    // Ensure unique username
+    // Email sign-ups choose a username up front (stored as `username` in the
+    // Supabase user metadata); OAuth sign-ups derive one from their handle.
+    const chosen = typeof meta.username === "string" ? meta.username : "";
+    const baseHandle =
+      chosen && validateUsername(chosen) === null
+        ? chosen
+        : sanitizeUsername(
+            (meta.user_name as string | undefined) ||
+              (meta.preferred_username as string | undefined) ||
+              authUser.email.split("@")[0] ||
+              "maker"
+          );
+
+    // Ensure unique username (suffix stays within the 24-char limit)
     let candidate = baseHandle;
     const collision = await prisma.user.findUnique({
       where: { username: candidate },
       select: { id: true },
     });
     if (collision) {
-      candidate = `${baseHandle}-${Math.floor(1000 + Math.random() * 9000)}`;
+      candidate = `${baseHandle.slice(0, 19)}-${Math.floor(1000 + Math.random() * 9000)}`;
     }
 
     const githubHandle =
@@ -106,4 +111,4 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
     console.warn("getCurrentUser failed:", err);
     return null;
   }
-}
+});

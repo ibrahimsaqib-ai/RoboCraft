@@ -9,6 +9,15 @@ import { ProjectCard } from "@/components/ProjectCard";
 
 const STORAGE_KEY = "robocraft_inventory_v1";
 
+const DOMAIN_VALUES = new Set([
+  "ROBOTICS",
+  "IOT",
+  "HOME_AUTOMATION",
+  "COMPUTER_VISION",
+  "SENSOR_SYSTEMS",
+  "WEARABLES",
+]);
+
 interface DiscoveryWorkspaceProps {
   trays: TrayGroup[];
   allComponents: CatalogComponent[];
@@ -44,7 +53,12 @@ export function DiscoveryWorkspace({
       const params = new URLSearchParams(window.location.search);
       const urlParts = params.get("parts");
       const urlPassives = params.get("passives");
+      const urlDomain = params.get("domain")?.toUpperCase();
       const validIds = new Set(allComponents.map((c) => c.id));
+
+      if (urlDomain && DOMAIN_VALUES.has(urlDomain)) {
+        setDomain(urlDomain);
+      }
 
       if (urlParts !== null) {
         const parsed = urlParts
@@ -101,6 +115,11 @@ export function DiscoveryWorkspace({
       url.searchParams.set("passives", "1");
     } else {
       url.searchParams.delete("passives");
+    }
+    if (domain) {
+      url.searchParams.set("domain", domain);
+    } else {
+      url.searchParams.delete("domain");
     }
     window.history.replaceState({}, "", url.toString());
 

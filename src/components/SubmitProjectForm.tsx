@@ -223,7 +223,7 @@ export function SubmitProjectForm({
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <Link
-            href="/"
+            href="/discover"
             className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
           >
             Back to Discover
@@ -240,16 +240,25 @@ export function SubmitProjectForm({
           <div className="flex items-start gap-2.5 text-sm text-amber-900">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
             <span>
-              You must sign in with GitHub or Google before submitting a community
-              project.
+              Publishing needs a free account so your project can appear on your
+              portfolio. Sign in before you start: the form isn&apos;t saved if you
+              leave this page.
             </span>
           </div>
-          <Link
-            href="/login"
-            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
-          >
-            Sign In to Publish
-          </Link>
+          <div className="flex shrink-0 gap-2">
+            <Link
+              href="/login?next=/submit"
+              className="inline-flex items-center justify-center rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-white hover:bg-ink-hover"
+            >
+              Sign in
+            </Link>
+            <Link
+              href="/signup?next=/submit"
+              className="inline-flex items-center justify-center rounded-xl border border-amber-300 bg-white px-4 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+            >
+              Sign up
+            </Link>
+          </div>
         </div>
       )}
 

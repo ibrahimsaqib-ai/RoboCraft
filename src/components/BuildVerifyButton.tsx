@@ -67,10 +67,20 @@ export function BuildVerifyButton({
       </button>
       {needsLogin && (
         <p className="text-right text-xs text-slate-600">
-          <Link href="/login" className="font-semibold text-emerald-700 underline">
+          <Link
+            href={`/login?next=${encodeURIComponent(`/projects/${slug}`)}`}
+            className="font-semibold text-brand-700 underline"
+          >
             Sign in
           </Link>{" "}
-          to record your verified build.
+          or{" "}
+          <Link
+            href={`/signup?next=${encodeURIComponent(`/projects/${slug}`)}`}
+            className="font-semibold text-brand-700 underline"
+          >
+            create a free account
+          </Link>{" "}
+          to record your build.
         </p>
       )}
     </div>

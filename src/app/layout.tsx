@@ -18,7 +18,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   applicationName: "RoboCraft",
-  title: "RoboCraft — Component-First Robotics & Embedded Project Discovery",
+  title: {
+    default: "RoboCraft — Component-First Robotics & Embedded Project Discovery",
+    template: "%s · RoboCraft",
+  },
   description:
     "Select the electronic components you already own to instantly discover complete, buildable robotics and embedded systems projects.",
 };
