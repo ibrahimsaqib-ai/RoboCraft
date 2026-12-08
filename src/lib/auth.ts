@@ -22,6 +22,11 @@ export function isSupabaseConfigured(): boolean {
   );
 }
 
+/** Admins and moderators review submissions. */
+export function isModerator(user: SessionUser | null): user is SessionUser {
+  return user?.role === "ADMIN" || user?.role === "MODERATOR";
+}
+
 function toSessionUser(u: SessionUser): SessionUser {
   return {
     id: u.id,
@@ -98,20 +103,27 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
     const githubHandle =
       typeof meta.user_name === "string" ? meta.user_name : null;
 
-    const created = await prisma.user.create({
-      data: {
-        email: authUser.email,
-        username: candidate,
-        name:
-          (meta.full_name as string | undefined) ??
-          (meta.name as string | undefined) ??
-          null,
-        avatarUrl: (meta.avatar_url as string | undefined) ?? null,
-        githubUrl: githubHandle ? `https://github.com/${githubHandle}` : null,
-      },
-    });
-
-    return toSessionUser(created);
+    try {
+      const created = await prisma.user.create({
+        data: {
+          email: authUser.email,
+          username: candidate,
+          name:
+            (meta.full_name as string | undefined) ??
+            (meta.name as string | undefined) ??
+            null,
+          avatarUrl: (meta.avatar_url as string | undefined) ?? null,
+          githubUrl: githubHandle ? `https://github.com/${githubHandle}` : null,
+        },
+      });
+      return toSessionUser(created);
+    } catch (err) {
+      // On a first sign-in, parallel requests (navbar + page) can race to
+      // create the same row; the loser picks up the one the winner made.
+      const raced = await prisma.user.findUnique({ where: { email: authUser.email } });
+      if (raced) return toSessionUser(raced);
+      throw err;
+    }
   } catch (err) {
     console.warn("getCurrentUser failed:", err);
     return null;

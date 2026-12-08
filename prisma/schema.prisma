@@ -86,6 +86,7 @@ model User {
   verifications     BuildVerification[]
   bookmarks         Bookmark[]
   componentRequests ComponentRequest[]
+  reviews           ProjectReview[]     @relation("ProjectReviews")
 }
 
 model Component {
@@ -152,7 +153,11 @@ model Project {
   codeSnippet       String?
   codeLanguage      CodeLanguage?
   requiredLibraries String[]            @default([])
+  // Latest moderator feedback; the full history lives in ProjectReview.
   rejectionReason   String?
+  // When the author last sent it for review (first submit or a resubmit).
+  submittedAt       DateTime            @default(now())
+  reviews           ProjectReview[]
   authorId          String?
   author            User?               @relation("AuthorProjects", fields: [authorId], references: [id], onDelete: SetNull)
   components        ProjectComponent[]
@@ -215,4 +220,21 @@ model ComponentRequest {
   user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([status])
+}
+
+/// One moderator decision on a project. A project rejected, fixed and
+/// resubmitted collects one row per review.
+model ProjectReview {
+  id         String        @id @default(uuid())
+  projectId  String
+  project    Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  reviewerId String?
+  reviewer   User?         @relation("ProjectReviews", fields: [reviewerId], references: [id], onDelete: SetNull)
+  decision   ProjectStatus
+  note       String?
+  /// Whether the decision email reached the email provider.
+  emailSent  Boolean       @default(false)
+  createdAt  DateTime      @default(now())
+
+  @@index([projectId, createdAt])
 }

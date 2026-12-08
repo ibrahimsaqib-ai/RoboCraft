@@ -29,49 +29,87 @@ interface PinoutDraft {
   notes: string;
 }
 
+/** A saved project, loaded back into the form for editing. */
+export interface ProjectDraft {
+  title: string;
+  summary: string;
+  difficulty: string;
+  buildTime: string;
+  domain: string;
+  tags: string[];
+  bom: Array<{ componentId: string; quantity: number; isOptional: boolean; notes: string | null }>;
+  pinouts: PinoutDraft[];
+  markdownGuide: string;
+  schematicUrl: string;
+  githubUrl: string;
+  youtubeUrl: string;
+  cadUrl: string;
+  inputVoltage: string;
+  logicLevel: string;
+  powerSource: string;
+  safetyWarnings: string[];
+  codeSnippet: string;
+  codeLanguage: string;
+  requiredLibraries: string[];
+}
+
 interface SubmitProjectFormProps {
   allComponents: CatalogComponent[];
   isAuthenticated: boolean;
+  /** Set when the author is fixing a project that is pending or was sent back. */
+  editing?: { projectId: string; reviewNote: string | null; draft: ProjectDraft };
 }
+
+const DEFAULT_GUIDE =
+  "## Overview\nExplain how your build works and any calibration steps.\n\n### Assembly\n1. Wire components according to the pinout table.\n2. Flash firmware and test.";
 
 const MAX_SCHEMATIC_BYTES = 5 * 1024 * 1024; // 5 MB guardrail for 1 GB Supabase cap
 
 export function SubmitProjectForm({
   allComponents,
   isAuthenticated,
+  editing,
 }: SubmitProjectFormProps) {
-  const [title, setTitle] = useState("");
-  const [summary, setSummary] = useState("");
-  const [difficulty, setDifficulty] = useState("BEGINNER");
-  const [buildTime, setBuildTime] = useState("WEEKEND");
-  const [domain, setDomain] = useState("ROBOTICS");
-  const [tagsRaw, setTagsRaw] = useState("");
+  const draft = editing?.draft;
+  const [title, setTitle] = useState(draft?.title ?? "");
+  const [summary, setSummary] = useState(draft?.summary ?? "");
+  const [difficulty, setDifficulty] = useState(draft?.difficulty ?? "BEGINNER");
+  const [buildTime, setBuildTime] = useState(draft?.buildTime ?? "WEEKEND");
+  const [domain, setDomain] = useState(draft?.domain ?? "ROBOTICS");
+  const [tagsRaw, setTagsRaw] = useState(draft?.tags.join(", ") ?? "");
 
   const [bomSearch, setBomSearch] = useState("");
-  const [bom, setBom] = useState<BomDraft[]>([]);
+  const [bom, setBom] = useState<BomDraft[]>(() => {
+    if (!draft) return [];
+    const byId = new Map(allComponents.map((c) => [c.id, c]));
+    return draft.bom.flatMap((item) => {
+      const component = byId.get(item.componentId);
+      return component
+        ? [{ component, quantity: item.quantity, isOptional: item.isOptional, notes: item.notes ?? "" }]
+        : [];
+    });
+  });
 
-  const [pinouts, setPinouts] = useState<PinoutDraft[]>([
-    { module: "", pin: "", targetPin: "", notes: "" },
-  ]);
-  const [markdownGuide, setMarkdownGuide] = useState(
-    "## Overview\nExplain how your build works and any calibration steps.\n\n### Assembly\n1. Wire components according to the pinout table.\n2. Flash firmware and test."
+  const [pinouts, setPinouts] = useState<PinoutDraft[]>(
+    draft?.pinouts.length ? draft.pinouts : [{ module: "", pin: "", targetPin: "", notes: "" }]
   );
+  const [markdownGuide, setMarkdownGuide] = useState(draft?.markdownGuide ?? DEFAULT_GUIDE);
   const [guideTab, setGuideTab] = useState<"write" | "preview">("write");
 
-  const [schematicUrl, setSchematicUrl] = useState("");
+  const [schematicUrl, setSchematicUrl] = useState(draft?.schematicUrl ?? "");
   const [uploadingSchematic, setUploadingSchematic] = useState(false);
-  const [githubUrl, setGithubUrl] = useState("");
-  const [youtubeUrl, setYoutubeUrl] = useState("");
-  const [cadUrl, setCadUrl] = useState("");
+  const [githubUrl, setGithubUrl] = useState(draft?.githubUrl ?? "");
+  const [youtubeUrl, setYoutubeUrl] = useState(draft?.youtubeUrl ?? "");
+  const [cadUrl, setCadUrl] = useState(draft?.cadUrl ?? "");
 
-  const [inputVoltage, setInputVoltage] = useState("");
-  const [logicLevel, setLogicLevel] = useState("");
-  const [powerSource, setPowerSource] = useState("");
-  const [safetyWarningsRaw, setSafetyWarningsRaw] = useState("");
+  const [inputVoltage, setInputVoltage] = useState(draft?.inputVoltage ?? "");
+  const [logicLevel, setLogicLevel] = useState(draft?.logicLevel ?? "");
+  const [powerSource, setPowerSource] = useState(draft?.powerSource ?? "");
+  const [safetyWarningsRaw, setSafetyWarningsRaw] = useState(draft?.safetyWarnings.join("\n") ?? "");
 
-  const [codeSnippet, setCodeSnippet] = useState("");
-  const [codeLanguage, setCodeLanguage] = useState("ARDUINO_CPP");
-  const [librariesRaw, setLibrariesRaw] = useState("");
+  const [codeSnippet, setCodeSnippet] = useState(draft?.codeSnippet ?? "");
+  const [codeLanguage, setCodeLanguage] = useState(draft?.codeLanguage || "ARDUINO_CPP");
+  const [librariesRaw, setLibrariesRaw] = useState(draft?.requiredLibraries.join(", ") ?? "");
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -150,8 +188,8 @@ export function SubmitProjectForm({
     setSubmitting(true);
 
     try {
-      const res = await fetch("/api/projects", {
-        method: "POST",
+      const res = await fetch(editing ? `/api/my-projects/${editing.projectId}` : "/api/projects", {
+        method: editing ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title,
@@ -231,17 +269,23 @@ export function SubmitProjectForm({
       <div className="rounded-2xl border border-emerald-200 bg-white p-8 text-center shadow-xs">
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
         <h2 className="mt-3 text-xl font-bold text-slate-900">
-          Project Submitted for Review!
+          {editing ? "Changes sent for review!" : "Project Submitted for Review!"}
         </h2>
         <p className="mt-2 text-sm text-slate-600">
-          Your project is now in the <strong>PENDING</strong> moderation queue. Once
-          approved by a moderator, it will appear in live component searches and on your
-          student portfolio.
+          {editing
+            ? "A moderator will check your changes. You'll get an email as soon as it's approved or if anything else needs fixing."
+            : "Your project is now waiting for a moderator. You'll get an email once it's approved and live, or if anything needs fixing first."}
         </p>
         <div className="mt-6 flex justify-center gap-3">
           <Link
-            href="/discover"
+            href="/my-projects"
             className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+          >
+            See my projects
+          </Link>
+          <Link
+            href="/discover"
+            className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
           >
             Back to Discover
           </Link>
@@ -252,6 +296,18 @@ export function SubmitProjectForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      {editing?.reviewNote && (
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+          <p className="flex items-center gap-2 text-sm font-bold text-amber-900">
+            <AlertCircle className="h-4 w-4 text-amber-600" />
+            The moderator asked for these changes
+          </p>
+          <p className="mt-2 whitespace-pre-wrap text-sm text-amber-900">{editing.reviewNote}</p>
+          <p className="mt-2 text-xs text-amber-800">
+            Fix them below, then press the button at the bottom to send it back for review.
+          </p>
+        </div>
+      )}
       {!isAuthenticated && (
         <div className="flex flex-col justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-2.5 text-sm text-amber-900">
@@ -839,7 +895,11 @@ export function SubmitProjectForm({
           disabled={submitting || !isAuthenticated}
           className="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {submitting ? "Submitting..." : "Submit Project for Moderation"}
+          {submitting
+            ? "Submitting..."
+            : editing
+              ? "Send changes for review"
+              : "Submit Project for Moderation"}
         </button>
       </div>
 

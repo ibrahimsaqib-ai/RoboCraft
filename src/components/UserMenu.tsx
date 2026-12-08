@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Bookmark, ChevronDown, LogOut, ShieldCheck, Upload, User } from "lucide-react";
+import { Bookmark, ChevronDown, FolderKanban, LogOut, ShieldCheck, Upload, User } from "lucide-react";
 
 export interface UserMenuUser {
   username: string;
@@ -68,6 +68,10 @@ export function UserMenu({ user }: { user: UserMenuUser }) {
               <Bookmark className="h-4 w-4 text-slate-400" />
               Bookmarks
             </Link>
+            <Link role="menuitem" href="/my-projects" className={itemClass} onClick={() => setOpen(false)}>
+              <FolderKanban className="h-4 w-4 text-slate-400" />
+              My projects
+            </Link>
             <Link role="menuitem" href="/submit" className={itemClass} onClick={() => setOpen(false)}>
               <Upload className="h-4 w-4 text-slate-400" />
               Publish a project
@@ -75,7 +79,7 @@ export function UserMenu({ user }: { user: UserMenuUser }) {
             {user.isModerator && (
               <Link role="menuitem" href="/admin/moderation" className={itemClass} onClick={() => setOpen(false)}>
                 <ShieldCheck className="h-4 w-4 text-slate-400" />
-                Moderation queue
+                Review queue
               </Link>
             )}
           </div>
