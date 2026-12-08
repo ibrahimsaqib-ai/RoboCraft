@@ -161,6 +161,7 @@ async function ProjectDetailContent({
             <Suspense fallback={<ProjectActionsPlaceholder showVerify={!isCurated} />}>
               <ProjectActions
                 slug={project.slug}
+                projectTitle={project.title}
                 showVerify={!isCurated}
                 verificationsCount={project.buildVerificationsCount}
               />

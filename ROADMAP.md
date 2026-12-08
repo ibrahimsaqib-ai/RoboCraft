@@ -144,10 +144,10 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 ## Phase 10: Project Mentor AI Chatbot (Contextual Hardware Teacher)
 **Goal:** Give students an interactive teacher inside every project page to walk them through wiring, voltage safety, code, and troubleshooting.
 
-- [ ] **Interactive Mentor Panel (`ProjectMentorChat.tsx`):**
+- [x] **Interactive Mentor Panel (`ProjectMentorChat.tsx`):**
   - Accessible on `/projects/[slug]` (slide-over drawer or side panel) and automatically grounded in the active project's BOM, pinout table, voltage specs, code, and build guide.
   - Includes beginner-friendly quick prompt chips (*"Explain the wiring step by step"*, *"What power supply & voltage do I need?"*, *"Walk me through the code"*, *"Help debug my circuit"*).
-- [ ] **Login Gate & Safe UX:** Prompts guests to sign in (`/login` or `/signup`) before starting a mentor chat session, with streaming/loading indicators and clear safety disclaimers.
+- [x] **Login Gate & Safe UX:** Prompts guests to sign in (`/login` or `/signup`) before starting a mentor chat session, with streaming/loading indicators and clear safety disclaimers.
 
 ---
 

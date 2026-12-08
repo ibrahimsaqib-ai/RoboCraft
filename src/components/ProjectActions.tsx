@@ -1,19 +1,23 @@
 import type { ReactNode } from "react";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { BuildVerifyButton } from "@/components/BuildVerifyButton";
+import { ProjectMentorChat } from "@/components/ProjectMentorChat";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 /**
  * Bookmark and "I Built This" controls, initialised with the signed-in
- * user's real state. Reads the session, so render it inside <Suspense>.
+ * user's real state, plus the Project Mentor launcher. Reads the session,
+ * so render it inside <Suspense>.
  */
 export async function ProjectActions({
   slug,
+  projectTitle,
   showVerify,
   verificationsCount,
 }: {
   slug: string;
+  projectTitle: string;
   showVerify: boolean;
   verificationsCount: number;
 }) {
@@ -52,6 +56,7 @@ export async function ProjectActions({
           initialVerified={verified}
         />
       )}
+      <ProjectMentorChat slug={slug} projectTitle={projectTitle} isSignedIn={Boolean(user)} />
     </ActionsLayout>
   );
 }
