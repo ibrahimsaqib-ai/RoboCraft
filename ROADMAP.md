@@ -110,8 +110,8 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 ## Phase 7: Brand Identity & Custom Logo System
 **Goal:** Give RoboCraft a distinctive, engineering-grade visual identity aligned with robotics and embedded systems.
 
-- [ ] **Custom SVG Logo (`BrandLogo.tsx`):** Design a unique geometric RoboCraft mark combining robotics/circuit-node geometry with a clean, scalable SVG icon + wordmark replacing the generic icon.
-- [ ] **App Icons & Metadata:** Add matching custom SVG app icon / `favicon` (`src/app/icon.svg`) and consistent brand palette tokens across the navbar, landing page, and auth screens.
+- [x] **Custom SVG Logo (`BrandLogo.tsx`):** Design a unique geometric RoboCraft mark combining robotics/circuit-node geometry with a clean, scalable SVG icon + wordmark replacing the generic icon.
+- [x] **App Icons & Metadata:** Add matching custom SVG app icon / `favicon` (`src/app/icon.svg`) and consistent brand palette tokens across the navbar, landing page, and auth screens.
 
 ---
 

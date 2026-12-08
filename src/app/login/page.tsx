@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Cpu, KeyRound } from "lucide-react";
+import { ArrowLeft, KeyRound } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -37,14 +38,11 @@ export default function LoginPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="mb-6 flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white">
-            <Cpu className="h-5 w-5" />
-          </span>
-          <span className="text-lg font-bold text-slate-900">RoboCraft</span>
-        </div>
+        <Link href="/" aria-label="RoboCraft home" className="mb-6 inline-flex">
+          <BrandLogo size={36} wordmarkClassName="text-lg" />
+        </Link>
 
-        <h1 className="text-xl font-bold text-slate-900">
+        <h1 className="text-xl font-bold text-ink">
           Sign in to publish & verify builds
         </h1>
         <p className="mt-1.5 text-sm text-slate-600">
@@ -63,7 +61,7 @@ export default function LoginPage() {
             type="button"
             disabled={loadingProvider !== null}
             onClick={() => handleOAuth("github")}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800 disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-hover disabled:opacity-60"
           >
             <KeyRound className="h-4 w-4" />
             {loadingProvider === "github"

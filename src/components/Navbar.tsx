@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Cpu } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export function Navbar() {
   return (
@@ -7,36 +7,34 @@ export function Navbar() {
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-slate-900 transition-opacity hover:opacity-80"
+          aria-label="RoboCraft home"
+          className="transition-opacity hover:opacity-80"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white">
-            <Cpu className="h-4 w-4" />
-          </span>
-          <span className="text-base font-semibold tracking-tight">RoboCraft</span>
+          <BrandLogo />
         </Link>
 
         <nav className="flex items-center gap-1 text-sm font-medium text-slate-600 sm:gap-2">
           <Link
             href="/"
-            className="rounded-lg px-3 py-1.5 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            className="rounded-lg px-3 py-1.5 transition-colors hover:bg-slate-100 hover:text-ink"
           >
             Discover
           </Link>
           <Link
             href="/bookmarks"
-            className="hidden rounded-lg px-3 py-1.5 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:inline-block"
+            className="hidden rounded-lg px-3 py-1.5 transition-colors hover:bg-slate-100 hover:text-ink sm:inline-block"
           >
             Bookmarks
           </Link>
           <Link
             href="/login"
-            className="rounded-lg px-3 py-1.5 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            className="rounded-lg px-3 py-1.5 transition-colors hover:bg-slate-100 hover:text-ink"
           >
             Sign in
           </Link>
           <Link
             href="/submit"
-            className="ml-1 rounded-lg bg-slate-900 px-3.5 py-1.5 text-white transition-colors hover:bg-slate-800"
+            className="ml-1 rounded-lg bg-ink px-3.5 py-1.5 text-white transition-colors hover:bg-ink-hover"
           >
             Publish
           </Link>

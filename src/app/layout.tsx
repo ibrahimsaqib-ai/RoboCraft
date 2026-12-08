@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -12,7 +12,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0f172a",
+};
+
 export const metadata: Metadata = {
+  applicationName: "RoboCraft",
   title: "RoboCraft — Component-First Robotics & Embedded Project Discovery",
   description:
     "Select the electronic components you already own to instantly discover complete, buildable robotics and embedded systems projects.",
