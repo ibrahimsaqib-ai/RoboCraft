@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   BuildTime,
+  CodeLanguage,
   Difficulty,
+  LogicLevel,
   ProjectDomain,
   ProjectStatus,
   SourceType,
@@ -22,6 +24,22 @@ interface SubmitPinoutRow {
   pin: string;
   targetPin: string;
   notes?: string;
+}
+
+const MAX_CODE_LENGTH = 20_000;
+
+function optionalText(value: unknown, maxLength: number): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed ? trimmed.slice(0, maxLength) : null;
+}
+
+function textList(value: unknown, maxItems: number, maxLength: number): string[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
+    .map((v) => v.trim().slice(0, maxLength))
+    .slice(0, maxItems);
 }
 
 export async function POST(request: NextRequest) {
@@ -76,6 +94,31 @@ export async function POST(request: NextRequest) {
   }
   if (!Object.values(ProjectDomain).includes(domain)) {
     return NextResponse.json({ error: "Invalid domain." }, { status: 400 });
+  }
+
+  const logicLevel =
+    body.logicLevel === undefined || body.logicLevel === null || body.logicLevel === ""
+      ? null
+      : (body.logicLevel as LogicLevel);
+  if (logicLevel && !Object.values(LogicLevel).includes(logicLevel)) {
+    return NextResponse.json({ error: "Invalid logicLevel." }, { status: 400 });
+  }
+
+  const codeSnippet =
+    typeof body.codeSnippet === "string" && body.codeSnippet.trim()
+      ? body.codeSnippet.replace(/\r\n/g, "\n").trimEnd()
+      : null;
+  if (codeSnippet && codeSnippet.length > MAX_CODE_LENGTH) {
+    return NextResponse.json(
+      { error: `Code must be ${MAX_CODE_LENGTH.toLocaleString()} characters or fewer.` },
+      { status: 400 }
+    );
+  }
+  const codeLanguage = codeSnippet
+    ? ((body.codeLanguage as CodeLanguage) ?? CodeLanguage.ARDUINO_CPP)
+    : null;
+  if (codeLanguage && !Object.values(CodeLanguage).includes(codeLanguage)) {
+    return NextResponse.json({ error: "Invalid codeLanguage." }, { status: 400 });
   }
 
   const bom = Array.isArray(body.bom) ? (body.bom as SubmitBomItem[]) : [];
@@ -137,6 +180,13 @@ export async function POST(request: NextRequest) {
           ? body.cadUrl.trim()
           : null,
       tags,
+      inputVoltage: optionalText(body.inputVoltage, 80),
+      logicLevel,
+      powerSource: optionalText(body.powerSource, 160),
+      safetyWarnings: textList(body.safetyWarnings, 10, 300),
+      codeSnippet,
+      codeLanguage,
+      requiredLibraries: codeSnippet ? textList(body.requiredLibraries, 15, 80) : [],
       authorId: user.id,
       components: {
         create: bom.map((item) => ({

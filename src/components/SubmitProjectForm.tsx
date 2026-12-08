@@ -13,6 +13,7 @@ import {
 import type { CatalogComponent } from "@/lib/matching";
 import { SafeMarkdown } from "@/components/SafeMarkdown";
 import { createClient } from "@/lib/supabase/client";
+import { CODE_LANGUAGE_LABELS, LOGIC_LEVEL_LABELS } from "@/lib/project-specs";
 
 interface BomDraft {
   component: CatalogComponent;
@@ -62,6 +63,15 @@ export function SubmitProjectForm({
   const [githubUrl, setGithubUrl] = useState("");
   const [youtubeUrl, setYoutubeUrl] = useState("");
   const [cadUrl, setCadUrl] = useState("");
+
+  const [inputVoltage, setInputVoltage] = useState("");
+  const [logicLevel, setLogicLevel] = useState("");
+  const [powerSource, setPowerSource] = useState("");
+  const [safetyWarningsRaw, setSafetyWarningsRaw] = useState("");
+
+  const [codeSnippet, setCodeSnippet] = useState("");
+  const [codeLanguage, setCodeLanguage] = useState("ARDUINO_CPP");
+  const [librariesRaw, setLibrariesRaw] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -165,6 +175,13 @@ export function SubmitProjectForm({
           githubUrl,
           youtubeUrl,
           cadUrl,
+          inputVoltage,
+          logicLevel,
+          powerSource,
+          safetyWarnings: safetyWarningsRaw.split("\n"),
+          codeSnippet,
+          codeLanguage,
+          requiredLibraries: librariesRaw.split(","),
         }),
       });
 
@@ -648,11 +665,136 @@ export function SubmitProjectForm({
         </div>
       </section>
 
+      {/* Power & Safety */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 className="text-base font-bold text-slate-900">5. Power &amp; Safety</h2>
+        <p className="text-xs text-slate-500">
+          Tell builders exactly how to power this safely. Shown in a card at the top of your
+          project page.
+        </p>
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="inputVoltage" className="mb-1 block text-xs font-semibold text-slate-700">
+              Input voltage
+            </label>
+            <input
+              id="inputVoltage"
+              type="text"
+              maxLength={80}
+              value={inputVoltage}
+              onChange={(e) => setInputVoltage(e.target.value)}
+              placeholder="e.g. 7–12 V DC into VIN"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm"
+            />
+          </div>
+          <div>
+            <label htmlFor="logicLevel" className="mb-1 block text-xs font-semibold text-slate-700">
+              Logic level
+            </label>
+            <select
+              id="logicLevel"
+              value={logicLevel}
+              onChange={(e) => setLogicLevel(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm"
+            >
+              <option value="">Not specified</option>
+              {Object.entries(LOGIC_LEVEL_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="powerSource" className="mb-1 block text-xs font-semibold text-slate-700">
+              Power source
+            </label>
+            <input
+              id="powerSource"
+              type="text"
+              maxLength={160}
+              value={powerSource}
+              onChange={(e) => setPowerSource(e.target.value)}
+              placeholder="e.g. 2S 18650 pack into the L298N, USB while programming"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="safetyWarnings" className="mb-1 block text-xs font-semibold text-slate-700">
+              Safety warnings (one per line)
+            </label>
+            <textarea
+              id="safetyWarnings"
+              rows={3}
+              value={safetyWarningsRaw}
+              onChange={(e) => setSafetyWarningsRaw(e.target.value)}
+              placeholder={"Never connect 5 V signals to ESP32 pins.\nDisconnect the battery before rewiring."}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Firmware */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <h2 className="text-base font-bold text-slate-900">6. Firmware</h2>
+        <p className="text-xs text-slate-500">
+          Optional. Paste the complete sketch so builders can copy it in one click.
+        </p>
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="codeLanguage" className="mb-1 block text-xs font-semibold text-slate-700">
+              Language
+            </label>
+            <select
+              id="codeLanguage"
+              value={codeLanguage}
+              onChange={(e) => setCodeLanguage(e.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm"
+            >
+              {Object.entries(CODE_LANGUAGE_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="libraries" className="mb-1 block text-xs font-semibold text-slate-700">
+              Required libraries (comma-separated)
+            </label>
+            <input
+              id="libraries"
+              type="text"
+              value={librariesRaw}
+              onChange={(e) => setLibrariesRaw(e.target.value)}
+              placeholder="Servo, Adafruit SSD1306"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="codeSnippet" className="mb-1 block text-xs font-semibold text-slate-700">
+              Code
+            </label>
+            <textarea
+              id="codeSnippet"
+              rows={10}
+              maxLength={20000}
+              spellCheck={false}
+              value={codeSnippet}
+              onChange={(e) => setCodeSnippet(e.target.value)}
+              placeholder={"void setup() {\n  // ...\n}\n\nvoid loop() {\n  // ...\n}"}
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs leading-relaxed"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Markdown Guide */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-900">
-            5. Build Guide (Markdown) *
+            7. Build Guide (Markdown) *
           </h2>
           <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
             <button

@@ -135,9 +135,9 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 ## Phase 9: Rich Project Build Guidance (Voltage, Code, Schematics & Step-by-Step)
 **Goal:** Ensure every native project page gives students everything required to wire, power, program, and test a build end-to-end.
 
-- [ ] **Power & Voltage Specifications:** Add structured `inputVoltage`, `logicLevel` (`3.3V` / `5V`), `powerSource`, and `safetyWarnings` fields to projects and display a dedicated **Power & Safety Card** on `/projects/[slug]`.
-- [ ] **Inline Code & Libraries Block:** Support `codeSnippet`, `codeLanguage` (Arduino C++ / MicroPython), and `requiredLibraries[]` with syntax formatting and a 1-click Copy button.
-- [ ] **Starter Schematics & Expanded Guides:** Add clean SVG wiring diagrams (`schematicUrl`) and full step-by-step instructions (*Wiring → Power Check → Upload Code → Calibration*) to native seed projects, plus wire the **Bookmark** toggle button on `/projects/[slug]`.
+- [x] **Power & Voltage Specifications:** Add structured `inputVoltage`, `logicLevel` (`3.3V` / `5V`), `powerSource`, and `safetyWarnings` fields to projects and display a dedicated **Power & Safety Card** on `/projects/[slug]`.
+- [x] **Inline Code & Libraries Block:** Support `codeSnippet`, `codeLanguage` (Arduino C++ / MicroPython), and `requiredLibraries[]` with syntax formatting and a 1-click Copy button.
+- [x] **Starter Schematics & Expanded Guides:** Add clean SVG wiring diagrams (`schematicUrl`) and full step-by-step instructions (*Wiring → Power Check → Upload Code → Calibration*) to native seed projects, plus wire the **Bookmark** toggle button on `/projects/[slug]`.
 
 ---
 

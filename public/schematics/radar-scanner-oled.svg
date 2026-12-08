@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" width="1100" height="700">
+<rect width="1100" height="700" fill="#ffffff"/>
+<g opacity="0.5"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#e2e8f0"/></pattern></defs><rect width="1100" height="700" fill="url(#g)"/></g>
+<rect x="400" y="120" width="200" height="400" rx="12" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="500" y="146" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Arduino Uno R3</text>
+<text x="500" y="163" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">5 V logic · USB powered</text>
+<line x1="386" y1="210" x2="400" y2="210" stroke="#0f172a" stroke-width="2"/>
+<rect x="382" y="206" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="410" y="214" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">5V</text>
+<line x1="386" y1="246" x2="400" y2="246" stroke="#0f172a" stroke-width="2"/>
+<rect x="382" y="242" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="410" y="250" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">GND</text>
+<line x1="600" y1="210" x2="614" y2="210" stroke="#0f172a" stroke-width="2"/>
+<rect x="610" y="206" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="590" y="214" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">D3 ~</text>
+<line x1="600" y1="282" x2="614" y2="282" stroke="#0f172a" stroke-width="2"/>
+<rect x="610" y="278" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="590" y="286" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">D9</text>
+<line x1="600" y1="318" x2="614" y2="318" stroke="#0f172a" stroke-width="2"/>
+<rect x="610" y="314" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="590" y="322" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">D10</text>
+<line x1="600" y1="426" x2="614" y2="426" stroke="#0f172a" stroke-width="2"/>
+<rect x="610" y="422" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="590" y="430" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">A4 SDA</text>
+<line x1="600" y1="462" x2="614" y2="462" stroke="#0f172a" stroke-width="2"/>
+<rect x="610" y="458" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="590" y="466" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">A5 SCL</text>
+<rect x="760" y="110" width="190" height="120" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="855" y="136" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">SG90 servo</text>
+<text x="855" y="153" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">orange · red · brown</text>
+<line x1="746" y1="174" x2="760" y2="174" stroke="#475569" stroke-width="2"/>
+<rect x="742" y="170" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="770" y="178" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">SIG</text>
+<line x1="950" y1="174" x2="964" y2="174" stroke="#475569" stroke-width="2"/>
+<rect x="960" y="170" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="940" y="178" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">+5V</text>
+<line x1="950" y1="198" x2="964" y2="198" stroke="#475569" stroke-width="2"/>
+<rect x="960" y="194" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="940" y="202" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">GND</text>
+<rect x="760" y="262" width="190" height="130" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="855" y="288" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">HC-SR04</text>
+<text x="855" y="305" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">Ultrasonic sensor</text>
+<line x1="746" y1="326" x2="760" y2="326" stroke="#475569" stroke-width="2"/>
+<rect x="742" y="322" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="770" y="330" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">TRIG</text>
+<line x1="746" y1="350" x2="760" y2="350" stroke="#475569" stroke-width="2"/>
+<rect x="742" y="346" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="770" y="354" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">ECHO</text>
+<line x1="950" y1="326" x2="964" y2="326" stroke="#475569" stroke-width="2"/>
+<rect x="960" y="322" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="940" y="330" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">VCC</text>
+<line x1="950" y1="350" x2="964" y2="350" stroke="#475569" stroke-width="2"/>
+<rect x="960" y="346" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="940" y="354" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">GND</text>
+<rect x="760" y="424" width="190" height="130" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="855" y="450" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">SSD1306 OLED</text>
+<text x="855" y="467" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">128×64 · I2C 0x3C</text>
+<line x1="746" y1="488" x2="760" y2="488" stroke="#475569" stroke-width="2"/>
+<rect x="742" y="484" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="770" y="492" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">SDA</text>
+<line x1="746" y1="512" x2="760" y2="512" stroke="#475569" stroke-width="2"/>
+<rect x="742" y="508" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="770" y="516" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">SCL</text>
+<line x1="950" y1="488" x2="964" y2="488" stroke="#475569" stroke-width="2"/>
+<rect x="960" y="484" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="940" y="492" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">VCC</text>
+<line x1="950" y1="512" x2="964" y2="512" stroke="#475569" stroke-width="2"/>
+<rect x="960" y="508" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="940" y="516" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">GND</text>
+<path d="M614 210 L700 210 L700 174 L746 174" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M614 282 L710 282 L710 326 L746 326" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M614 318 L690 318 L690 350 L746 350" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M614 426 L710 426 L710 488 L746 488" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M614 462 L690 462 L690 512 L746 512" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M964 174 L998 174" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M964 198 L998 198 L998 208" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M964 326 L998 326" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M964 350 L998 350 L998 360" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M964 488 L998 488" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M964 512 L998 512 L998 522" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M386 210 L352 210" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M386 246 L362 246 L362 256" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="44" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Desktop Ultrasonic Radar: wiring</text>
+<text x="32" y="68" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Arduino Uno + SG90 servo + HC-SR04 ultrasonic sensor + 0.96" SSD1306 I2C OLED, powered over USB</text>
+<rect x="998" y="163" width="32" height="22" rx="11" fill="#dc2626"/>
+<text x="1014" y="178" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">5V</text>
+<line x1="986" y1="208" x2="1010" y2="208" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="991" y1="214" x2="1005" y2="214" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="995.5" y1="220" x2="1000.5" y2="220" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<rect x="998" y="315" width="32" height="22" rx="11" fill="#dc2626"/>
+<text x="1014" y="330" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">5V</text>
+<line x1="986" y1="360" x2="1010" y2="360" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="991" y1="366" x2="1005" y2="366" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="995.5" y1="372" x2="1000.5" y2="372" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<rect x="998" y="477" width="32" height="22" rx="11" fill="#dc2626"/>
+<text x="1014" y="492" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">5V</text>
+<line x1="986" y1="522" x2="1010" y2="522" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="991" y1="528" x2="1005" y2="528" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="995.5" y1="534" x2="1000.5" y2="534" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<rect x="320" y="199" width="32" height="22" rx="11" fill="#dc2626"/>
+<text x="336" y="214" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">5V</text>
+<line x1="350" y1="256" x2="374" y2="256" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="355" y1="262" x2="369" y2="262" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="359.5" y1="268" x2="364.5" y2="268" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<rect x="400" y="580" width="360" height="65" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="412" y="602" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#92400e" font-weight="700">Servo power</text>
+<text x="412" y="619" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#92400e">SG90 stall current tops 600 mA. Add a 470 µF cap across</text>
+<text x="412" y="636" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#92400e">+5V/GND, or use a separate 5 V supply with grounds joined.</text>
+<rect x="780" y="580" width="210" height="65" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="792" y="602" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#92400e" font-weight="700">OLED pin order varies</text>
+<text x="792" y="619" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#92400e">Check the VCC/GND labels on</text>
+<text x="792" y="636" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#92400e">your board before wiring.</text>
+<rect x="40" y="250" width="240" height="82" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="52" y="272" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569" font-weight="700">Same-name flags are connected</text>
+<text x="52" y="289" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Every 5V flag is the Uno 5V pin;</text>
+<text x="52" y="306" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">every ground symbol is GND.</text>
+<text x="52" y="323" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Use the breadboard power rails.</text>
+<text x="40" y="420" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.08em">WIRE COLOURS</text>
+<line x1="40" y1="436" x2="66" y2="436" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+<text x="74" y="440" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">5 V power</text>
+<line x1="40" y1="456" x2="66" y2="456" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<text x="74" y="460" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Ground</text>
+<line x1="40" y1="476" x2="66" y2="476" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+<text x="74" y="480" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Servo PWM</text>
+<line x1="40" y1="496" x2="66" y2="496" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="74" y="500" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Trigger</text>
+<line x1="40" y1="516" x2="66" y2="516" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+<text x="74" y="520" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Echo</text>
+<line x1="40" y1="536" x2="66" y2="536" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>
+<text x="74" y="540" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">I2C SDA</text>
+<line x1="40" y1="556" x2="66" y2="556" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+<text x="74" y="560" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">I2C SCL</text>
+<text x="1076" y="682" text-anchor="end" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">RoboCraft wiring diagram · pin numbers match the pinout table</text>
+</svg>

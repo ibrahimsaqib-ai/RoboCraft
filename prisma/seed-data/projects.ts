@@ -1,4 +1,12 @@
-import { BuildTime, Difficulty, ProjectDomain, SourceType } from "@prisma/client";
+import {
+  BuildTime,
+  CodeLanguage,
+  Difficulty,
+  LogicLevel,
+  ProjectDomain,
+  SourceType,
+} from "@prisma/client";
+import { NATIVE_CONTENT } from "./native-content";
 
 export interface SeedProjectBomItem {
   componentSlug: string;
@@ -21,6 +29,14 @@ export interface SeedProject {
   pinoutTable?: Array<{ module: string; pin: string; targetPin: string; notes?: string }>;
   githubUrl?: string;
   youtubeUrl?: string;
+  schematicUrl?: string;
+  inputVoltage?: string;
+  logicLevel?: LogicLevel;
+  powerSource?: string;
+  safetyWarnings?: string[];
+  codeSnippet?: string;
+  codeLanguage?: CodeLanguage;
+  requiredLibraries?: string[];
   tags: string[];
   bom: SeedProjectBomItem[];
 }
@@ -39,15 +55,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     domain: "ROBOTICS",
     sourceType: "COMMUNITY",
     githubUrl: "https://github.com/robocraft-samples/line-follower-pid",
-    markdownGuide:
-      "## Overview\nThis weekend build pairs an Arduino Uno with two TCRT5000 IR sensors and an L298N motor driver.\n\n### Calibration\n1. Place both sensors over white surface and record analog baseline.\n2. Tune `Kp` and `Kd` constants until oscillation disappears on tight curves.",
-    pinoutTable: [
-      { module: "L298N", pin: "IN1 / IN2", targetPin: "D4 / D5", notes: "Left motor direction" },
-      { module: "L298N", pin: "ENA", targetPin: "D6 (PWM)", notes: "Left motor speed" },
-      { module: "L298N", pin: "IN3 / IN4", targetPin: "D7 / D8", notes: "Right motor direction" },
-      { module: "L298N", pin: "ENB", targetPin: "D9 (PWM)", notes: "Right motor speed" },
-      { module: "IR Sensors", pin: "OUT L / R", targetPin: "A0 / A1", notes: "Analog reflectance" },
-    ],
+    ...NATIVE_CONTENT["line-following-robot-l298n"],
     tags: ["robotics", "pid", "line-follower", "arduino", "l298n"],
     bom: [
       { componentSlug: "arduino-uno-r3" },
@@ -230,13 +238,7 @@ export const SEED_PROJECTS: SeedProject[] = [
     domain: "ROBOTICS",
     sourceType: "COMMUNITY",
     githubUrl: "https://github.com/robocraft-samples/oled-ultrasonic-radar",
-    markdownGuide:
-      "## Build Notes\nMount the HC-SR04 bracket directly onto the SG90 horn. Map polar `(angle, distance)` coordinates onto the 128x64 SSD1306 canvas.",
-    pinoutTable: [
-      { module: "HC-SR04", pin: "TRIG / ECHO", targetPin: "D9 / D10" },
-      { module: "SG90", pin: "PWM", targetPin: "D3" },
-      { module: "OLED SSD1306", pin: "SDA / SCL", targetPin: "A4 / A5" },
-    ],
+    ...NATIVE_CONTENT["radar-scanner-oled"],
     tags: ["radar", "ultrasonic", "oled", "servo"],
     bom: [
       { componentSlug: "arduino-uno-r3" },
@@ -881,26 +883,23 @@ export const SEED_PROJECTS: SeedProject[] = [
     slug: "wearable-heart-rate-spo2-monitor",
     title: "Wearable Heart Rate & SpO2 OLED Monitor",
     summary:
-      "Compact MAX30102 optical pulse oximeter rendering live BPM and blood-oxygen waveforms on a 0.96\" OLED.",
+      "Compact MAX30102 optical pulse oximeter showing live BPM and blood-oxygen readings on a 0.96\" OLED.",
     difficulty: "INTERMEDIATE",
     buildTime: "WEEKS",
     domain: "WEARABLES",
     sourceType: "COMMUNITY",
     githubUrl: "https://github.com/robocraft-samples/max30102-oled-pulse",
-    markdownGuide:
-      "## Overview\nUses I2C bus sharing between the MAX30102 pulse oximeter and SSD1306 OLED.\n\n### Tip\nUse a soft velcro strap to keep constant, gentle finger pressure on the optical window to avoid motion artifacts.",
-    pinoutTable: [
-      { module: "MAX30102", pin: "SDA / SCL", targetPin: "GPIO21 / GPIO22" },
-      { module: "OLED SSD1306", pin: "SDA / SCL", targetPin: "GPIO21 / GPIO22" },
-      { module: "MAX30102", pin: "VIN", targetPin: "3.3V" },
-    ],
+    ...NATIVE_CONTENT["wearable-heart-rate-spo2-monitor"],
     tags: ["wearable", "health", "max30102", "oled", "esp32"],
     bom: [
       { componentSlug: "esp32-devkit-v1" },
       { componentSlug: "max30102-pulse-ox" },
       { componentSlug: "oled-096-i2c" },
-      { componentSlug: "tp4056-charger" },
-      { componentSlug: "18650-battery-pack", isOptional: true },
+      {
+        componentSlug: "tp4056-charger",
+        isOptional: true,
+        notes: "Battery build only: charges a protected 1S 3.7 V LiPo, never a 2S pack",
+      },
     ],
   },
   {

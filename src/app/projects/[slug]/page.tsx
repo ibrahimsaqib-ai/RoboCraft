@@ -16,7 +16,12 @@ import { Navbar } from "@/components/Navbar";
 import { ProjectBomTable } from "@/components/ProjectBomTable";
 import { SchematicViewer } from "@/components/SchematicViewer";
 import { SafeMarkdown } from "@/components/SafeMarkdown";
-import { BuildVerifyButton } from "@/components/BuildVerifyButton";
+import { CodeBlock } from "@/components/CodeBlock";
+import { PowerSafetyCard } from "@/components/PowerSafetyCard";
+import {
+  ProjectActions,
+  ProjectActionsPlaceholder,
+} from "@/components/ProjectActions";
 import { getComponentsCatalog, getProjectBySlug } from "@/lib/catalog-service";
 
 interface PinoutRow {
@@ -153,12 +158,13 @@ async function ProjectDetailContent({
               )}
             </div>
 
-            {!isCurated && (
-              <BuildVerifyButton
+            <Suspense fallback={<ProjectActionsPlaceholder showVerify={!isCurated} />}>
+              <ProjectActions
                 slug={project.slug}
-                initialCount={project.buildVerificationsCount}
+                showVerify={!isCurated}
+                verificationsCount={project.buildVerificationsCount}
               />
-            )}
+            </Suspense>
           </div>
 
           {!isCurated && project.author && (
@@ -258,6 +264,13 @@ async function ProjectDetailContent({
               </section>
             )}
 
+            <PowerSafetyCard
+              inputVoltage={project.inputVoltage}
+              logicLevel={project.logicLevel}
+              powerSource={project.powerSource}
+              safetyWarnings={project.safetyWarnings}
+            />
+
             {/* Schematic Viewer */}
             <section>
               <SchematicViewer
@@ -306,6 +319,14 @@ async function ProjectDetailContent({
                   </table>
                 </div>
               </section>
+            )}
+
+            {project.codeSnippet && (
+              <CodeBlock
+                code={project.codeSnippet}
+                language={project.codeLanguage}
+                libraries={project.requiredLibraries}
+              />
             )}
 
             {/* Markdown Guide */}

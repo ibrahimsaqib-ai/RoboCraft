@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 700" width="1140" height="700">
+<rect width="1140" height="700" fill="#ffffff"/>
+<g opacity="0.5"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#e2e8f0"/></pattern></defs><rect width="1140" height="700" fill="url(#g)"/></g>
+<rect x="430" y="120" width="200" height="390" rx="12" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="530" y="146" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">Arduino Uno R3</text>
+<text x="530" y="163" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">5 V logic · VIN from battery</text>
+<line x1="416" y1="210" x2="430" y2="210" stroke="#0f172a" stroke-width="2"/>
+<rect x="412" y="206" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="440" y="214" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">A0</text>
+<line x1="416" y1="246" x2="430" y2="246" stroke="#0f172a" stroke-width="2"/>
+<rect x="412" y="242" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="440" y="250" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">A1</text>
+<line x1="630" y1="210" x2="644" y2="210" stroke="#0f172a" stroke-width="2"/>
+<rect x="640" y="206" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="620" y="214" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">D4</text>
+<line x1="630" y1="246" x2="644" y2="246" stroke="#0f172a" stroke-width="2"/>
+<rect x="640" y="242" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="620" y="250" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">D5</text>
+<line x1="630" y1="282" x2="644" y2="282" stroke="#0f172a" stroke-width="2"/>
+<rect x="640" y="278" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="620" y="286" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">D6 ~</text>
+<line x1="630" y1="318" x2="644" y2="318" stroke="#0f172a" stroke-width="2"/>
+<rect x="640" y="314" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="620" y="322" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">D7</text>
+<line x1="630" y1="354" x2="644" y2="354" stroke="#0f172a" stroke-width="2"/>
+<rect x="640" y="350" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="620" y="358" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">D8</text>
+<line x1="630" y1="390" x2="644" y2="390" stroke="#0f172a" stroke-width="2"/>
+<rect x="640" y="386" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="620" y="394" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">D9 ~</text>
+<line x1="480" y1="510" x2="480" y2="524" stroke="#0f172a" stroke-width="2"/>
+<rect x="476" y="520" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="480" y="500" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">5V</text>
+<line x1="530" y1="510" x2="530" y2="524" stroke="#0f172a" stroke-width="2"/>
+<rect x="526" y="520" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="530" y="500" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">GND</text>
+<line x1="580" y1="510" x2="580" y2="524" stroke="#0f172a" stroke-width="2"/>
+<rect x="576" y="520" width="8" height="8" rx="1.5" fill="#e2e8f0"/>
+<text x="580" y="500" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#ffffff">VIN</text>
+<rect x="760" y="120" width="200" height="390" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="860" y="146" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">L298N</text>
+<text x="860" y="163" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">Dual H-bridge</text>
+<line x1="746" y1="210" x2="760" y2="210" stroke="#475569" stroke-width="2"/>
+<rect x="742" y="206" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="770" y="214" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">IN1</text>
+<line x1="746" y1="246" x2="760" y2="246" stroke="#475569" stroke-width="2"/>
+<rect x="742" y="242" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="770" y="250" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">IN2</text>
+<line x1="746" y1="282" x2="760" y2="282" stroke="#475569" stroke-width="2"/>
+<rect x="742" y="278" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="770" y="286" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">ENA</text>
+<line x1="746" y1="318" x2="760" y2="318" stroke="#475569" stroke-width="2"/>
+<rect x="742" y="314" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="770" y="322" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">IN3</text>
+<line x1="746" y1="354" x2="760" y2="354" stroke="#475569" stroke-width="2"/>
+<rect x="742" y="350" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="770" y="358" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">IN4</text>
+<line x1="746" y1="390" x2="760" y2="390" stroke="#475569" stroke-width="2"/>
+<rect x="742" y="386" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="770" y="394" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">ENB</text>
+<line x1="960" y1="210" x2="974" y2="210" stroke="#475569" stroke-width="2"/>
+<rect x="970" y="206" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="950" y="214" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">OUT1</text>
+<line x1="960" y1="246" x2="974" y2="246" stroke="#475569" stroke-width="2"/>
+<rect x="970" y="242" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="950" y="250" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">OUT2</text>
+<line x1="960" y1="354" x2="974" y2="354" stroke="#475569" stroke-width="2"/>
+<rect x="970" y="350" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="950" y="358" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">OUT3</text>
+<line x1="960" y1="390" x2="974" y2="390" stroke="#475569" stroke-width="2"/>
+<rect x="970" y="386" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="950" y="394" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">OUT4</text>
+<line x1="810" y1="510" x2="810" y2="524" stroke="#475569" stroke-width="2"/>
+<rect x="806" y="520" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="810" y="500" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">+12V</text>
+<line x1="860" y1="510" x2="860" y2="524" stroke="#475569" stroke-width="2"/>
+<rect x="856" y="520" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="860" y="500" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">GND</text>
+<line x1="910" y1="510" x2="910" y2="524" stroke="#475569" stroke-width="2"/>
+<rect x="906" y="520" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="910" y="500" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">5V</text>
+<rect x="70" y="110" width="170" height="150" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="155" y="136" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">IR sensor (left)</text>
+<text x="155" y="153" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">TCRT5000 module</text>
+<line x1="240" y1="186" x2="254" y2="186" stroke="#475569" stroke-width="2"/>
+<rect x="250" y="182" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="230" y="190" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">VCC</text>
+<line x1="240" y1="212" x2="254" y2="212" stroke="#475569" stroke-width="2"/>
+<rect x="250" y="208" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="230" y="216" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">GND</text>
+<line x1="240" y1="238" x2="254" y2="238" stroke="#475569" stroke-width="2"/>
+<rect x="250" y="234" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="230" y="242" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">AO</text>
+<rect x="70" y="300" width="170" height="150" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="155" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">IR sensor (right)</text>
+<text x="155" y="343" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">TCRT5000 module</text>
+<line x1="240" y1="376" x2="254" y2="376" stroke="#475569" stroke-width="2"/>
+<rect x="250" y="372" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="230" y="380" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">VCC</text>
+<line x1="240" y1="402" x2="254" y2="402" stroke="#475569" stroke-width="2"/>
+<rect x="250" y="398" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="230" y="406" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">GND</text>
+<line x1="240" y1="428" x2="254" y2="428" stroke="#475569" stroke-width="2"/>
+<rect x="250" y="424" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="230" y="432" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">AO</text>
+<rect x="110" y="520" width="200" height="110" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="210" y="546" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#0f172a">2S 18650 pack</text>
+<text x="210" y="563" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">7.4 V nominal · via switch</text>
+<line x1="310" y1="584" x2="324" y2="584" stroke="#475569" stroke-width="2"/>
+<rect x="320" y="580" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="300" y="588" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">+</text>
+<line x1="310" y1="610" x2="324" y2="610" stroke="#475569" stroke-width="2"/>
+<rect x="320" y="606" width="8" height="8" rx="1.5" fill="#475569"/>
+<text x="300" y="614" text-anchor="end" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#0f172a">−</text>
+<circle cx="1070" cy="228" r="30" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="1070" y="235" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f172a">M</text>
+<text x="1070" y="278" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">Left motor</text>
+<circle cx="1070" cy="372" r="30" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+<text x="1070" y="379" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0f172a">M</text>
+<text x="1070" y="422" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#475569">Right motor</text>
+<path d="M644 210 L746 210" fill="none" stroke="#ea580c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 246 L746 246" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 282 L746 282" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 318 L746 318" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 354 L746 354" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M644 390 L746 390" fill="none" stroke="#db2777" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 238 L345 238 L345 210 L416 210" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 428 L375 428 L375 246 L416 246" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 186 L288 186" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 376 L288 376" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 212 L294 212 L294 222" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 402 L294 402 L294 412" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 524 L480 558" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M530 524 L530 544 L530 554" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M580 524 L580 558" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M810 524 L810 558" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M860 524 L860 544 L860 554" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M324 584 L358 584" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M324 610 L364 610 L364 620" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M974 210 L1010 210 L1010 216 L1040 216" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M974 246 L1020 246 L1020 240 L1040 240" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M974 354 L1010 354 L1010 360 L1040 360" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M974 390 L1020 390 L1020 384 L1040 384" fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="44" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">2WD Line-Following Robot: wiring</text>
+<text x="32" y="68" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Arduino Uno + L298N dual H-bridge + two TCRT5000 IR line sensors, powered by a 2S 18650 pack</text>
+<rect x="288" y="175" width="32" height="22" rx="11" fill="#dc2626"/>
+<text x="304" y="190" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">5V</text>
+<rect x="288" y="365" width="32" height="22" rx="11" fill="#dc2626"/>
+<text x="304" y="380" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">5V</text>
+<line x1="282" y1="222" x2="306" y2="222" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="287" y1="228" x2="301" y2="228" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="291.5" y1="234" x2="296.5" y2="234" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="282" y1="412" x2="306" y2="412" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="287" y1="418" x2="301" y2="418" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="291.5" y1="424" x2="296.5" y2="424" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<rect x="464" y="558" width="32" height="22" rx="11" fill="#dc2626"/>
+<text x="480" y="573" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">5V</text>
+<line x1="518" y1="554" x2="542" y2="554" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="523" y1="560" x2="537" y2="560" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="527.5" y1="566" x2="532.5" y2="566" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<rect x="556" y="558" width="48" height="22" rx="11" fill="#dc2626"/>
+<text x="580" y="573" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">VBAT</text>
+<rect x="786" y="558" width="48" height="22" rx="11" fill="#dc2626"/>
+<text x="810" y="573" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">VBAT</text>
+<line x1="848" y1="554" x2="872" y2="554" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="853" y1="560" x2="867" y2="560" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="857.5" y1="566" x2="862.5" y2="566" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<rect x="358" y="573" width="48" height="22" rx="11" fill="#dc2626"/>
+<text x="382" y="588" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#ffffff">VBAT</text>
+<line x1="352" y1="620" x2="376" y2="620" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="357" y1="626" x2="371" y2="626" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<line x1="361.5" y1="632" x2="366.5" y2="632" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<rect x="740" y="606" width="360" height="65" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+<text x="752" y="628" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#92400e" font-weight="700">L298N jumpers</text>
+<text x="752" y="645" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#92400e">Remove ENA and ENB jumpers (PWM from D6/D9).</text>
+<text x="752" y="662" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#92400e">Keep the 5V-EN jumper on; leave its 5V pin unconnected.</text>
+<rect x="400" y="606" width="290" height="65" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="412" y="628" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569" font-weight="700">Same-name flags are connected</text>
+<text x="412" y="645" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">All VBAT flags join, all 5V flags join,</text>
+<text x="412" y="662" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">and every ground symbol is one common GND.</text>
+<text x="990" y="520" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#64748b" letter-spacing="0.08em">WIRE COLOURS</text>
+<line x1="990" y1="536" x2="1016" y2="536" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+<text x="1024" y="540" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Power</text>
+<line x1="990" y1="556" x2="1016" y2="556" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+<text x="1024" y="560" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Ground</text>
+<line x1="990" y1="576" x2="1016" y2="576" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>
+<text x="1024" y="580" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Analog sensor</text>
+<line x1="990" y1="596" x2="1016" y2="596" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<text x="1024" y="600" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Motor</text>
+<text x="1116" y="682" text-anchor="end" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">RoboCraft wiring diagram · pin numbers match the pinout table</text>
+</svg>

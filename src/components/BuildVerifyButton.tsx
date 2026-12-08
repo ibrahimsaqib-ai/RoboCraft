@@ -7,14 +7,16 @@ import { ShieldCheck } from "lucide-react";
 interface BuildVerifyButtonProps {
   slug: string;
   initialCount: number;
+  initialVerified: boolean;
 }
 
 export function BuildVerifyButton({
   slug,
   initialCount,
+  initialVerified,
 }: BuildVerifyButtonProps) {
   const [count, setCount] = useState(initialCount);
-  const [verified, setVerified] = useState(false);
+  const [verified, setVerified] = useState(initialVerified);
   const [loading, setLoading] = useState(false);
   const [needsLogin, setNeedsLogin] = useState(false);
 

@@ -50,6 +50,16 @@ enum SourceType {
   COMMUNITY
 }
 
+enum LogicLevel {
+  LOGIC_3V3
+  LOGIC_5V
+}
+
+enum CodeLanguage {
+  ARDUINO_CPP
+  MICROPYTHON
+}
+
 enum ProjectStatus {
   PENDING
   APPROVED
@@ -114,33 +124,42 @@ model StarterKitComponent {
 }
 
 model Project {
-  id              String              @id @default(uuid())
-  title           String
-  slug            String              @unique
-  summary         String
-  coverImageUrl   String?
-  difficulty      Difficulty
-  buildTime       BuildTime
-  domain          ProjectDomain
-  sourceType      SourceType
-  status          ProjectStatus       @default(PENDING)
-  sourceSite      String?
-  externalUrl     String?
-  markdownGuide   String?
-  pinoutTable     Json?
-  schematicUrl    String?
-  githubUrl       String?
-  youtubeUrl      String?
-  cadUrl          String?
-  tags            String[]            @default([])
-  rejectionReason String?
-  authorId        String?
-  author          User?               @relation("AuthorProjects", fields: [authorId], references: [id], onDelete: SetNull)
-  components      ProjectComponent[]
-  verifications   BuildVerification[]
-  bookmarks       Bookmark[]
-  createdAt       DateTime            @default(now())
-  updatedAt       DateTime            @updatedAt
+  id                String              @id @default(uuid())
+  title             String
+  slug              String              @unique
+  summary           String
+  coverImageUrl     String?
+  difficulty        Difficulty
+  buildTime         BuildTime
+  domain            ProjectDomain
+  sourceType        SourceType
+  status            ProjectStatus       @default(PENDING)
+  sourceSite        String?
+  externalUrl       String?
+  markdownGuide     String?
+  pinoutTable       Json?
+  schematicUrl      String?
+  githubUrl         String?
+  youtubeUrl        String?
+  cadUrl            String?
+  tags              String[]            @default([])
+  // Power & safety (Phase 9)
+  inputVoltage      String?
+  logicLevel        LogicLevel?
+  powerSource       String?
+  safetyWarnings    String[]            @default([])
+  // Firmware (Phase 9)
+  codeSnippet       String?
+  codeLanguage      CodeLanguage?
+  requiredLibraries String[]            @default([])
+  rejectionReason   String?
+  authorId          String?
+  author            User?               @relation("AuthorProjects", fields: [authorId], references: [id], onDelete: SetNull)
+  components        ProjectComponent[]
+  verifications     BuildVerification[]
+  bookmarks         Bookmark[]
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
 
   @@index([status])
   @@index([difficulty, buildTime, domain, sourceType])
