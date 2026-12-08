@@ -19,6 +19,18 @@ export function isSupabaseConfigured(): boolean {
   );
 }
 
+function toSessionUser(u: SessionUser): SessionUser {
+  return {
+    id: u.id,
+    email: u.email,
+    username: u.username,
+    name: u.name,
+    avatarUrl: u.avatarUrl,
+    role: u.role,
+    githubUrl: u.githubUrl,
+  };
+}
+
 function sanitizeUsername(raw: string): string {
   const cleaned = raw
     .toLowerCase()
@@ -52,15 +64,7 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
     });
 
     if (existing) {
-      return {
-        id: existing.id,
-        email: existing.email,
-        username: existing.username,
-        name: existing.name,
-        avatarUrl: existing.avatarUrl,
-        role: existing.role,
-        githubUrl: existing.githubUrl,
-      };
+      return toSessionUser(existing);
     }
 
     const meta = authUser.user_metadata ?? {};
@@ -97,15 +101,7 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
       },
     });
 
-    return {
-      id: created.id,
-      email: created.email,
-      username: created.username,
-      name: created.name,
-      avatarUrl: created.avatarUrl,
-      role: created.role,
-      githubUrl: created.githubUrl,
-    };
+    return toSessionUser(created);
   } catch (err) {
     console.warn("getCurrentUser failed:", err);
     return null;

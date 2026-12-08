@@ -8,6 +8,7 @@ import {
 } from "@prisma/client";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { slugify } from "@/lib/slugify";
 
 interface SubmitBomItem {
   componentId: string;
@@ -21,16 +22,6 @@ interface SubmitPinoutRow {
   pin: string;
   targetPin: string;
   notes?: string;
-}
-
-function slugify(title: string): string {
-  return (
-    title
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .slice(0, 60) || "project"
-  );
 }
 
 export async function POST(request: NextRequest) {
@@ -95,7 +86,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const baseSlug = slugify(title);
+  const baseSlug = slugify(title, 60, "project");
   const existing = await prisma.project.findUnique({
     where: { slug: baseSlug },
     select: { id: true },

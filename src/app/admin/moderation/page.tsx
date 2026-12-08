@@ -71,11 +71,7 @@ async function ModerationContent() {
       initialProjects={pendingProjects.map((p) => ({
         id: p.id,
         title: p.title,
-        slug: p.slug,
         summary: p.summary,
-        difficulty: p.difficulty,
-        buildTime: p.buildTime,
-        domain: p.domain,
         authorUsername: p.author?.username ?? "unknown",
         bomCount: p._count.components,
       }))}

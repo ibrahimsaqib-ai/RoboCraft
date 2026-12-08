@@ -43,7 +43,6 @@ async function PortfolioContent({
       title: string;
       summary: string;
       difficulty: string;
-      buildTime: string;
       verificationsCount: number;
     }>;
   } | null = null;
@@ -70,7 +69,6 @@ async function PortfolioContent({
             title: p.title,
             summary: p.summary,
             difficulty: p.difficulty,
-            buildTime: p.buildTime,
             verificationsCount: p._count.verifications,
           })),
         };
@@ -91,7 +89,6 @@ async function PortfolioContent({
           title: p.title,
           summary: p.summary,
           difficulty: p.difficulty,
-          buildTime: p.buildTime,
           verificationsCount: 0,
         })
       ),

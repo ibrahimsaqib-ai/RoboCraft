@@ -56,8 +56,6 @@ async function BookmarksContent() {
           slug: true,
           title: true,
           summary: true,
-          difficulty: true,
-          buildTime: true,
         },
       },
     },

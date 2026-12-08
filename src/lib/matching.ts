@@ -69,20 +69,7 @@ export interface SubstituteMatch {
 
 export type MatchTier = "READY" | "ALMOST_THERE" | "BROWSE";
 
-export interface MatchedProjectResult {
-  id: string;
-  slug: string;
-  title: string;
-  summary: string;
-  coverImageUrl: string | null;
-  difficulty: Difficulty;
-  buildTime: BuildTime;
-  domain: ProjectDomain;
-  sourceType: SourceType;
-  sourceSite: string | null;
-  externalUrl: string | null;
-  tags: string[];
-  buildVerificationsCount: number;
+export interface MatchedProjectResult extends Omit<MatchableProject, "bom"> {
   matchedCount: number;
   totalRequired: number;
   missingCount: number;

@@ -8,6 +8,7 @@ import {
   type MatchableProject,
   type MatchedProjectResult,
   type MatchFilters,
+  type ProjectBomEntry,
 } from "@/lib/matching";
 import { SEED_COMPONENTS } from "../../prisma/seed-data/components";
 import { SEED_KITS } from "../../prisma/seed-data/kits";
@@ -43,6 +44,48 @@ function isDatabaseConfigured(): boolean {
   return Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.trim().length > 0);
 }
 
+function toCatalogComponent(c: CatalogComponent): CatalogComponent {
+  return {
+    id: c.id,
+    slug: c.slug,
+    name: c.name,
+    category: c.category,
+    aliases: c.aliases,
+    equivalentGroup: c.equivalentGroup,
+    isCommonPassive: c.isCommonPassive,
+  };
+}
+
+function toBomEntry(
+  component: CatalogComponent,
+  item: { quantity?: number; isOptional?: boolean; notes?: string | null }
+): ProjectBomEntry {
+  return {
+    componentId: component.id,
+    componentSlug: component.slug,
+    componentName: component.name,
+    category: component.category,
+    quantity: item.quantity ?? 1,
+    isOptional: item.isOptional ?? false,
+    notes: item.notes ?? null,
+    equivalentGroup: component.equivalentGroup,
+    isCommonPassive: component.isCommonPassive,
+  };
+}
+
+function summarizeMatches(
+  dataSource: DataSourceMode,
+  results: MatchedProjectResult[]
+) {
+  return {
+    dataSource,
+    total: results.length,
+    readyCount: results.filter((r) => r.matchTier === "READY").length,
+    almostThereCount: results.filter((r) => r.matchTier === "ALMOST_THERE").length,
+    results,
+  };
+}
+
 function getFallbackComponents(): CatalogComponent[] {
   return SEED_COMPONENTS.map((c) => ({
     id: c.slug,
@@ -55,8 +98,12 @@ function getFallbackComponents(): CatalogComponent[] {
   }));
 }
 
+function getFallbackComponentsBySlug(): Map<string, CatalogComponent> {
+  return new Map(getFallbackComponents().map((c) => [c.slug, c]));
+}
+
 function getFallbackProjects(): MatchableProject[] {
-  const compBySlug = new Map(getFallbackComponents().map((c) => [c.slug, c]));
+  const compBySlug = getFallbackComponentsBySlug();
 
   return SEED_PROJECTS.map((p) => ({
     id: p.slug,
@@ -72,20 +119,7 @@ function getFallbackProjects(): MatchableProject[] {
     externalUrl: p.externalUrl ?? null,
     tags: p.tags,
     buildVerificationsCount: 0,
-    bom: p.bom.map((b) => {
-      const comp = compBySlug.get(b.componentSlug)!;
-      return {
-        componentId: comp.id,
-        componentSlug: comp.slug,
-        componentName: comp.name,
-        category: comp.category,
-        quantity: b.quantity ?? 1,
-        isOptional: b.isOptional ?? false,
-        notes: b.notes ?? null,
-        equivalentGroup: comp.equivalentGroup,
-        isCommonPassive: comp.isCommonPassive,
-      };
-    }),
+    bom: p.bom.map((b) => toBomEntry(compBySlug.get(b.componentSlug)!, b)),
   }));
 }
 
@@ -116,15 +150,7 @@ export async function getComponentsCatalog(): Promise<{
       const rows = await prisma.component.findMany({
         orderBy: [{ category: "asc" }, { name: "asc" }],
       });
-      const components: CatalogComponent[] = rows.map((r) => ({
-        id: r.id,
-        slug: r.slug,
-        name: r.name,
-        category: r.category,
-        aliases: r.aliases,
-        equivalentGroup: r.equivalentGroup,
-        isCommonPassive: r.isCommonPassive,
-      }));
+      const components = rows.map(toCatalogComponent);
       return {
         dataSource: "database",
         components,
@@ -217,15 +243,7 @@ export async function matchProjects(
         }),
       ]);
 
-      const catalog: CatalogComponent[] = allDbComponents.map((c) => ({
-        id: c.id,
-        slug: c.slug,
-        name: c.name,
-        category: c.category,
-        aliases: c.aliases,
-        equivalentGroup: c.equivalentGroup,
-        isCommonPassive: c.isCommonPassive,
-      }));
+      const catalog = allDbComponents.map(toCatalogComponent);
 
       const matchable: MatchableProject[] = dbProjects.map((p) => ({
         id: p.id,
@@ -241,17 +259,7 @@ export async function matchProjects(
         externalUrl: p.externalUrl,
         tags: p.tags,
         buildVerificationsCount: p._count.verifications,
-        bom: p.components.map((pc) => ({
-          componentId: pc.componentId,
-          componentSlug: pc.component.slug,
-          componentName: pc.component.name,
-          category: pc.component.category,
-          quantity: pc.quantity,
-          isOptional: pc.isOptional,
-          notes: pc.notes,
-          equivalentGroup: pc.component.equivalentGroup,
-          isCommonPassive: pc.component.isCommonPassive,
-        })),
+        bom: p.components.map((pc) => toBomEntry(pc.component, pc)),
       }));
 
       const results = scoreAndRankProjects(
@@ -261,13 +269,7 @@ export async function matchProjects(
         filters
       );
 
-      return {
-        dataSource: "database",
-        total: results.length,
-        readyCount: results.filter((r) => r.matchTier === "READY").length,
-        almostThereCount: results.filter((r) => r.matchTier === "ALMOST_THERE").length,
-        results,
-      };
+      return summarizeMatches("database", results);
     } catch (err) {
       console.warn("Falling back to seed projects for matching:", err);
     }
@@ -277,13 +279,7 @@ export async function matchProjects(
   const matchable = getFallbackProjects();
   const results = scoreAndRankProjects(matchable, ownedComponentIds, catalog, filters);
 
-  return {
-    dataSource: "seed-fallback",
-    total: results.length,
-    readyCount: results.filter((r) => r.matchTier === "READY").length,
-    almostThereCount: results.filter((r) => r.matchTier === "ALMOST_THERE").length,
-    results,
-  };
+  return summarizeMatches("seed-fallback", results);
 }
 
 export async function getProjectBySlug(slug: string) {
@@ -340,17 +336,7 @@ export async function getProjectBySlug(slug: string) {
           createdAt: project.createdAt,
           author: project.author,
           buildVerificationsCount: project._count.verifications,
-          bom: project.components.map((pc) => ({
-            componentId: pc.componentId,
-            componentSlug: pc.component.slug,
-            componentName: pc.component.name,
-            category: pc.component.category,
-            quantity: pc.quantity,
-            isOptional: pc.isOptional,
-            notes: pc.notes,
-            equivalentGroup: pc.component.equivalentGroup,
-            isCommonPassive: pc.component.isCommonPassive,
-          })),
+          bom: project.components.map((pc) => toBomEntry(pc.component, pc)),
         },
       };
     } catch (err) {
@@ -363,7 +349,7 @@ export async function getProjectBySlug(slug: string) {
     return { dataSource: "seed-fallback" as DataSourceMode, project: null };
   }
 
-  const compBySlug = new Map(getFallbackComponents().map((c) => [c.slug, c]));
+  const compBySlug = getFallbackComponentsBySlug();
 
   return {
     dataSource: "seed-fallback" as DataSourceMode,
@@ -394,20 +380,7 @@ export async function getProjectBySlug(slug: string) {
         githubUrl: "https://github.com/ibrahimsaqib-ai/RoboCraft",
       },
       buildVerificationsCount: 0,
-      bom: seed.bom.map((b) => {
-        const comp = compBySlug.get(b.componentSlug)!;
-        return {
-          componentId: comp.id,
-          componentSlug: comp.slug,
-          componentName: comp.name,
-          category: comp.category,
-          quantity: b.quantity ?? 1,
-          isOptional: b.isOptional ?? false,
-          notes: b.notes ?? null,
-          equivalentGroup: comp.equivalentGroup,
-          isCommonPassive: comp.isCommonPassive,
-        };
-      }),
+      bom: seed.bom.map((b) => toBomEntry(compBySlug.get(b.componentSlug)!, b)),
     },
   };
 }

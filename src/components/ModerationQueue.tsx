@@ -6,11 +6,7 @@ import { CheckCircle2, XCircle } from "lucide-react";
 export interface PendingProjectItem {
   id: string;
   title: string;
-  slug: string;
   summary: string;
-  difficulty: string;
-  buildTime: string;
-  domain: string;
   authorUsername: string;
   bomCount: number;
 }

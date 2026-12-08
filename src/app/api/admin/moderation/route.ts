@@ -2,16 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ProjectStatus, RequestStatus } from "@prisma/client";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-
-function slugify(name: string): string {
-  return (
-    name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "")
-      .slice(0, 50) || "component"
-  );
-}
+import { slugify } from "@/lib/slugify";
 
 export async function POST(request: NextRequest) {
   const user = await getCurrentUser();
@@ -79,7 +70,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (decision === "APPROVED") {
-      const baseSlug = slugify(reqRecord.name);
+      const baseSlug = slugify(reqRecord.name, 50, "component");
       const exists = await prisma.component.findUnique({
         where: { slug: baseSlug },
         select: { id: true },
