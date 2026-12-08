@@ -13,6 +13,25 @@ function tableCells(line: string): string[] {
   return line.trim().slice(1, -1).split("|").map((cell) => cell.trim().replace(/<br\s*\/?>/gi, " "));
 }
 
+/**
+ * Swaps decorative symbols (arrows, dashes, emoji) for plain words, so AI
+ * replies and older guides read as plain English. Code is left untouched.
+ */
+export function plainText(text: string): string {
+  return text
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/\s*(?:→|⇒|➜|➔|-->|->)\s*/g, " to ")
+    .replace(/(\d)\s*[–—]\s*(\d)/g, "$1 to $2")
+    .replace(/\s*[—–]\s*/g, ", ")
+    .replace(/(\d)\s*×\s*(\d)/g, "$1 x $2")
+    .replace(/×\s*(\d+)/g, "$1 pieces")
+    .replace(/(\d+)\s*×/g, "$1 x")
+    .replace(/\s*·\s*/g, ", ")
+    .replace(/…/g, "...")
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{2022}]+ ?/gu, "")
+    .replace(/ {2,}/g, " ");
+}
+
 function renderInline(text: string): ReactNode[] {
   // Split on `code` and **bold** tokens safely without HTML injection
   const tokens = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
@@ -30,11 +49,12 @@ function renderInline(text: string): ReactNode[] {
     if (token.startsWith("**") && token.endsWith("**") && token.length >= 4) {
       return (
         <strong key={idx} className="font-semibold text-slate-900">
-          {token.slice(2, -2)}
+          {plainText(token.slice(2, -2))}
         </strong>
       );
     }
-    return token;
+    // Single *emphasis* markers would otherwise show as stars.
+    return plainText(token.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, "$1$2"));
   });
 }
 
@@ -176,6 +196,12 @@ export function SafeMarkdown({ content }: { content: string }) {
       continue;
     }
 
+    // Horizontal rule (---, ***): the gap between blocks already separates them.
+    if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) {
+      i++;
+      continue;
+    }
+
     // Blank line
     if (line.trim() === "") {
       i++;
@@ -191,6 +217,7 @@ export function SafeMarkdown({ content }: { content: string }) {
       lines[i].trim() !== "" &&
       !/^#{1,6}\s+/.test(lines[i]) &&
       !/^\s*>/.test(lines[i]) &&
+      !/^\s*([-*_])(\s*\1){2,}\s*$/.test(lines[i]) &&
       !isTableRow(lines[i]) &&
       !lines[i].trim().startsWith("```") &&
       !/^[-*]\s+/.test(lines[i].trim()) &&

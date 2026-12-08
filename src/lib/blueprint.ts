@@ -101,6 +101,7 @@ Rules:
 - Use only parts from the list, referenced by their exact "id" in "bom". You don't have to use every part, but include a microcontroller if one is listed. Generic consumables (jumper wires, breadboard, resistors, USB cable) may go in "extraParts"; never add other modules or sensors.
 - Wiring must be electrically correct: match logic levels (add a level shifter note or choose safe pins), never power motors or servos from a microcontroller's 5V pin when they need more current, and share ground between supplies.
 - Never involve mains (110-240 V AC) wiring.
+- Write every text field in plain English. Do not use decorative symbols such as arrows, bullets, em dashes or multiplication signs; write words instead (for example "to", "and", "x2" becomes "2 pieces").
 - The code must match the pinout table exactly.
 - Reply with one JSON object only, no prose and no code fences, following this schema:
 ${SCHEMA_DESCRIPTION}`;

@@ -17,7 +17,7 @@ type EmailOutcome = "sent" | "failed" | "not_configured" | "no_author";
 const EMAIL_MESSAGES: Record<EmailOutcome, string> = {
   sent: "The student has been emailed.",
   failed: "The email couldn't be sent, so let the student know another way.",
-  not_configured: "Email isn't set up yet (BREVO_API_KEY / MAIL_FROM_EMAIL), so no email went out.",
+  not_configured: "Email isn't set up yet, so no email went out.",
   no_author: "This project has no author account, so no email went out.",
 };
 
@@ -122,7 +122,6 @@ export function ReviewPanel({ projectId, checks }: { projectId: string; checks: 
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-medium text-slate-800">{check.label}</span>
                   <span className={`block text-xs ${check.ok ? "text-slate-500" : "text-amber-700"}`}>
-                    {check.ok ? "" : "⚠ "}
                     {check.hint}
                   </span>
                 </span>
@@ -160,7 +159,7 @@ export function ReviewPanel({ projectId, checks }: { projectId: string; checks: 
           className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
         />
         <div className="mt-2 flex items-center justify-between gap-3">
-          <span className="text-[11px] text-slate-400">Enter to send · Shift+Enter for a new line</span>
+          <span className="text-[11px] text-slate-400">Press Enter to send. Hold Shift and press Enter for a new line.</span>
           <button
             type="button"
             onClick={() => void decide("REJECTED")}

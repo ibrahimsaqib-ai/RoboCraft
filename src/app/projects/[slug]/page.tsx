@@ -201,7 +201,7 @@ async function ProjectDetailContent({
                 </h2>
                 <p className="mt-1 text-sm text-slate-600">
                   RoboCraft catalogs verified BOMs so you know you can build this before
-                  clicking out—all schematics and source code remain on the original
+                  clicking out. All schematics and source code remain on the original
                   author&apos;s page.
                 </p>
               </div>

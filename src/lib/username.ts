@@ -26,7 +26,7 @@ const RESERVED_USERNAMES = new Set([
 /** Returns a human-readable problem with the username, or null if it is valid. */
 export function validateUsername(username: string): string | null {
   if (username.length < USERNAME_MIN_LENGTH || username.length > USERNAME_MAX_LENGTH) {
-    return `Usernames are ${USERNAME_MIN_LENGTH}–${USERNAME_MAX_LENGTH} characters.`;
+    return `Usernames are ${USERNAME_MIN_LENGTH} to ${USERNAME_MAX_LENGTH} characters.`;
   }
   if (!USERNAME_PATTERN.test(username)) {
     return "Use lowercase letters, numbers, - or _, starting with a letter or number.";

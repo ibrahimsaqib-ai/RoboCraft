@@ -25,3 +25,19 @@ test("renders tables and callouts as their own blocks", () => {
   const out = blocks(md) as Array<{ type: string }>;
   assert.deepEqual(out.map((b) => b.type), ["p", "div", "blockquote", "p"]);
 });
+
+test("plainText swaps decorative symbols for words", async () => {
+  const { plainText } = await import("../../components/SafeMarkdown");
+  assert.equal(plainText("ECHO → GPIO 18"), "ECHO to GPIO 18");
+  assert.equal(plainText("Use 7–12 V"), "Use 7 to 12 V");
+  assert.equal(plainText("Beginner · Weekend"), "Beginner, Weekend");
+  assert.equal(plainText("TT motor ×2"), "TT motor 2 pieces");
+  assert.equal(plainText("⚠️ Unplug first"), "Unplug first");
+  assert.equal(plainText("Wire it — carefully"), "Wire it, carefully");
+});
+
+test("horizontal rules and single-star emphasis don't show as symbols", () => {
+  const out = blocks("Part one\n---\nPart *two*") as Array<{ props: { children: unknown } }>;
+  assert.equal(out.length, 2);
+  assert.deepEqual(out[1].props.children, ["Part two"]);
+});

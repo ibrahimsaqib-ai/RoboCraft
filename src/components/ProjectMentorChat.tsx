@@ -336,7 +336,7 @@ export function ProjectMentorChat({
                       {MAX_USER_MESSAGE_LENGTH.toLocaleString("en-US")} characters
                     </span>
                   ) : (
-                    "Enter to send · Shift+Enter for a new line"
+                    "Press Enter to send. Hold Shift and press Enter for a new line."
                   )}
                 </p>
               </form>

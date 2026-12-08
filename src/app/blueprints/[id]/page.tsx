@@ -61,7 +61,7 @@ async function BlueprintContent({ params }: { params: Promise<{ id: string }> })
         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
         <div>
           <p className="text-sm font-bold text-amber-900">
-            AI-Generated Blueprint — verify wiring &amp; voltage levels before powering on
+            AI generated blueprint. Verify the wiring and voltage levels before powering on.
           </p>
           <p className="mt-1 text-xs text-amber-800">
             An AI designed this from your parts and no human has checked it. Compare every connection
