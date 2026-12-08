@@ -1,5 +1,18 @@
 import type { ReactNode } from "react";
 
+function isTableRow(line: string): boolean {
+  const t = line.trim();
+  return t.startsWith("|") && t.endsWith("|") && t.length > 1;
+}
+
+function isTableSeparator(line: string): boolean {
+  return /^\s*\|(\s*:?-{2,}:?\s*\|)+\s*$/.test(line);
+}
+
+function tableCells(line: string): string[] {
+  return line.trim().slice(1, -1).split("|").map((cell) => cell.trim().replace(/<br\s*\/?>/gi, " "));
+}
+
 function renderInline(text: string): ReactNode[] {
   // Split on `code` and **bold** tokens safely without HTML injection
   const tokens = text.split(/(`[^`]+`|\*\*[^*]+\*\*)/g);
@@ -53,30 +66,77 @@ export function SafeMarkdown({ content }: { content: string }) {
       continue;
     }
 
-    // Headings
-    if (line.startsWith("### ")) {
+    // Table: a | row followed by a |---| separator row.
+    if (isTableRow(line) && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+      const header = tableCells(line);
+      const rows: string[][] = [];
+      i += 2;
+      while (i < lines.length && isTableRow(lines[i])) {
+        rows.push(tableCells(lines[i]));
+        i++;
+      }
       blocks.push(
-        <h4 key={`h4-${i}`} className="mt-4 text-base font-bold text-slate-900">
-          {renderInline(line.slice(4))}
-        </h4>
+        <div key={`table-${i}`} className="overflow-x-auto rounded-xl border border-slate-200">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-slate-50 text-slate-600">
+              <tr>
+                {header.map((cell, idx) => (
+                  <th key={idx} className="px-3 py-2 font-semibold">
+                    {renderInline(cell)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-700">
+              {rows.map((row, r) => (
+                <tr key={r}>
+                  {header.map((_, idx) => (
+                    <td key={idx} className="px-3 py-2 align-top">
+                      {renderInline(row[idx] ?? "")}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       );
-      i++;
       continue;
     }
-    if (line.startsWith("## ")) {
+
+    // Blockquote / callout
+    if (/^\s*>/.test(line)) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && /^\s*>/.test(lines[i])) {
+        quoteLines.push(lines[i].replace(/^\s*>\s?/, ""));
+        i++;
+      }
       blocks.push(
-        <h3 key={`h3-${i}`} className="mt-5 text-lg font-bold text-slate-900">
-          {renderInline(line.slice(3))}
-        </h3>
+        <blockquote
+          key={`quote-${i}`}
+          className="rounded-r-lg border-l-4 border-amber-400 bg-amber-50 px-3 py-2 text-sm text-slate-700"
+        >
+          {quoteLines.map((q, idx) => (
+            <p key={idx}>{renderInline(q)}</p>
+          ))}
+        </blockquote>
       );
-      i++;
       continue;
     }
-    if (line.startsWith("# ")) {
+
+    // Headings: # to ######; deeper levels share the smallest style.
+    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
+    if (heading) {
+      const level = heading[1].length;
+      const text = renderInline(heading[2]);
       blocks.push(
-        <h2 key={`h2-${i}`} className="mt-5 text-xl font-bold text-slate-900">
-          {renderInline(line.slice(2))}
-        </h2>
+        level === 1 ? (
+          <h2 key={`h-${i}`} className="mt-5 text-xl font-bold text-slate-900">{text}</h2>
+        ) : level === 2 ? (
+          <h3 key={`h-${i}`} className="mt-5 text-lg font-bold text-slate-900">{text}</h3>
+        ) : (
+          <h4 key={`h-${i}`} className="mt-4 text-base font-bold text-slate-900">{text}</h4>
+        )
       );
       i++;
       continue;
@@ -122,12 +182,16 @@ export function SafeMarkdown({ content }: { content: string }) {
       continue;
     }
 
-    // Paragraph
-    const paraLines: string[] = [];
+    // Paragraph. The first line is always taken, so text like "#include" or
+    // a half-streamed "#" can never stall the loop.
+    const paraLines: string[] = [line];
+    i++;
     while (
       i < lines.length &&
       lines[i].trim() !== "" &&
-      !lines[i].startsWith("#") &&
+      !/^#{1,6}\s+/.test(lines[i]) &&
+      !/^\s*>/.test(lines[i]) &&
+      !isTableRow(lines[i]) &&
       !lines[i].trim().startsWith("```") &&
       !/^[-*]\s+/.test(lines[i].trim()) &&
       !/^\d+\.\s+/.test(lines[i].trim())

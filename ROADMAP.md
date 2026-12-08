@@ -26,7 +26,7 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
   - `ProjectComponent`: `id`, `projectId`, `componentId`, `quantity`, `isOptional`, `notes` (unique on `[projectId, componentId]`).
   - `BuildVerification` & `Bookmark`: Unique per `[userId, projectId]`.
   - `ComponentRequest`: Track user-submitted missing part requests (`id`, `userId`, `name`, `category`, `notes`, `status`).
-- [ ] **Database Migrations:** Run initial Prisma migration and verify indexes on `Project(status)`, `Component(equivalentGroup)`, and `ProjectComponent(projectId, componentId)`. *(Requires `.env` with Supabase `DATABASE_URL` & `DIRECT_URL`)*
+- [x] **Database Migrations:** Run initial Prisma migration and verify indexes on `Project(status)`, `Component(equivalentGroup)`, and `ProjectComponent(projectId, componentId)`. *(Requires `.env` with Supabase `DATABASE_URL` & `DIRECT_URL`)*
 - [x] **Seed Script (`prisma/seed.ts`):**
   - Seed canonical components across all 6 trays with `aliases[]` and conservative `equivalentGroup` mappings (avoiding unsafe 3.3V/5V or shield-incompatible groupings).
   - Seed **Starter Kit Presets** (e.g., *Arduino Uno Starter Kit*, *ESP32 IoT Kit*) so students can populate 20+ parts in one click.
@@ -154,12 +154,12 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 ## Phase 11: NVIDIA NIM API Integration (Custom Project Generator & AI Backend)
 **Goal:** Power both runtime custom project generation (when no catalog match exists) and the AI Mentor chatbot using the NVIDIA API.
 
-- [ ] **Server-Side NVIDIA NIM Client (`src/lib/nvidia.ts`):**
+- [x] **Server-Side NVIDIA NIM Client (`src/lib/nvidia.ts`):**
   - Configure `NVIDIA_API_KEY` and `NVIDIA_MODEL` in `.env.example` using the OpenAI-compatible NVIDIA endpoint (`https://integrate.api.nvidia.com/v1/chat/completions`).
   - Keep all API keys strictly server-side with per-user rate limiting and canonical component validation (preventing prompt injection).
-- [ ] **Runtime Custom Project Generator (`POST /api/projects/generate`):**
+- [x] **Runtime Custom Project Generator (`POST /api/projects/generate`):**
   - On `/discover`, when a **logged-in user's** selected parts yield no exact match (or when they click *"Generate Custom Project with AI"*), hit the NVIDIA API using their exact canonical components and active filters.
   - Enforce a strict JSON output schema (`title`, `summary`, `difficulty`, `buildTime`, `domain`, `voltageSpecs`, `pinoutTable`, `codeSnippet`, `markdownGuide`, `safetyWarnings`) and render it natively in the project view + AI Mentor chat.
   - Cache generated blueprints by sorted `componentIds` hash to conserve API credits, clearly badged as **`AI-Generated Blueprint — verify wiring & voltage levels before powering on`**.
-- [ ] **Mentor Chatbot Endpoint (`POST /api/chat/mentor`):**
+- [x] **Mentor Chatbot Endpoint (`POST /api/chat/mentor`):**
   - Connect Phase 10's `ProjectMentorChat` UI to the NVIDIA NIM API with the active project's full technical context.

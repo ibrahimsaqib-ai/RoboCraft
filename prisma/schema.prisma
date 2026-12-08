@@ -73,20 +73,22 @@ enum RequestStatus {
 }
 
 model User {
-  id                String              @id @default(uuid())
-  email             String              @unique
-  username          String              @unique
+  id                String               @id @default(uuid())
+  email             String               @unique
+  username          String               @unique
   name              String?
   avatarUrl         String?
-  role              Role                @default(STUDENT)
+  role              Role                 @default(STUDENT)
   githubUrl         String?
-  createdAt         DateTime            @default(now())
-  updatedAt         DateTime            @updatedAt
-  projects          Project[]           @relation("AuthorProjects")
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  projects          Project[]            @relation("AuthorProjects")
   verifications     BuildVerification[]
   bookmarks         Bookmark[]
   componentRequests ComponentRequest[]
-  reviews           ProjectReview[]     @relation("ProjectReviews")
+  reviews           ProjectReview[]      @relation("ProjectReviews")
+  aiRequests        AiRequest[]
+  blueprints        GeneratedBlueprint[] @relation("BlueprintCreator")
 }
 
 model Component {
@@ -237,4 +239,37 @@ model ProjectReview {
   createdAt  DateTime      @default(now())
 
   @@index([projectId, createdAt])
+}
+
+enum AiRequestKind {
+  MENTOR
+  GENERATE
+}
+
+// One row per AI call a user makes; counted per hour for rate limiting.
+model AiRequest {
+  id        String        @id @default(uuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      AiRequestKind
+  createdAt DateTime      @default(now())
+
+  @@index([userId, kind, createdAt])
+}
+
+// A project the AI designed from a set of catalog parts. Cached by the parts
+// and filters, so the same request reuses it instead of spending credits.
+model GeneratedBlueprint {
+  id           String         @id @default(uuid())
+  cacheKey     String         @unique
+  componentIds String[]
+  difficulty   Difficulty?
+  buildTime    BuildTime?
+  domain       ProjectDomain?
+  // Validated blueprint JSON (see src/lib/blueprint.ts).
+  blueprint    Json
+  model        String
+  createdById  String?
+  createdBy    User?          @relation("BlueprintCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt    DateTime       @default(now())
 }

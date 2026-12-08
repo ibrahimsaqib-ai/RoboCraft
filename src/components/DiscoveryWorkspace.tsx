@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Cpu, Loader2, RotateCcw, Search } from "lucide-react";
 import type { CatalogComponent, MatchedProjectResult } from "@/lib/matching";
 import type { TrayGroup } from "@/lib/catalog-service";
+import { GenerateProjectCard } from "@/components/GenerateProjectCard";
 import { InventoryBuilder, type StarterKitOption } from "@/components/InventoryBuilder";
 import { ProjectCard } from "@/components/ProjectCard";
 
@@ -319,6 +320,14 @@ export function DiscoveryWorkspace({
               </button>
             )}
           </div>
+
+          {hydrated && selectedIds.length > 0 && (
+            <GenerateProjectCard
+              componentIds={selectedIds}
+              filters={{ difficulty, buildTime, domain }}
+              prominent={!isLoading && readyProjects.length === 0}
+            />
+          )}
 
           {isLoading && (
             <div className="flex items-center gap-2 text-xs text-slate-500">

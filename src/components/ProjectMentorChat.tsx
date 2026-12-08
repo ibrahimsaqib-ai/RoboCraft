@@ -13,11 +13,7 @@ import {
 
 type Status = "idle" | "waiting" | "streaming";
 
-const STATUS_ERRORS: Record<number, string> = {
-  401: "Your session has expired. Sign in again to keep chatting.",
-  429: "You're sending messages quickly. Wait a moment and try again.",
-  503: "The Project Mentor isn't connected to an AI model yet. Check back soon.",
-};
+const SESSION_EXPIRED = "Your session has expired. Sign in again to keep chatting.";
 
 /**
  * Slide-over AI teacher for one project. The server grounds every reply in
@@ -26,10 +22,13 @@ const STATUS_ERRORS: Record<number, string> = {
  */
 export function ProjectMentorChat({
   slug,
+  blueprintId,
   projectTitle,
   isSignedIn,
 }: {
-  slug: string;
+  /** The project to talk about: a catalog project or an AI blueprint. */
+  slug?: string;
+  blueprintId?: string;
   projectTitle: string;
   isSignedIn: boolean;
 }) {
@@ -85,14 +84,16 @@ export function ProjectMentorChat({
       const res = await fetch("/api/chat/mentor", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug, messages: history.slice(-MAX_HISTORY) }),
+        body: JSON.stringify({ slug, blueprintId, messages: history.slice(-MAX_HISTORY) }),
         signal: controller.signal,
       });
 
       if (!res.ok || !res.body) {
         const data = (await res.json().catch(() => null)) as { error?: string } | null;
         throw new Error(
-          STATUS_ERRORS[res.status] ?? data?.error ?? "The mentor couldn't answer. Try again."
+          res.status === 401
+            ? SESSION_EXPIRED
+            : data?.error ?? "The mentor couldn't answer. Try again."
         );
       }
 
@@ -146,7 +147,7 @@ export function ProjectMentorChat({
     }
   }
 
-  const nextPath = encodeURIComponent(`/projects/${slug}`);
+  const nextPath = encodeURIComponent(blueprintId ? `/blueprints/${blueprintId}` : `/projects/${slug}`);
   const tooLong = input.length > MAX_USER_MESSAGE_LENGTH;
 
   return (

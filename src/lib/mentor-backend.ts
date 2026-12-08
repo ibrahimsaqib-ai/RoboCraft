@@ -1,4 +1,5 @@
 import type { MentorMessage } from "@/lib/mentor";
+import { isNvidiaConfigured, nvidiaModel, streamChat } from "@/lib/nvidia";
 
 /** A model that streams the mentor's reply as text chunks. */
 export interface MentorBackend {
@@ -10,10 +11,19 @@ export interface MentorBackend {
 }
 
 /**
- * The model behind the Project Mentor, or null while none is connected.
- * Phase 11 plugs the NVIDIA NIM client (src/lib/nvidia.ts) in here; until
- * then POST /api/chat/mentor answers 503 and the panel says so.
+ * The model behind the Project Mentor: NVIDIA NIM when NVIDIA_API_KEY is set,
+ * otherwise null, and POST /api/chat/mentor answers 503.
  */
 export function getMentorBackend(): MentorBackend | null {
-  return null;
+  if (!isNvidiaConfigured()) return null;
+  return {
+    streamReply: ({ system, messages, signal }) =>
+      streamChat({
+        model: nvidiaModel("mentor"),
+        messages: [{ role: "system", content: system }, ...messages],
+        signal,
+        temperature: 0.3,
+        maxTokens: 1_500,
+      }),
+  };
 }
