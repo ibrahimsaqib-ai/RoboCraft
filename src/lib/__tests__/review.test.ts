@@ -28,6 +28,11 @@ test("approval and rejection emails carry the right link and note", () => {
   assert.match(rejected.subject, /Changes needed/);
   assert.ok(rejected.text.includes("Add the code."));
   assert.ok(rejected.html.includes("/my-projects/9/edit"));
+
+  // The address also appears as plain text, outside any <a> tag, so it still
+  // works when the email service's click-tracking domain is blocked.
+  const plain = approved.html.replace(/<a [^>]*>[^<]*<\/a>/g, "");
+  assert.ok(plain.includes("https://robocraft.app/projects/line-follower"));
 });
 
 test("long titles are clipped in the subject", () => {

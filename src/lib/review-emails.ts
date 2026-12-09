@@ -80,8 +80,13 @@ function clip(title: string): string {
   return title.length > 60 ? `${title.slice(0, 57)}...` : title;
 }
 
+// Brevo rewrites every <a href> through its click-tracking domain, which some
+// networks and ad blockers can't reach. The address is also printed as plain
+// text (not a link tag) so mail apps link it directly to the site.
 function button(href: string, label: string): string {
-  return `<p style="margin:24px 0"><a href="${escapeHtml(href)}" style="display:inline-block;padding:10px 18px;border-radius:10px;background:#0f172a;color:#ffffff;text-decoration:none;font-weight:600">${escapeHtml(label)}</a></p>`;
+  const url = escapeHtml(href);
+  return `<p style="margin:24px 0 8px"><a href="${url}" style="display:inline-block;padding:10px 18px;border-radius:10px;background:#0f172a;color:#ffffff;text-decoration:none;font-weight:600">${escapeHtml(label)}</a></p>
+<p style="margin:0 0 24px;font-size:13px;color:#64748b">If the button does not open, copy this address into your browser:<br><span style="color:#0f172a;word-break:break-all">${url}</span></p>`;
 }
 
 function layout(body: string): string {
