@@ -163,3 +163,49 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
   - Cache generated blueprints by sorted `componentIds` hash to conserve API credits, clearly badged as **`AI-Generated Blueprint — verify wiring & voltage levels before powering on`**.
 - [x] **Mentor Chatbot Endpoint (`POST /api/chat/mentor`):**
   - Connect Phase 10's `ProjectMentorChat` UI to the NVIDIA NIM API with the active project's full technical context.
+
+---
+
+## Phase 12: Semester Guide Gaps — Complete CRUD, AI History, Dashboard, Settings & Feedback
+**Goal:** Satisfy every mandatory web-app requirement in Sections 11.4 and 12.4 of the Semester Project Guide (*CRUD, History, Dashboard/Insights, Profile/Settings, Privacy, and AI Quality Feedback*).
+
+- [ ] **AI Blueprint History & Pagination (`/my-projects` or `/history`):**
+  - List all AI-generated blueprints (`GeneratedBlueprint` where `createdById = user.id`) alongside submitted projects so past AI outputs survive logout/login and can be searched, filtered, and paginated.
+  - Add pagination to `/my-projects`, `/bookmarks`, and `/admin/moderation` lists.
+- [ ] **Complete Delete CRUD Endpoints:**
+  - Add `DELETE /api/my-projects/[id]` (for non-approved author submissions) and `DELETE /api/blueprints/[id]` (for blueprints created by the user), with confirmation UI and strict `userId` ownership checks.
+- [ ] **Dashboard / Insights Page (`/dashboard`):**
+  - Build a dedicated analytics page with charts (e.g., Recharts or SVG charts) visualizing platform & personal insights: projects by domain, match-readiness breakdown, submissions/approvals/verifications counts, and AI usage activity over time.
+- [ ] **Profile & Preferences Settings (`/settings`):**
+  - Allow signed-in users to view and edit their profile (`name`, `username`, `githubUrl`) and preferences (e.g., default code language `Arduino C++` / `MicroPython`, theme).
+- [ ] **AI Accuracy Feedback (`"Was this correct?"`):**
+  - Add a `"Was this correct?"` / helpfulness toggle + optional note on AI Blueprints (`/blueprints/[id]`) and Mentor replies, stored in PostgreSQL (`BlueprintFeedback` / `MentorFeedback`) to measure real-world AI accuracy.
+- [ ] **Privacy & Data-Use Page (`/privacy`):**
+  - Document what account, hardware inventory, and project data is stored in Supabase/PostgreSQL and what context is sent to NVIDIA NIM API.
+
+---
+
+## Phase 13: AI Evaluation Set, API/User Testing & Security Audit
+**Goal:** Produce all verifiable testing and AI quality evidence required by Sections 12.5, 13, 14, and 18 (Rubric) of the Semester Project Guide.
+
+- [ ] **AI Evaluation Set (20–50 Real Cases):**
+  - Create an evaluation dataset (`eval/`) of 20–50 realistic hardware component combinations and student Mentor questions with expected criteria (correct logic level, valid pins, no mains AC, driver usage, JSON validity).
+  - Run the pipeline against the evaluation set, log pass/fail accuracy, and document prompt refinements (`v1` vs `v2`).
+- [ ] **API & Authorization Test Suite:**
+  - Add automated API endpoint tests covering `401` (unauthenticated), `403` (non-moderator), `404` (cross-user access attempt), and `400` (invalid Zod/schema input) across all `/api/*` routes.
+- [ ] **Functional, User & Device QA:**
+  - Record a formal Test-Case Table (`TC-01`..`TC-N`) covering every user story and edge case.
+  - Conduct silent user testing with ≥5 target students on the live Vercel URL (`360px` mobile + laptop, two browsers, throttled network) and document fixes made.
+  - Run `npm audit` and verify Lighthouse Performance & Accessibility scores (`80+` on main pages).
+
+---
+
+## Phase 14: Repository Docs, Production README & Final Submission Package
+**Goal:** Complete all documentation, repository standards, and evaluation deliverables required by Sections 9, 16, 19, and Appendices A–B.
+
+- [ ] **Architecture & Design Docs (`/docs`):**
+  - Commit formal design artifacts in `/docs`: user stories with acceptance criteria, mobile/desktop wireframes, system architecture diagram, database schema, API reference table, and scored Idea Quality Test (`/16`).
+- [ ] **Production `README.md` (Replace Next.js Boilerplate):**
+  - Add project name, one-line pitch, live Vercel URL (`https://robocraft-gamma.vercel.app`) at the top, screenshots of main screens, problem & features, architecture diagram, AI pipeline + evaluation accuracy results, local `.env` setup instructions, and **working evaluator test account credentials** (with pre-populated sample data).
+- [ ] **Final Semester Deliverables:**
+  - Prepare the 8-chapter Final Project Report (PDF), 3–5 minute Demo Video recorded on the live Vercel URL, Presentation Slides + Viva walkthrough notes, and AI-tool usage declaration.
