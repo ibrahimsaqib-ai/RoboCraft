@@ -77,7 +77,7 @@ export function SafeMarkdown({ content }: { content: string }) {
       blocks.push(
         <pre
           key={`code-${i}`}
-          className="overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"
+          className="theme-fixed overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100"
         >
           <code>{codeLines.join("\n")}</code>
         </pre>

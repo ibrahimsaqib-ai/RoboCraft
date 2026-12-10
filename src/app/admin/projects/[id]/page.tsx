@@ -1,8 +1,9 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ExternalLink, Mail, ShieldAlert } from "lucide-react";
+import { ExternalLink, Mail, ShieldAlert } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { BackButton } from "@/components/BackButton";
 import { CodeBlock } from "@/components/CodeBlock";
 import { PowerSafetyCard } from "@/components/PowerSafetyCard";
 import { SafeMarkdown } from "@/components/SafeMarkdown";
@@ -21,16 +22,10 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeS
 
 export default function AdminProjectReviewPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
       <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
-        <Link
-          href="/admin/moderation"
-          className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to the review queue
-        </Link>
+        <BackButton fallbackHref="/admin/moderation" className="mb-5" />
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl border border-slate-200 bg-white" />}>
           <ReviewContent params={params} />
         </Suspense>

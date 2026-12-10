@@ -279,7 +279,7 @@ export function SubmitProjectForm({
         <div className="mt-6 flex justify-center gap-3">
           <Link
             href="/my-projects"
-            className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+            className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
           >
             See my projects
           </Link>
@@ -355,7 +355,7 @@ export function SubmitProjectForm({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. ESP32 Wi-Fi Plant Moisture Monitor"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-brand-500 focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -369,7 +369,7 @@ export function SubmitProjectForm({
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
               placeholder="What does this system build, and what problem does it solve?"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-brand-500 focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -430,7 +430,7 @@ export function SubmitProjectForm({
               value={tagsRaw}
               onChange={(e) => setTagsRaw(e.target.value)}
               placeholder="esp32, pid, mqtt"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-emerald-500 focus:bg-white focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-brand-500 focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -450,7 +450,7 @@ export function SubmitProjectForm({
           <button
             type="button"
             onClick={() => setShowReqModal(true)}
-            className="text-xs font-semibold text-emerald-700 hover:underline"
+            className="text-xs font-semibold text-brand-700 hover:underline"
           >
             + Request Missing Component
           </button>
@@ -463,7 +463,7 @@ export function SubmitProjectForm({
             value={bomSearch}
             onChange={(e) => setBomSearch(e.target.value)}
             placeholder="Search canonical components to add..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm focus:border-emerald-500 focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3 text-sm focus:border-brand-500 focus:bg-white focus:outline-none"
           />
           {bomSuggestions.length > 0 && (
             <ul className="absolute z-20 mt-1 w-full rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
@@ -472,10 +472,10 @@ export function SubmitProjectForm({
                   <button
                     type="button"
                     onClick={() => handleAddBomItem(comp)}
-                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm hover:bg-emerald-50"
+                    className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm hover:bg-brand-50"
                   >
                     <span className="font-medium text-slate-900">{comp.name}</span>
-                    <Plus className="h-4 w-4 text-emerald-600" />
+                    <Plus className="h-4 w-4 text-brand-600" />
                   </button>
                 </li>
               ))}
@@ -644,7 +644,7 @@ export function SubmitProjectForm({
                 { module: "", pin: "", targetPin: "", notes: "" },
               ])
             }
-            className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Row
@@ -880,7 +880,7 @@ export function SubmitProjectForm({
             required
             value={markdownGuide}
             onChange={(e) => setMarkdownGuide(e.target.value)}
-            className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs leading-relaxed focus:border-emerald-500 focus:bg-white focus:outline-none"
+            className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs leading-relaxed focus:border-brand-500 focus:bg-white focus:outline-none"
           />
         ) : (
           <div className="mt-3 min-h-[220px] rounded-xl border border-slate-200 bg-slate-50/50 p-4">
@@ -893,7 +893,7 @@ export function SubmitProjectForm({
         <button
           type="submit"
           disabled={submitting || !isAuthenticated}
-          className="rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting
             ? "Submitting..."
@@ -905,7 +905,7 @@ export function SubmitProjectForm({
 
       {/* Request Missing Component Modal */}
       {showReqModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
             <h3 className="text-base font-bold text-slate-900">
               Request Component Addition
@@ -958,7 +958,7 @@ export function SubmitProjectForm({
                 <button
                   type="button"
                   onClick={handleRequestComponent}
-                  className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                  className="rounded-xl bg-brand-600 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-700"
                 >
                   Send Request
                 </button>

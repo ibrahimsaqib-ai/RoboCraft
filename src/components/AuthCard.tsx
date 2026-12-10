@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { BackButton } from "@/components/BackButton";
 
 export function AuthCard({
   title,
@@ -13,7 +14,10 @@ export function AuthCard({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-10">
+    <div className="app-shell flex min-h-screen flex-col items-center justify-center px-4 py-10">
+      <div className="mb-4 w-full max-w-md">
+        <BackButton fallbackHref="/" />
+      </div>
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
         <Link href="/" aria-label="RoboCraft home" className="mb-6 inline-flex">
           <BrandLogo size={36} wordmarkClassName="text-lg" />

@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
+/* Dark mode follows a "dark" class on <html>, set before first paint by the
+   script in src/app/layout.tsx and switched by ThemeToggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f3f3f3;
+  --foreground: #2a2a2a;
 }
 
 /*
  * RoboCraft brand palette. Hex values are mirrored in src/app/icon.svg and
- * src/components/BrandLogo.tsx — keep them in sync.
- *   ink    → logo tile, primary buttons, headings
- *   brand  → solder-pad accent, success / "owned" states, CTAs
+ * src/components/BrandLogo.tsx, so keep them in sync.
+ *   ink    logo tile, primary buttons, headings
+ *   brand  signal red: first solder pad, CTAs, links, focus
+ *   silver moonlit silver: second solder pad, quiet accents
+ * Success and "owned" states stay emerald green on purpose.
  */
 @theme {
-  --color-ink: #0f172a;
-  --color-ink-hover: #1e293b;
+  --color-ink: #2a2a2a;
+  --color-ink-hover: #3a3a3a;
 
-  --color-brand-50: #ecfdf5;
-  --color-brand-100: #d1fae5;
-  --color-brand-200: #a7f3d0;
-  --color-brand-500: #10b981;
-  --color-brand-600: #059669;
-  --color-brand-700: #047857;
+  /* Neutrals: true greys around charcoal and silver instead of blue slate. */
+  --color-slate-50: #f8f8f8;
+  --color-slate-100: #f0f0f0;
+  --color-slate-200: #e3e3e3;
+  --color-slate-300: #cfcfcf;
+  --color-slate-400: #a3a3a3;
+  --color-slate-500: #7a7a7a;
+  --color-slate-600: #5c5c5c;
+  --color-slate-700: #454545;
+  --color-slate-800: #333333;
+  --color-slate-900: #2a2a2a;
+  --color-slate-950: #1a1a1a;
+
+  /* Signal red: CTAs, links, focus and highlights. */
+  --color-brand-50: #fff1f0;
+  --color-brand-100: #ffdedb;
+  --color-brand-200: #ffc1bc;
+  --color-brand-300: #ff958d;
+  --color-brand-400: #ff5a4f;
+  --color-brand-500: #f5261a;
+  --color-brand-600: #e10600;
+  --color-brand-700: #b80500;
+  --color-brand-800: #970a05;
+  --color-brand-900: #7c0f0b;
+  --color-brand-950: #450300;
+
+  /* Moonlit silver: quiet accents, second solder pad, glows. */
+  --color-silver-50: #f7f7f7;
+  --color-silver-100: #eeeeee;
+  --color-silver-200: #dcdcdc;
+  --color-silver-300: #c0c0c0;
+  --color-silver-400: #a3a3a3;
+  --color-silver-500: #8a8a8a;
+  --color-silver-600: #6e6e6e;
+  --color-silver-700: #575757;
+  --color-silver-800: #3f3f3f;
+  --color-silver-900: #2a2a2a;
+  --color-silver-950: #1a1a1a;
+
+  /* Layered, slightly tinted shadows: a tight contact shadow plus a soft
+     charcoal ambient one. Every shadow-* utility on the site picks these up,
+     and shadow-color utilities (shadow-brand-600/30) still recolor them. */
+  --shadow-xs: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 12px -6px rgb(0 0 0 / 0.08);
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.05), 0 8px 22px -10px rgb(0 0 0 / 0.13);
+  --shadow-md: 0 2px 4px -1px rgb(15 23 42 / 0.05), 0 16px 32px -14px rgb(42 42 42 / 0.22);
+  --shadow-lg: 0 4px 8px -2px rgb(15 23 42 / 0.06), 0 24px 48px -18px rgb(42 42 42 / 0.28);
+  --shadow-xl: 0 6px 12px -4px rgb(15 23 42 / 0.07), 0 32px 64px -24px rgb(0 0 0 / 0.3);
 }
 
 @theme inline {
@@ -32,6 +79,352 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/*
+ * Page backdrop used by every page wrapper: a soft grey base with a red and
+ * a silver glow at the top and a faint solder-dot grid that fades out as you
+ * scroll, like the top of a prototyping board.
+ */
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--background);
+  --glow-a: rgb(225 6 0 / 0.09);
+  --glow-b: rgb(160 160 160 / 0.28);
+  --glow-c: rgb(192 192 192 / 0.18);
+  --grid-dot: rgb(42 42 42 / 0.11);
+}
+
+.app-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 960px;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(56rem 32rem at 6% -8%, var(--glow-a), transparent 62%),
+    radial-gradient(48rem 30rem at 98% 0%, var(--glow-b), transparent 60%),
+    radial-gradient(36rem 22rem at 55% 30%, var(--glow-c), transparent 70%),
+    radial-gradient(circle at 1px 1px, var(--grid-dot) 1.1px, transparent 0);
+  background-size: auto, auto, auto, 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+}
+
+/* Hairline under the sticky navbar, signal red fading to silver. */
+.nav-glow {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgb(225 6 0 / 0.55) 30%,
+    rgb(192 192 192 / 0.7) 70%,
+    transparent
+  );
+}
+
+/* ------------------------------------------------------------------------
+ * Dark theme
+ *
+ * Components are written with light-mode classes. Instead of a dark: variant
+ * on every element, dark mode remaps the color ramps they use: light tints
+ * become deep surfaces and deep text shades become light ones. Blocks that
+ * are dark on purpose in both themes (code, the account card, chips) carry
+ * the theme-fixed class to keep the original ramps.
+ * ------------------------------------------------------------------------ */
+.dark {
+  --background: #0e0e0e;
+  --foreground: #efefef;
+}
+
+.dark .app-shell {
+  --glow-a: rgb(225 6 0 / 0.16);
+  --glow-b: rgb(192 192 192 / 0.08);
+  --glow-c: rgb(192 192 192 / 0.04);
+  --grid-dot: rgb(224 224 224 / 0.07);
+}
+
+.dark {
+  color-scheme: dark;
+  --color-slate-50: #121212;
+  --color-slate-100: #1f1f1f;
+  --color-slate-200: #2c2c2c;
+  --color-slate-300: #3a3a3a;
+  --color-slate-400: #7d7d7d;
+  --color-slate-500: #999999;
+  --color-slate-600: #b5b5b5;
+  --color-slate-700: #cccccc;
+  --color-slate-800: #e0e0e0;
+  --color-slate-900: #efefef;
+  --color-slate-950: #f8f8f8;
+  --color-brand-50: color-mix(in oklab, #450300 60%, transparent);
+  --color-brand-100: color-mix(in oklab, #7c0f0b 65%, transparent);
+  --color-brand-200: #970a05;
+  --color-brand-300: #b80500;
+  --color-brand-400: #ff5a4f;
+  --color-brand-500: #f5261a;
+  --color-brand-600: #e10600;
+  --color-brand-700: #ff958d;
+  --color-brand-800: #ffc1bc;
+  --color-brand-900: #ffdedb;
+  --color-brand-950: #fff1f0;
+  --color-silver-50: color-mix(in oklab, #1a1a1a 60%, transparent);
+  --color-silver-100: color-mix(in oklab, #2a2a2a 65%, transparent);
+  --color-silver-200: #3f3f3f;
+  --color-silver-300: #575757;
+  --color-silver-400: #a3a3a3;
+  --color-silver-500: #8a8a8a;
+  --color-silver-600: #6e6e6e;
+  --color-silver-700: #c0c0c0;
+  --color-silver-800: #dcdcdc;
+  --color-silver-900: #eeeeee;
+  --color-silver-950: #f7f7f7;
+  --color-emerald-50: color-mix(in oklab, oklch(26.2% 0.051 172.552) 60%, transparent);
+  --color-emerald-100: color-mix(in oklab, oklch(37.8% 0.077 168.94) 65%, transparent);
+  --color-emerald-200: oklch(43.2% 0.095 166.913);
+  --color-emerald-300: oklch(50.8% 0.118 165.612);
+  --color-emerald-400: oklch(76.5% 0.177 163.223);
+  --color-emerald-500: oklch(69.6% 0.17 162.48);
+  --color-emerald-600: oklch(59.6% 0.145 163.225);
+  --color-emerald-700: oklch(84.5% 0.143 164.978);
+  --color-emerald-800: oklch(90.5% 0.093 164.15);
+  --color-emerald-900: oklch(95% 0.052 163.051);
+  --color-emerald-950: oklch(97.9% 0.021 166.113);
+  --color-amber-50: color-mix(in oklab, oklch(27.9% 0.077 45.635) 60%, transparent);
+  --color-amber-100: color-mix(in oklab, oklch(41.4% 0.112 45.904) 65%, transparent);
+  --color-amber-200: oklch(47.3% 0.137 46.201);
+  --color-amber-300: oklch(55.5% 0.163 48.998);
+  --color-amber-400: oklch(82.8% 0.189 84.429);
+  --color-amber-500: oklch(76.9% 0.188 70.08);
+  --color-amber-600: oklch(66.6% 0.179 58.318);
+  --color-amber-700: oklch(87.9% 0.169 91.605);
+  --color-amber-800: oklch(92.4% 0.12 95.746);
+  --color-amber-900: oklch(96.2% 0.059 95.617);
+  --color-amber-950: oklch(98.7% 0.022 95.277);
+  --color-rose-50: color-mix(in oklab, oklch(27.1% 0.105 12.094) 60%, transparent);
+  --color-rose-100: color-mix(in oklab, oklch(41% 0.159 10.272) 65%, transparent);
+  --color-rose-200: oklch(45.5% 0.188 13.697);
+  --color-rose-300: oklch(51.4% 0.222 16.935);
+  --color-rose-400: oklch(71.2% 0.194 13.428);
+  --color-rose-500: oklch(64.5% 0.246 16.439);
+  --color-rose-600: oklch(58.6% 0.253 17.585);
+  --color-rose-700: oklch(81% 0.117 11.638);
+  --color-rose-800: oklch(89.2% 0.058 10.001);
+  --color-rose-900: oklch(94.1% 0.03 12.58);
+  --color-rose-950: oklch(96.9% 0.015 12.422);
+  --color-red-50: color-mix(in oklab, oklch(25.8% 0.092 26.042) 60%, transparent);
+  --color-red-100: color-mix(in oklab, oklch(39.6% 0.141 25.723) 65%, transparent);
+  --color-red-200: oklch(44.4% 0.177 26.899);
+  --color-red-300: oklch(50.5% 0.213 27.518);
+  --color-red-400: oklch(70.4% 0.191 22.216);
+  --color-red-500: oklch(63.7% 0.237 25.331);
+  --color-red-600: oklch(57.7% 0.245 27.325);
+  --color-red-700: oklch(80.8% 0.114 19.571);
+  --color-red-800: oklch(88.5% 0.062 18.334);
+  --color-red-900: oklch(93.6% 0.032 17.717);
+  --color-red-950: oklch(97.1% 0.013 17.38);
+  --color-violet-50: color-mix(in oklab, oklch(28.3% 0.141 291.089) 60%, transparent);
+  --color-violet-100: color-mix(in oklab, oklch(38% 0.189 293.745) 65%, transparent);
+  --color-violet-200: oklch(43.2% 0.232 292.759);
+  --color-violet-300: oklch(49.1% 0.27 292.581);
+  --color-violet-400: oklch(70.2% 0.183 293.541);
+  --color-violet-500: oklch(60.6% 0.25 292.717);
+  --color-violet-600: oklch(54.1% 0.281 293.009);
+  --color-violet-700: oklch(81.1% 0.111 293.571);
+  --color-violet-800: oklch(89.4% 0.057 293.283);
+  --color-violet-900: oklch(94.3% 0.029 294.588);
+  --color-violet-950: oklch(96.9% 0.016 293.756);
+  --color-sky-50: color-mix(in oklab, oklch(29.3% 0.066 243.157) 60%, transparent);
+  --color-sky-100: color-mix(in oklab, oklch(39.1% 0.09 240.876) 65%, transparent);
+  --color-sky-200: oklch(44.3% 0.11 240.79);
+  --color-sky-300: oklch(50% 0.134 242.749);
+  --color-sky-400: oklch(74.6% 0.16 232.661);
+  --color-sky-500: oklch(68.5% 0.169 237.323);
+  --color-sky-600: oklch(58.8% 0.158 241.966);
+  --color-sky-700: oklch(82.8% 0.111 230.318);
+  --color-sky-800: oklch(90.1% 0.058 230.902);
+  --color-sky-900: oklch(95.1% 0.026 236.824);
+  --color-sky-950: oklch(97.7% 0.013 236.62);
+  --color-indigo-50: color-mix(in oklab, oklch(25.7% 0.09 281.288) 60%, transparent);
+  --color-indigo-100: color-mix(in oklab, oklch(35.9% 0.144 278.697) 65%, transparent);
+  --color-indigo-200: oklch(39.8% 0.195 277.366);
+  --color-indigo-300: oklch(45.7% 0.24 277.023);
+  --color-indigo-400: oklch(67.3% 0.182 276.935);
+  --color-indigo-500: oklch(58.5% 0.233 277.117);
+  --color-indigo-600: oklch(51.1% 0.262 276.966);
+  --color-indigo-700: oklch(78.5% 0.115 274.713);
+  --color-indigo-800: oklch(87% 0.065 274.039);
+  --color-indigo-900: oklch(93% 0.034 272.788);
+  --color-indigo-950: oklch(96.2% 0.018 272.314);
+  --color-pink-50: color-mix(in oklab, oklch(28.4% 0.109 3.907) 60%, transparent);
+  --color-pink-100: color-mix(in oklab, oklch(40.8% 0.153 2.432) 65%, transparent);
+  --color-pink-200: oklch(45.9% 0.187 3.815);
+  --color-pink-300: oklch(52.5% 0.223 3.958);
+  --color-pink-400: oklch(71.8% 0.202 349.761);
+  --color-pink-500: oklch(65.6% 0.241 354.308);
+  --color-pink-600: oklch(59.2% 0.249 0.584);
+  --color-pink-700: oklch(82.3% 0.12 346.018);
+  --color-pink-800: oklch(89.9% 0.061 343.231);
+  --color-pink-900: oklch(94.8% 0.028 342.258);
+  --color-pink-950: oklch(97.1% 0.014 343.198);
+  --color-orange-50: color-mix(in oklab, oklch(26.6% 0.079 36.259) 60%, transparent);
+  --color-orange-100: color-mix(in oklab, oklch(40.8% 0.123 38.172) 65%, transparent);
+  --color-orange-200: oklch(47% 0.157 37.304);
+  --color-orange-300: oklch(55.3% 0.195 38.402);
+  --color-orange-400: oklch(75% 0.183 55.934);
+  --color-orange-500: oklch(70.5% 0.213 47.604);
+  --color-orange-600: oklch(64.6% 0.222 41.116);
+  --color-orange-700: oklch(83.7% 0.128 66.29);
+  --color-orange-800: oklch(90.1% 0.076 70.697);
+  --color-orange-900: oklch(95.4% 0.038 75.164);
+  --color-orange-950: oklch(98% 0.016 73.684);
+  --color-teal-50: color-mix(in oklab, oklch(27.7% 0.046 192.524) 60%, transparent);
+  --color-teal-100: color-mix(in oklab, oklch(38.6% 0.063 188.416) 65%, transparent);
+  --color-teal-200: oklch(43.7% 0.078 188.216);
+  --color-teal-300: oklch(51.1% 0.096 186.391);
+  --color-teal-400: oklch(77.7% 0.152 181.912);
+  --color-teal-500: oklch(70.4% 0.14 182.503);
+  --color-teal-600: oklch(60% 0.118 184.704);
+  --color-teal-700: oklch(85.5% 0.138 181.071);
+  --color-teal-800: oklch(91% 0.096 180.426);
+  --color-teal-900: oklch(95.3% 0.051 180.801);
+  --color-teal-950: oklch(98.4% 0.014 180.72);
+}
+
+.dark .theme-fixed {
+  --color-white: #ffffff;
+  --color-ink: #2a2a2a;
+  --color-ink-hover: #3a3a3a;
+  --color-slate-50: #f8f8f8;
+  --color-slate-100: #f0f0f0;
+  --color-slate-200: #e3e3e3;
+  --color-slate-300: #cfcfcf;
+  --color-slate-400: #a3a3a3;
+  --color-slate-500: #7a7a7a;
+  --color-slate-600: #5c5c5c;
+  --color-slate-700: #454545;
+  --color-slate-800: #333333;
+  --color-slate-900: #2a2a2a;
+  --color-slate-950: #1a1a1a;
+  --color-brand-50: #fff1f0;
+  --color-brand-100: #ffdedb;
+  --color-brand-200: #ffc1bc;
+  --color-brand-300: #ff958d;
+  --color-brand-400: #ff5a4f;
+  --color-brand-500: #f5261a;
+  --color-brand-600: #e10600;
+  --color-brand-700: #b80500;
+  --color-brand-800: #970a05;
+  --color-brand-900: #7c0f0b;
+  --color-brand-950: #450300;
+  --color-silver-50: #f7f7f7;
+  --color-silver-100: #eeeeee;
+  --color-silver-200: #dcdcdc;
+  --color-silver-300: #c0c0c0;
+  --color-silver-400: #a3a3a3;
+  --color-silver-500: #8a8a8a;
+  --color-silver-600: #6e6e6e;
+  --color-silver-700: #575757;
+  --color-silver-800: #3f3f3f;
+  --color-silver-900: #2a2a2a;
+  --color-silver-950: #1a1a1a;
+}
+
+.dark .bg-brand-700, .dark .hover\:bg-brand-700:hover {
+  background-color: #b80500;
+}
+.dark .bg-emerald-700, .dark .hover\:bg-emerald-700:hover {
+  background-color: oklch(50.8% 0.118 165.612);
+}
+.dark .bg-amber-700, .dark .hover\:bg-amber-700:hover {
+  background-color: oklch(55.5% 0.163 48.998);
+}
+.dark .bg-violet-700, .dark .hover\:bg-violet-700:hover {
+  background-color: oklch(49.1% 0.27 292.581);
+}
+.dark .bg-rose-700, .dark .hover\:bg-rose-700:hover {
+  background-color: oklch(51.4% 0.222 16.935);
+}
+.dark .bg-silver-700, .dark .hover\:bg-silver-700:hover {
+  background-color: #575757;
+}
+
+.dark .text-brand-600, .dark .hover\:text-brand-600:hover {
+  color: #ff5a4f;
+}
+.dark .text-emerald-600, .dark .hover\:text-emerald-600:hover {
+  color: oklch(76.5% 0.177 163.223);
+}
+.dark .text-amber-600, .dark .hover\:text-amber-600:hover {
+  color: oklch(82.8% 0.189 84.429);
+}
+.dark .text-rose-600, .dark .hover\:text-rose-600:hover {
+  color: oklch(71.2% 0.194 13.428);
+}
+.dark .text-red-600, .dark .hover\:text-red-600:hover {
+  color: oklch(70.4% 0.191 22.216);
+}
+.dark .text-violet-600, .dark .hover\:text-violet-600:hover {
+  color: oklch(70.2% 0.183 293.541);
+}
+.dark .text-indigo-600, .dark .hover\:text-indigo-600:hover {
+  color: oklch(67.3% 0.182 276.935);
+}
+.dark .text-sky-600, .dark .hover\:text-sky-600:hover {
+  color: oklch(74.6% 0.16 232.661);
+}
+.dark .text-silver-600, .dark .hover\:text-silver-600:hover {
+  color: #a3a3a3;
+}
+
+/*
+ * White and ink are remapped as variables too, so hover and focus utilities
+ * keep working: bg-white becomes a raised dark card and text-ink a light
+ * heading color. Only the few places where the swap goes the wrong way are
+ * pinned below.
+ */
+.dark {
+  --color-white: #181818;
+  --color-ink: #efefef;
+  --color-ink-hover: #ffffff;
+}
+
+/* Text and strokes that are white on purpose stay white. */
+.dark .text-white {
+  color: #fff;
+}
+.dark .stroke-white {
+  stroke: #fff;
+}
+
+/* Ink buttons, tiles and outlines become a raised slate instead of light. */
+.dark .bg-ink {
+  background-color: #2e2e2e;
+}
+.dark .hover\:bg-ink-hover:hover {
+  background-color: #3a3a3a;
+}
+.dark .border-ink {
+  border-color: #3a3a3a;
+}
+.dark .fill-ink {
+  fill: #2e2e2e;
+}
+.dark .shadow-ink\/25 {
+  --tw-shadow-color: rgb(0 0 0 / 0.35);
+}
+.dark .theme-fixed.bg-ink,
+.dark .theme-fixed .bg-ink {
+  background-color: #101010;
+}
+
+/* Disabled controls still look disabled after the pins above. */
+.dark .disabled\:bg-slate-200:disabled {
+  background-color: var(--color-slate-200);
+}
+.dark .disabled\:text-slate-400:disabled {
+  color: var(--color-slate-400);
 }
 
 /* Project Mentor slide-over entrance */

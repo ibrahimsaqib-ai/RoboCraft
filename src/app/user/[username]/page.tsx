@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Code2, ExternalLink, ShieldCheck, User } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { BackButton } from "@/components/BackButton";
 import { prisma } from "@/lib/prisma";
 import { SEED_PROJECTS } from "../../../../prisma/seed-data/projects";
 
@@ -12,9 +13,10 @@ export default function UserPortfolioPage({
   params: Promise<{ username: string }>;
 }) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+        <BackButton fallbackHref="/discover" className="mb-5" />
         <Suspense
           fallback={
             <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
@@ -165,7 +167,7 @@ async function PortfolioContent({
               <Link
                 key={p.slug}
                 href={`/projects/${p.slug}`}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-emerald-300 hover:shadow-md"
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-brand-300 hover:shadow-md"
               >
                 <div className="mb-2 flex items-center justify-between text-xs text-slate-500">
                   <span>{p.difficulty}</span>

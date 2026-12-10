@@ -170,7 +170,7 @@ export function ProjectMentorChat({
             aria-label="Close the mentor"
             tabIndex={-1}
             onClick={() => setOpen(false)}
-            className="absolute inset-0 cursor-default bg-slate-900/30"
+            className="absolute inset-0 cursor-default bg-black/40"
           />
 
           <aside

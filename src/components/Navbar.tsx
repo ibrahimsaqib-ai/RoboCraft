@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { UserMenu } from "@/components/UserMenu";
 import { getCurrentUser } from "@/lib/auth";
 
@@ -9,7 +10,8 @@ const linkClass =
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-30 border-b border-slate-200/60 bg-white/75 shadow-[0_1px_12px_-6px_rgb(15_23_42/0.12)] backdrop-blur-md backdrop-saturate-150">
+      <span aria-hidden className="nav-glow absolute inset-x-0 -bottom-px h-px" />
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
@@ -26,6 +28,7 @@ export function Navbar() {
           <Link href="/submit" className={`hidden sm:inline-block ${linkClass}`}>
             Publish
           </Link>
+          <ThemeToggle />
           {/* The session lives in cookies, so the account area streams in
               behind its own boundary and the rest of the bar stays static. */}
           <Suspense fallback={<AccountPlaceholder />}>
@@ -48,7 +51,7 @@ async function NavAccount() {
         </Link>
         <Link
           href="/signup"
-          className="ml-1 whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-white transition-colors hover:bg-ink-hover sm:px-3.5"
+          className="ml-1 whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-white shadow-sm shadow-brand-700/25 transition-colors hover:bg-ink-hover sm:px-3.5"
         >
           Sign up
         </Link>

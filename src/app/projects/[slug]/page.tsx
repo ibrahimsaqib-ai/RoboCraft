@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
   BookOpen,
   Box,
   Cable,
@@ -13,6 +12,7 @@ import {
   User,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { BackButton } from "@/components/BackButton";
 import { ProjectBomTable } from "@/components/ProjectBomTable";
 import { SchematicViewer } from "@/components/SchematicViewer";
 import { SafeMarkdown } from "@/components/SafeMarkdown";
@@ -52,7 +52,7 @@ export default function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
       <Suspense
         fallback={
@@ -100,13 +100,7 @@ async function ProjectDetailContent({
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
-        <Link
-          href="/discover"
-          className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Discovery Workbench
-        </Link>
+        <BackButton fallbackHref="/discover" className="mb-5" />
 
         {/* Project Header Card */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
@@ -174,7 +168,7 @@ async function ProjectDetailContent({
               <span>Published by</span>
               <Link
                 href={`/user/${project.author.username}`}
-                className="font-semibold text-slate-800 hover:text-emerald-700"
+                className="font-semibold text-slate-800 hover:text-brand-700"
               >
                 {project.author.name ?? project.author.username}
               </Link>
@@ -193,7 +187,7 @@ async function ProjectDetailContent({
 
         {/* CURATED EXTERNAL PROJECT VIEW */}
         {isCurated && (
-          <section className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-6 sm:p-8">
+          <section className="mt-6 rounded-2xl border border-brand-200 bg-brand-50/60 p-6 sm:p-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="text-lg font-bold text-slate-900">
@@ -210,7 +204,7 @@ async function ProjectDetailContent({
                   href={project.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-emerald-700"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-brand-700"
                 >
                   View Full Guide on {project.sourceSite ?? "Source Site"}
                   <ExternalLink className="h-4 w-4" />
@@ -284,7 +278,7 @@ async function ProjectDetailContent({
             {pinouts.length > 0 && (
               <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
                 <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
-                  <Cable className="h-4 w-4 text-emerald-600" />
+                  <Cable className="h-4 w-4 text-brand-600" />
                   <h2 className="text-sm font-bold text-slate-900">
                     Pinout Wiring Table
                   </h2>
@@ -308,7 +302,7 @@ async function ProjectDetailContent({
                           <td className="px-4 py-2.5 font-mono text-xs text-slate-700">
                             {row.pin}
                           </td>
-                          <td className="px-4 py-2.5 font-mono text-xs font-semibold text-emerald-700">
+                          <td className="px-4 py-2.5 font-mono text-xs font-semibold text-brand-700">
                             {row.targetPin}
                           </td>
                           <td className="px-4 py-2.5 text-xs text-slate-500">
@@ -334,7 +328,7 @@ async function ProjectDetailContent({
             {project.markdownGuide && (
               <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
                 <div className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
-                  <BookOpen className="h-4 w-4 text-emerald-600" />
+                  <BookOpen className="h-4 w-4 text-brand-600" />
                   <h2 className="text-base font-bold text-slate-900">Build Guide</h2>
                 </div>
                 <SafeMarkdown content={project.markdownGuide} />

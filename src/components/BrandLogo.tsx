@@ -1,6 +1,6 @@
 /**
  * RoboCraft mark: an "R" routed like a PCB trace (45° chamfers) on an ink
- * tile, terminating in two brand-green solder pads. Geometry is mirrored in
+ * tile, terminating in a signal red and a moonlit silver solder pad. Geometry is mirrored in
  * src/app/icon.svg — keep them in sync.
  */
 export function BrandMark({
@@ -33,8 +33,8 @@ export function BrandMark({
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="10" cy="22.25" r="2.75" className="fill-brand-500" />
-      <circle cx="21.75" cy="22.25" r="2.75" className="fill-brand-500" />
+      <circle cx="10" cy="22.25" r="2.75" className="fill-brand-600" />
+      <circle cx="21.75" cy="22.25" r="2.75" className="fill-silver-300" />
     </svg>
   );
 }

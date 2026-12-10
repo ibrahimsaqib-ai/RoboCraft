@@ -160,7 +160,7 @@ export function InventoryBuilder({
                 key={id}
                 type="button"
                 onClick={() => onToggleComponent(id)}
-                className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2 py-1 text-xs font-medium text-white transition-colors hover:bg-rose-600"
+                className="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2 py-1 dark:bg-brand-600 text-xs font-medium text-white transition-colors hover:bg-rose-600"
                 title="Remove"
               >
                 <span>{comp.name}</span>
@@ -212,7 +212,7 @@ export function InventoryBuilder({
             type="checkbox"
             checked={includeBasicPassives}
             onChange={onToggleBasicPassives}
-            className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+            className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
           />
         </label>
       </div>
@@ -232,7 +232,7 @@ export function InventoryBuilder({
                 onClick={() => setActiveTray(tray.key)}
                 className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                   isActive
-                    ? "bg-slate-900 text-white"
+                    ? "bg-slate-900 text-white dark:bg-brand-600"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                 }`}
               >

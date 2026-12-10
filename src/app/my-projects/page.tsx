@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Clock, ExternalLink, FolderKanban, PencilLine, Plus } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { BackButton } from "@/components/BackButton";
 import { SignInGate } from "@/components/SignInGate";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -16,9 +17,10 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" });
 
 export default function MyProjectsPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+        <BackButton fallbackHref="/" className="mb-5" />
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">My projects</h1>

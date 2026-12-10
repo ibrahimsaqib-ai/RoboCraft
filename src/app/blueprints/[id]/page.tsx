@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowLeft, Cable, Package, Sparkles } from "lucide-react";
+import { AlertTriangle, Cable, Package, Sparkles } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { BackButton } from "@/components/BackButton";
 import { CodeBlock } from "@/components/CodeBlock";
 import { PowerSafetyCard } from "@/components/PowerSafetyCard";
 import { ProjectMentorChat } from "@/components/ProjectMentorChat";
@@ -29,16 +29,10 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" });
 
 export default function BlueprintPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
-        <Link
-          href="/discover"
-          className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Discover
-        </Link>
+        <BackButton fallbackHref="/discover" className="mb-5" />
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl border border-slate-200 bg-white" />}>
           <BlueprintContent params={params} />
         </Suspense>
@@ -125,7 +119,7 @@ async function BlueprintContent({ params }: { params: Promise<{ id: string }> })
 
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
         <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
-          <Cable className="h-4 w-4 text-emerald-600" />
+          <Cable className="h-4 w-4 text-brand-600" />
           <h2 className="text-sm font-bold text-slate-900">Pinout Wiring Table</h2>
         </div>
         <div className="overflow-x-auto">
@@ -143,7 +137,7 @@ async function BlueprintContent({ params }: { params: Promise<{ id: string }> })
                 <tr key={idx}>
                   <td className="px-4 py-2.5 font-medium text-slate-900">{row.module}</td>
                   <td className="px-4 py-2.5 font-mono text-xs text-slate-700">{row.pin}</td>
-                  <td className="px-4 py-2.5 font-mono text-xs font-semibold text-emerald-700">{row.targetPin}</td>
+                  <td className="px-4 py-2.5 font-mono text-xs font-semibold text-brand-700">{row.targetPin}</td>
                   <td className="px-4 py-2.5 text-xs text-slate-500">{row.notes || "—"}</td>
                 </tr>
               ))}

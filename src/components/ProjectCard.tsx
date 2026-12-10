@@ -44,7 +44,16 @@ export function ProjectCard({ project }: { project: MatchedProjectResult }) {
     project.matchedComponents.length + project.missingComponents.length;
 
   return (
-    <article className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all hover:border-slate-300 hover:shadow-sm">
+    <article className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200/80 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md">
+      {/* Tier accent along the top edge: green when buildable, amber when close. */}
+      {(isReady || isAlmost) && (
+        <span
+          aria-hidden
+          className={`absolute inset-x-0 top-0 h-0.5 bg-linear-to-r ${
+            isReady ? "from-emerald-500 to-emerald-300" : "from-amber-400 to-orange-400"
+          }`}
+        />
+      )}
       <div>
         {/* Top Row: Match Status + Source */}
         <div className="mb-2.5 flex items-center justify-between gap-2 text-xs">
@@ -83,7 +92,7 @@ export function ProjectCard({ project }: { project: MatchedProjectResult }) {
 
         {/* Title & Summary */}
         <Link href={`/projects/${project.slug}`} className="block">
-          <h3 className="text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-emerald-700">
+          <h3 className="text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-brand-700">
             {project.title}
           </h3>
         </Link>
@@ -120,7 +129,7 @@ export function ProjectCard({ project }: { project: MatchedProjectResult }) {
         )}
 
         {isReady && project.hasSubstituteMatch && (
-          <p className="mb-2.5 truncate text-xs text-teal-700">
+          <p className="mb-2.5 truncate text-xs text-sky-700">
             Substitute:{" "}
             {project.substituteMatches
               .map((s) => `${s.ownedSubstitute.name} → ${s.required.componentName}`)
@@ -138,7 +147,7 @@ export function ProjectCard({ project }: { project: MatchedProjectResult }) {
         <div className="flex items-center justify-between text-xs">
           <Link
             href={`/projects/${project.slug}`}
-            className="font-semibold text-slate-900 transition-colors hover:text-emerald-700"
+            className="font-semibold text-slate-900 transition-colors hover:text-brand-700"
           >
             View guide & BOM →
           </Link>

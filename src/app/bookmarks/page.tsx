@@ -2,14 +2,16 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { Bookmark } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { BackButton } from "@/components/BackButton";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export default function BookmarksPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+        <BackButton fallbackHref="/discover" className="mb-5" />
         <h1 className="mb-6 text-2xl font-bold tracking-tight text-slate-900">
           Saved Bookmarks
         </h1>
@@ -84,7 +86,7 @@ async function BookmarksContent() {
         <Link
           key={project.id}
           href={`/projects/${project.slug}`}
-          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-emerald-300 hover:shadow-md"
+          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-brand-300 hover:shadow-md"
         >
           <h2 className="text-base font-bold text-slate-900">{project.title}</h2>
           <p className="mt-1.5 line-clamp-2 text-sm text-slate-600">

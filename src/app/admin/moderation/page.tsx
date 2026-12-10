@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ChevronRight, ShieldAlert } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { BackButton } from "@/components/BackButton";
 import { ModerationQueue } from "@/components/ModerationQueue";
 import { getCurrentUser, isModerator } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -20,9 +21,10 @@ export default function ModerationPage({
   searchParams: Promise<{ tab?: string }>;
 }) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+        <BackButton fallbackHref="/" className="mb-5" />
         <h1 className="text-2xl font-bold tracking-tight text-ink">Review queue</h1>
         <p className="mt-1 text-sm text-slate-600">
           Open a submission to check its schematic, code and parts, then approve it or send it back

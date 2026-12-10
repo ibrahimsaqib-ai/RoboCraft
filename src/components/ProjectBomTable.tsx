@@ -105,7 +105,7 @@ export function ProjectBomTable({
                         Owned
                       </span>
                     ) : subOwned ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-xs font-semibold text-teal-700">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-700">
                         <Repeat className="h-3.5 w-3.5" />
                         Substitute
                       </span>
@@ -128,7 +128,7 @@ export function ProjectBomTable({
                         Optional
                       </span>
                     ) : (
-                      <span className="rounded bg-slate-900 px-2 py-0.5 text-white">
+                      <span className="rounded bg-slate-900 px-2 py-0.5 text-white dark:bg-brand-600">
                         Required
                       </span>
                     )}

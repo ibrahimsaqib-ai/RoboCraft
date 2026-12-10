@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, PencilLine } from "lucide-react";
+import { CheckCircle2, PencilLine } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { BackButton } from "@/components/BackButton";
 import { SignInGate } from "@/components/SignInGate";
 import { SubmitProjectForm, type ProjectDraft } from "@/components/SubmitProjectForm";
 import { getComponentsCatalog } from "@/lib/catalog-service";
@@ -11,16 +12,10 @@ import { prisma } from "@/lib/prisma";
 
 export default function EditProjectPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
-        <Link
-          href="/my-projects"
-          className="mb-5 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          My projects
-        </Link>
+        <BackButton fallbackHref="/my-projects" className="mb-5" />
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl border border-slate-200 bg-white" />}>
           <EditContent params={params} />
         </Suspense>

@@ -7,9 +7,13 @@ import { CheckCircle2, Loader2, MailCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { safeNextPath } from "@/lib/safe-next";
 import { validateUsername } from "@/lib/username";
+import type { OAuthProvider } from "@/lib/oauth-providers";
+import { resetNavigationHistory } from "@/components/BackButton";
 
 type Mode = "login" | "signup";
-type Provider = "github" | "google";
+type Provider = OAuthProvider;
+
+const PROVIDER_NAMES: Record<Provider, string> = { github: "GitHub", google: "Google" };
 
 const SUPABASE_CONFIGURED = Boolean(
   process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
@@ -26,7 +30,7 @@ const CALLBACK_ERRORS: Record<string, string> = {
 const inputClass =
   "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-brand-500 focus:bg-white focus:outline-none disabled:opacity-60";
 
-export function AuthForm({ mode }: { mode: Mode }) {
+export function AuthForm({ mode, providers }: { mode: Mode; providers: Provider[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = safeNextPath(searchParams.get("next"));
@@ -127,6 +131,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           setError(loginError.message);
           return;
         }
+        resetNavigationHistory();
         router.replace(next);
         router.refresh();
         return;
@@ -159,6 +164,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
         return;
       }
       if (data.session) {
+        resetNavigationHistory();
         router.replace(next);
         router.refresh();
         return;
@@ -204,37 +210,46 @@ export function AuthForm({ mode }: { mode: Mode }) {
         </div>
       )}
 
-      <div className="flex flex-col gap-2.5">
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => handleOAuth("github")}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {busy === "github" ? <Loader2 className="h-4 w-4 animate-spin" /> : <GitHubIcon />}
-          {busy === "github" ? "Redirecting to GitHub…" : "Continue with GitHub"}
-        </button>
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => handleOAuth("google")}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {busy === "google" ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleIcon />}
-          {busy === "google" ? "Redirecting to Google…" : "Continue with Google"}
-        </button>
-        {mode === "signup" && (
-          <p className="text-center text-[11px] text-slate-500">
-            GitHub and Google sign-ups use your account handle as your username.
-          </p>
-        )}
-      </div>
+      {providers.length > 0 && (
+        <>
+          <div className="flex flex-col gap-2.5">
+            {providers.includes("github") && (
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={() => handleOAuth("github")}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {busy === "github" ? <Loader2 className="h-4 w-4 animate-spin" /> : <GitHubIcon />}
+                {busy === "github" ? "Redirecting to GitHub…" : "Continue with GitHub"}
+              </button>
+            )}
+            {providers.includes("google") && (
+              <button
+                type="button"
+                disabled={disabled}
+                onClick={() => handleOAuth("google")}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {busy === "google" ? <Loader2 className="h-4 w-4 animate-spin" /> : <GoogleIcon />}
+                {busy === "google" ? "Redirecting to Google…" : "Continue with Google"}
+              </button>
+            )}
+            {mode === "signup" && (
+              <p className="text-center text-[11px] text-slate-500">
+                {providers.map((p) => PROVIDER_NAMES[p]).join(" and ")} sign-ups use your account
+                handle as your username.
+              </p>
+            )}
+          </div>
 
-      <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-slate-400">
-        <span className="h-px flex-1 bg-slate-200" />
-        or with email
-        <span className="h-px flex-1 bg-slate-200" />
-      </div>
+          <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-slate-400">
+            <span className="h-px flex-1 bg-slate-200" />
+            or with email
+            <span className="h-px flex-1 bg-slate-200" />
+          </div>
+        </>
+      )}
 
       <form onSubmit={handleEmailSubmit} className="flex flex-col gap-3.5" noValidate>
         {mode === "signup" && (

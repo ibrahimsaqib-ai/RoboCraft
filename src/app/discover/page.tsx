@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/Navbar";
+import { BackButton } from "@/components/BackButton";
+import { getCurrentUser } from "@/lib/auth";
 import { DiscoveryWorkspace } from "@/components/DiscoveryWorkspace";
 import {
   getComponentsCatalog,
@@ -16,9 +18,14 @@ export const metadata: Metadata = {
 
 export default function DiscoverPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
       <main>
+        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+          <Suspense fallback={null}>
+            <DiscoverBack />
+          </Suspense>
+        </div>
         {/* Catalog data comes from the database at request time, so it streams
             in behind this boundary instead of blocking the static shell. */}
         <Suspense fallback={<WorkbenchSkeleton />}>
@@ -27,6 +34,13 @@ export default function DiscoverPage() {
       </main>
     </div>
   );
+}
+
+// Discover is a signed-in user's home (the landing page is for visitors), so
+// for them Back appears only after moving around the site.
+async function DiscoverBack() {
+  const user = await getCurrentUser();
+  return <BackButton fallbackHref="/" hideWithoutHistory={user !== null} />;
 }
 
 async function DiscoverContent() {

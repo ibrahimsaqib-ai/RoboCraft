@@ -103,7 +103,7 @@ A phased, build-ready roadmap based on [RoboCraft — Product Vision & Technical
 - [x] Verify SQL matching accuracy across edge cases (0 required parts, substitute matches, multi-quantity BOMs, filters + search combined).
 - [x] Test unauthenticated discovery flow end-to-end on mobile and desktop.
 - [x] Audit all 40–60 seeded curated projects for valid source links, accurate BOMs, and zero broken images.
-- [ ] Deploy production build and run smoke tests on auth, schematic upload, and moderation approval. *(Ready to deploy once `.env` is configured with Supabase & Vercel)*
+- [x] Deploy production build and run smoke tests on auth, schematic upload, and moderation approval. *(Live at https://robocraft-gamma.vercel.app)*
 
 ---
 
