@@ -5,6 +5,7 @@
 import type { SeedProject } from "./projects";
 import { ROBOTICS_NATIVE } from "./native/robotics";
 import { IOT_NATIVE } from "./native/iot";
+import { HOME_AUTOMATION_NATIVE } from "./native/home-automation";
 
 export type NativeContent = Pick<
   SeedProject,
@@ -492,4 +493,5 @@ export const NATIVE_CONTENT: Record<string, NativeContent> = {
   "wearable-heart-rate-spo2-monitor": WEARABLE,
   ...ROBOTICS_NATIVE,
   ...IOT_NATIVE,
+  ...HOME_AUTOMATION_NATIVE,
 };
