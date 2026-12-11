@@ -3,8 +3,9 @@
 // projects.ts so the catalog list stays readable.
 
 import type { SeedProject } from "./projects";
+import { ROBOTICS_NATIVE } from "./native/robotics";
 
-type NativeContent = Pick<
+export type NativeContent = Pick<
   SeedProject,
   | "markdownGuide"
   | "pinoutTable"
@@ -488,4 +489,5 @@ export const NATIVE_CONTENT: Record<string, NativeContent> = {
   "line-following-robot-l298n": LINE_FOLLOWER,
   "radar-scanner-oled": RADAR,
   "wearable-heart-rate-spo2-monitor": WEARABLE,
+  ...ROBOTICS_NATIVE,
 };

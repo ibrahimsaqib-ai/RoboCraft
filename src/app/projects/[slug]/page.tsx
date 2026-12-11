@@ -162,16 +162,40 @@ async function ProjectDetailContent({
             </Suspense>
           </div>
 
-          {!isCurated && project.author && (
-            <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
-              <User className="h-4 w-4 text-slate-400" />
-              <span>Published by</span>
-              <Link
-                href={`/user/${project.author.username}`}
-                className="font-semibold text-slate-800 hover:text-brand-700"
-              >
-                {project.author.name ?? project.author.username}
-              </Link>
+          {!isCurated && (project.author || project.sourceSite) && (
+            <div className="mt-5 flex flex-col gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+              {project.author && (
+                <div className="flex items-center gap-2">
+                  <User className="h-4 w-4 text-slate-400" />
+                  <span>Published by</span>
+                  <Link
+                    href={`/user/${project.author.username}`}
+                    className="font-semibold text-slate-800 hover:text-brand-700"
+                  >
+                    {project.author.name ?? project.author.username}
+                  </Link>
+                </div>
+              )}
+              {project.sourceSite && (
+                <div className="flex items-center gap-1.5">
+                  <span>Original idea inspired by</span>
+                  {project.externalUrl ? (
+                    <a
+                      href={project.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-slate-700 hover:text-brand-700"
+                    >
+                      {project.sourceSite}
+                      <ExternalLink className="h-3 w-3 text-slate-400" />
+                    </a>
+                  ) : (
+                    <span className="font-medium text-slate-700">
+                      {project.sourceSite}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           )}
         </section>
