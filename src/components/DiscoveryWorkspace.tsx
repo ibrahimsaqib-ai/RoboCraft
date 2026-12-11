@@ -226,7 +226,7 @@ export function DiscoveryWorkspace({
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Left Sidebar: Inventory Builder */}
         <div className="lg:col-span-4">
-          <div className="lg:sticky lg:top-20">
+          <div className="lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-1">
             <InventoryBuilder
               trays={trays}
               allComponents={allComponents}
