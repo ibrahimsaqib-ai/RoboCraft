@@ -75,3 +75,41 @@ export async function PUT(request: NextRequest, context: { params: Promise<{ id:
   }
   return NextResponse.json({ project: { id, slug: project.slug, status: ProjectStatus.PENDING } });
 }
+
+/**
+ * The author deletes one of their own submissions. Only while it isn't
+ * approved: a live project stays, so published builds can't vanish. The BOM,
+ * reviews, verifications and bookmarks cascade with it.
+ */
+export async function DELETE(_request: NextRequest, context: { params: Promise<{ id: string }> }) {
+  const user = await getCurrentUser();
+  if (!user) {
+    return NextResponse.json({ error: "Sign in to delete your project." }, { status: 401 });
+  }
+
+  const { id } = await context.params;
+  const project = await prisma.project.findUnique({
+    where: { id },
+    select: { authorId: true, status: true },
+  });
+  if (!project || project.authorId !== user.id) {
+    return NextResponse.json({ error: "Project not found." }, { status: 404 });
+  }
+  if (project.status === ProjectStatus.APPROVED) {
+    return NextResponse.json(
+      { error: "This project is live, so it can't be deleted here." },
+      { status: 409 }
+    );
+  }
+
+  const deleted = await prisma.project.deleteMany({
+    where: { id, authorId: user.id, status: { not: ProjectStatus.APPROVED } },
+  });
+  if (deleted.count === 0) {
+    return NextResponse.json(
+      { error: "This project was approved before it could be deleted. Refresh to see it." },
+      { status: 409 }
+    );
+  }
+  return NextResponse.json({ ok: true });
+}

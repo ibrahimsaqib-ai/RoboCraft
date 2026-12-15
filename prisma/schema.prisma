@@ -80,6 +80,8 @@ model User {
   avatarUrl         String?
   role              Role                 @default(STUDENT)
   githubUrl         String?
+  // Preferred code language for new projects and AI output (Phase 12 settings).
+  defaultCodeLanguage CodeLanguage?
   createdAt         DateTime             @default(now())
   updatedAt         DateTime             @updatedAt
   projects          Project[]            @relation("AuthorProjects")
@@ -89,6 +91,8 @@ model User {
   reviews           ProjectReview[]      @relation("ProjectReviews")
   aiRequests        AiRequest[]
   blueprints        GeneratedBlueprint[] @relation("BlueprintCreator")
+  blueprintFeedback BlueprintFeedback[]
+  mentorFeedback    MentorFeedback[]
 }
 
 model Component {
@@ -272,4 +276,40 @@ model GeneratedBlueprint {
   createdById  String?
   createdBy    User?          @relation("BlueprintCreator", fields: [createdById], references: [id], onDelete: SetNull)
   createdAt    DateTime       @default(now())
+  feedback     BlueprintFeedback[]
+}
+
+/// A student's "Was this correct?" rating on one AI blueprint. One row per
+/// [blueprint, user] so changing your mind updates the same rating.
+model BlueprintFeedback {
+  id          String             @id @default(uuid())
+  blueprintId String
+  blueprint   GeneratedBlueprint @relation(fields: [blueprintId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  helpful     Boolean
+  note        String?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@unique([blueprintId, userId])
+  @@index([blueprintId])
+}
+
+/// A student's rating on one Project Mentor reply. Mentor replies aren't
+/// persisted, so the question and answer are snapshotted here for review.
+model MentorFeedback {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // The project the chat was grounded in: a catalog slug or a blueprint id.
+  projectSlug String?
+  blueprintId String?
+  question    String
+  answer      String
+  helpful     Boolean
+  note        String?
+  createdAt   DateTime @default(now())
+
+  @@index([userId, createdAt])
 }

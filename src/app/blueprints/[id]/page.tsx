@@ -3,12 +3,15 @@ import { notFound } from "next/navigation";
 import { AlertTriangle, Cable, Package, Sparkles } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { BackButton } from "@/components/BackButton";
+import { BlueprintFeedbackCard } from "@/components/BlueprintFeedbackCard";
 import { CodeBlock } from "@/components/CodeBlock";
+import { DeleteButton } from "@/components/DeleteButton";
 import { PowerSafetyCard } from "@/components/PowerSafetyCard";
 import { ProjectMentorChat } from "@/components/ProjectMentorChat";
 import { SafeMarkdown } from "@/components/SafeMarkdown";
 import { getCurrentUser } from "@/lib/auth";
 import { getBlueprintById } from "@/lib/blueprint-service";
+import { prisma } from "@/lib/prisma";
 
 const LABELS: Record<string, string> = {
   BEGINNER: "Beginner",
@@ -49,6 +52,14 @@ async function BlueprintContent({ params }: { params: Promise<{ id: string }> })
   const { blueprint: bp, components } = found;
   const byId = new Map(components.map((c) => [c.id, c]));
 
+  const isOwner = Boolean(user && found.createdBy && user.username === found.createdBy);
+  const myFeedback = user
+    ? await prisma.blueprintFeedback.findUnique({
+        where: { blueprintId_userId: { blueprintId: found.id, userId: user.id } },
+        select: { helpful: true, note: true },
+      })
+    : null;
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4">
@@ -78,10 +89,21 @@ async function BlueprintContent({ params }: { params: Promise<{ id: string }> })
         </div>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">{bp.title}</h1>
         <p className="mt-2 text-sm text-slate-600">{bp.summary}</p>
-        <p className="mt-3 text-xs text-slate-400">
-          Generated {dateFormat.format(found.createdAt)}
-          {found.createdBy ? ` for @${found.createdBy}` : ""}
-        </p>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-slate-400">
+            Generated {dateFormat.format(found.createdAt)}
+            {found.createdBy ? ` for @${found.createdBy}` : ""}
+          </p>
+          {isOwner && (
+            <DeleteButton
+              endpoint={`/api/blueprints/${found.id}`}
+              label="Delete blueprint"
+              title="Delete this blueprint?"
+              body="This permanently removes the generated blueprint. It can't be undone."
+              redirectTo="/my-projects?tab=blueprints"
+            />
+          )}
+        </div>
       </section>
 
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
@@ -151,6 +173,13 @@ async function BlueprintContent({ params }: { params: Promise<{ id: string }> })
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <SafeMarkdown content={bp.markdownGuide} />
       </section>
+
+      <BlueprintFeedbackCard
+        blueprintId={found.id}
+        isSignedIn={Boolean(user)}
+        initialHelpful={myFeedback?.helpful ?? null}
+        initialNote={myFeedback?.note ?? ""}
+      />
 
       <ProjectMentorChat blueprintId={found.id} projectTitle={bp.title} isSignedIn={Boolean(user)} />
     </div>

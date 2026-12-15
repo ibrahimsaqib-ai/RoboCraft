@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowUp, GraduationCap, Lock, Square, X } from "lucide-react";
+import { AlertTriangle, ArrowUp, GraduationCap, Lock, Square, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { SafeMarkdown } from "@/components/SafeMarkdown";
 import {
   MAX_HISTORY,
@@ -37,6 +37,8 @@ export function ProjectMentorChat({
   const [input, setInput] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
+  // Which reply the student rated, keyed by its message index: true = helpful.
+  const [feedback, setFeedback] = useState<Record<number, boolean>>({});
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -133,6 +135,24 @@ export function ProjectMentorChat({
   function restoreQuestion(content: string) {
     setMessages((prev) => prev.slice(0, -1));
     setInput(content);
+  }
+
+  // Rate one reply. The question is the user turn right before it; both are
+  // snapshotted server-side so we can measure the mentor's accuracy.
+  async function rate(index: number, helpful: boolean) {
+    const answer = messages[index]?.content;
+    const question = messages[index - 1]?.content;
+    if (!answer || !question) return;
+    setFeedback((prev) => ({ ...prev, [index]: helpful }));
+    try {
+      await fetch("/api/feedback/mentor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug, blueprintId, question, answer, helpful }),
+      });
+    } catch {
+      // A rating is best-effort; the chat keeps working if it fails.
+    }
   }
 
   function onSubmit(e: FormEvent) {
@@ -269,6 +289,37 @@ export function ProjectMentorChat({
                     ) : (
                       <div key={i} className="max-w-full space-y-3 text-sm">
                         <SafeMarkdown content={message.content} />
+                        {!(i === messages.length - 1 && status !== "idle") &&
+                          (feedback[i] === undefined ? (
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
+                              <span>Was this helpful?</span>
+                              <button
+                                type="button"
+                                onClick={() => void rate(i, true)}
+                                aria-label="This reply was helpful"
+                                className="rounded-md p-1 text-slate-400 transition-colors hover:bg-emerald-50 hover:text-emerald-700"
+                              >
+                                <ThumbsUp className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => void rate(i, false)}
+                                aria-label="This reply was not helpful"
+                                className="rounded-md p-1 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-700"
+                              >
+                                <ThumbsDown className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          ) : (
+                            <p className="flex items-center gap-1.5 text-xs text-slate-400">
+                              {feedback[i] ? (
+                                <ThumbsUp className="h-3.5 w-3.5 text-emerald-600" />
+                              ) : (
+                                <ThumbsDown className="h-3.5 w-3.5 text-rose-600" />
+                              )}
+                              Thanks for the feedback.
+                            </p>
+                          ))}
                       </div>
                     )
                   )}

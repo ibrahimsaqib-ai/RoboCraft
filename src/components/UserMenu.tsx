@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Bookmark, ChevronDown, FolderKanban, LogOut, ShieldCheck, Upload, User } from "lucide-react";
+import { Bookmark, ChevronDown, FolderKanban, LogOut, Settings, ShieldCheck, Upload, User } from "lucide-react";
 
 export interface UserMenuUser {
   username: string;
@@ -82,6 +82,10 @@ export function UserMenu({ user }: { user: UserMenuUser }) {
                 Review queue
               </Link>
             )}
+            <Link role="menuitem" href="/settings" className={itemClass} onClick={() => setOpen(false)}>
+              <Settings className="h-4 w-4 text-slate-400" />
+              Settings
+            </Link>
           </div>
           <form action="/auth/signout" method="post" className="border-t border-slate-100 pt-1">
             <button type="submit" role="menuitem" className={itemClass}>

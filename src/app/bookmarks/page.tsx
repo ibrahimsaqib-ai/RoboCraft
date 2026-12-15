@@ -3,10 +3,15 @@ import Link from "next/link";
 import { Bookmark } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { BackButton } from "@/components/BackButton";
+import { Pagination, PAGE_SIZE, parsePageParam } from "@/components/Pagination";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
-export default function BookmarksPage() {
+export default function BookmarksPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   return (
     <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
@@ -20,14 +25,18 @@ export default function BookmarksPage() {
             <div className="h-48 animate-pulse rounded-2xl border border-slate-200 bg-white" />
           }
         >
-          <BookmarksContent />
+          <BookmarksContent searchParams={searchParams} />
         </Suspense>
       </main>
     </div>
   );
 }
 
-async function BookmarksContent() {
+async function BookmarksContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const user = await getCurrentUser();
   if (!user) {
     return (
@@ -57,22 +66,30 @@ async function BookmarksContent() {
     );
   }
 
-  const bookmarks = await prisma.bookmark.findMany({
-    where: { userId: user.id },
-    include: {
-      project: {
-        select: {
-          id: true,
-          slug: true,
-          title: true,
-          summary: true,
+  const { page: pageParam } = await searchParams;
+  const page = parsePageParam(pageParam);
+
+  const [bookmarks, total] = await Promise.all([
+    prisma.bookmark.findMany({
+      where: { userId: user.id },
+      include: {
+        project: {
+          select: {
+            id: true,
+            slug: true,
+            title: true,
+            summary: true,
+          },
         },
       },
-    },
-    orderBy: { createdAt: "desc" },
-  });
+      orderBy: { createdAt: "desc" },
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+    }),
+    prisma.bookmark.count({ where: { userId: user.id } }),
+  ]);
 
-  if (bookmarks.length === 0) {
+  if (total === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
         You haven&apos;t bookmarked any projects yet.
@@ -81,19 +98,22 @@ async function BookmarksContent() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-      {bookmarks.map(({ project }) => (
-        <Link
-          key={project.id}
-          href={`/projects/${project.slug}`}
-          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-brand-300 hover:shadow-md"
-        >
-          <h2 className="text-base font-bold text-slate-900">{project.title}</h2>
-          <p className="mt-1.5 line-clamp-2 text-sm text-slate-600">
-            {project.summary}
-          </p>
-        </Link>
-      ))}
-    </div>
+    <>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {bookmarks.map(({ project }) => (
+          <Link
+            key={project.id}
+            href={`/projects/${project.slug}`}
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all hover:border-brand-300 hover:shadow-md"
+          >
+            <h2 className="text-base font-bold text-slate-900">{project.title}</h2>
+            <p className="mt-1.5 line-clamp-2 text-sm text-slate-600">
+              {project.summary}
+            </p>
+          </Link>
+        ))}
+      </div>
+      <Pagination page={page} totalCount={total} basePath="/bookmarks" />
+    </>
   );
 }

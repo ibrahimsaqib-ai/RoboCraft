@@ -39,6 +39,52 @@ export async function getBlueprintById(id: string) {
   };
 }
 
+export interface BlueprintListItem {
+  id: string;
+  title: string;
+  summary: string;
+  difficulty: string;
+  buildTime: string;
+  domain: string;
+  createdAt: Date;
+}
+
+/**
+ * One page of the AI blueprints a user has generated, newest first, plus the
+ * total so the list can paginate. The title/summary live in the blueprint
+ * JSON, so they're read out of it here.
+ */
+export async function listUserBlueprints(
+  userId: string,
+  { skip, take }: { skip: number; take: number }
+): Promise<{ items: BlueprintListItem[]; total: number }> {
+  const [rows, total] = await Promise.all([
+    prisma.generatedBlueprint.findMany({
+      where: { createdById: userId },
+      select: { id: true, blueprint: true, createdAt: true },
+      orderBy: { createdAt: "desc" },
+      skip,
+      take,
+    }),
+    prisma.generatedBlueprint.count({ where: { createdById: userId } }),
+  ]);
+
+  const items = rows.map((row) => {
+    const bp = row.blueprint as unknown as Blueprint;
+    return {
+      id: row.id,
+      title: bp.title,
+      summary: bp.summary,
+      difficulty: bp.difficulty,
+      buildTime: bp.buildTime,
+      domain: bp.domain,
+      createdAt: row.createdAt,
+    };
+  });
+
+  return { items, total };
+}
+
 /** A cached blueprint for these parts and filters, if one exists. */
 export async function findCachedBlueprint(componentIds: string[], filters: BlueprintFilters) {
   return prisma.generatedBlueprint.findUnique({

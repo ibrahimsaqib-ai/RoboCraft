@@ -297,6 +297,7 @@ export default function LandingPage() {
             <Link href="/submit" className="hover:text-ink">Publish</Link>
             <Link href="/login" className="hover:text-ink">Sign in</Link>
             <Link href="/signup" className="hover:text-ink">Sign up</Link>
+            <Link href="/privacy" className="hover:text-ink">Privacy</Link>
           </nav>
         </div>
       </footer>

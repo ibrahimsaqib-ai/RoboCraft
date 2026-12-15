@@ -1,6 +1,6 @@
 import { cache } from "react";
 import { io } from "next/cache";
-import type { Role } from "@prisma/client";
+import type { CodeLanguage, Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { createClient } from "@/lib/supabase/server";
 import { sanitizeUsername, validateUsername } from "@/lib/username";
@@ -13,6 +13,7 @@ export interface SessionUser {
   avatarUrl: string | null;
   role: Role;
   githubUrl: string | null;
+  defaultCodeLanguage: CodeLanguage | null;
 }
 
 export function isSupabaseConfigured(): boolean {
@@ -36,6 +37,7 @@ function toSessionUser(u: SessionUser): SessionUser {
     avatarUrl: u.avatarUrl,
     role: u.role,
     githubUrl: u.githubUrl,
+    defaultCodeLanguage: u.defaultCodeLanguage,
   };
 }
 

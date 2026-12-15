@@ -4,6 +4,7 @@ import { ChevronRight, ShieldAlert } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { BackButton } from "@/components/BackButton";
 import { ModerationQueue } from "@/components/ModerationQueue";
+import { Pagination, PAGE_SIZE, parsePageParam } from "@/components/Pagination";
 import { getCurrentUser, isModerator } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
@@ -18,7 +19,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeS
 export default function ModerationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string }>;
+  searchParams: Promise<{ tab?: string; page?: string }>;
 }) {
   return (
     <div className="app-shell min-h-screen text-slate-900">
@@ -40,7 +41,11 @@ export default function ModerationPage({
   );
 }
 
-async function ModerationContent({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+async function ModerationContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string; page?: string }>;
+}) {
   const user = await getCurrentUser();
 
   if (!isModerator(user)) {
@@ -61,8 +66,9 @@ async function ModerationContent({ searchParams }: { searchParams: Promise<{ tab
     );
   }
 
-  const { tab: tabParam } = await searchParams;
+  const { tab: tabParam, page: pageParam } = await searchParams;
   const tab = TABS.find((t) => t.id === tabParam) ?? TABS[0];
+  const page = parsePageParam(pageParam);
 
   const [counts, projects, pendingRequests] = await Promise.all([
     prisma.project.groupBy({
@@ -88,7 +94,8 @@ async function ModerationContent({ searchParams }: { searchParams: Promise<{ tab
       },
       // Oldest first while waiting, so nobody waits longest; newest first otherwise.
       orderBy: tab.status === "PENDING" ? { submittedAt: "asc" } : { updatedAt: "desc" },
-      take: 100,
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
     }),
     prisma.componentRequest.findMany({
       where: { status: "PENDING" },
@@ -167,6 +174,12 @@ async function ModerationContent({ searchParams }: { searchParams: Promise<{ tab
             })}
           </ul>
         )}
+        <Pagination
+          page={page}
+          totalCount={countFor(tab.status)}
+          basePath="/admin/moderation"
+          params={{ tab: tab.id === "pending" ? undefined : tab.id }}
+        />
       </section>
 
       <ModerationQueue
