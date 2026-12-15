@@ -94,16 +94,16 @@ export async function findCachedBlueprint(componentIds: string[], filters: Bluep
 }
 
 /**
- * Asks the model for a blueprint and stores it. Retries once with the
- * validation error when the first reply doesn't fit the schema.
+ * Asks the model for a blueprint and returns it, without storing it. Retries
+ * once with the validation error when the first reply doesn't fit the schema.
+ * Used directly by the AI evaluation harness (which never persists).
  */
-export async function generateBlueprint(input: {
+export async function designBlueprint(input: {
   parts: GeneratorPart[];
   filters: BlueprintFilters;
-  userId: string;
   signal?: AbortSignal;
-}): Promise<{ id: string }> {
-  const { parts, filters, userId, signal } = input;
+}): Promise<{ blueprint: Blueprint; model: string }> {
+  const { parts, filters, signal } = input;
   const allowedIds = new Set(parts.map((p) => p.id));
   const model = nvidiaModel("generator");
   const messages = buildGeneratorMessages(parts, filters);
@@ -139,6 +139,22 @@ export async function generateBlueprint(input: {
     }
   }
   if (!blueprint) throw new BlueprintError(`The AI's design was incomplete (${lastError}). Try again.`);
+  return { blueprint, model };
+}
+
+/**
+ * Asks the model for a blueprint and stores it, reusing an identical cached
+ * request. Retries once on a schema miss.
+ */
+export async function generateBlueprint(input: {
+  parts: GeneratorPart[];
+  filters: BlueprintFilters;
+  userId: string;
+  signal?: AbortSignal;
+}): Promise<{ id: string }> {
+  const { parts, filters, userId, signal } = input;
+  const allowedIds = new Set(parts.map((p) => p.id));
+  const { blueprint, model } = await designBlueprint({ parts, filters, signal });
 
   const cacheKey = blueprintCacheKey([...allowedIds], filters);
   try {

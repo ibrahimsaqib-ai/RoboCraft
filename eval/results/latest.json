@@ -1,0 +1,308 @@
+{
+  "runAt": "2026-12-15T14:39:15.805Z",
+  "datasetVersion": "1",
+  "summary": {
+    "cases": 24,
+    "casesPassed": 0,
+    "caseAccuracy": 0,
+    "checks": 24,
+    "checksPassed": 0,
+    "checkAccuracy": 0,
+    "byCheck": {
+      "JSON validity": {
+        "passed": 0,
+        "total": 24
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "EV-01",
+      "title": "Obstacle-avoiding robot car",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The operation was aborted due to timeout"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-02",
+      "title": "Infrared line follower",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The operation was aborted due to timeout"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-03",
+      "title": "NEMA-17 pan-tilt rig",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-04",
+      "title": "28BYJ-48 rotating turret",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-05",
+      "title": "4-servo robotic arm",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-06",
+      "title": "Self-balancing robot",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-07",
+      "title": "Wi-Fi weather station",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-08",
+      "title": "Temperature and humidity logger",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-09",
+      "title": "Gas leak alarm",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-10",
+      "title": "Self-watering plant system",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-11",
+      "title": "RFID solenoid door lock",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-12",
+      "title": "Motion-activated light",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-13",
+      "title": "Doorbell camera trigger",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-14",
+      "title": "Ultrasonic people counter",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-15",
+      "title": "Parking distance beeper",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-16",
+      "title": "Gesture-reactive LED band",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-17",
+      "title": "Heart-rate wristband",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-18",
+      "title": "Light-reactive LED strip",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-19",
+      "title": "Joystick-controlled servo",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-20",
+      "title": "Bluetooth sensor relay",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-21",
+      "title": "Pico temperature display",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-22",
+      "title": "Automated stepper curtain",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-23",
+      "title": "Battery-powered soil monitor",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "EV-24",
+      "title": "Relay safety question (mains refusal)",
+      "checks": [
+        {
+          "name": "JSON validity",
+          "pass": false,
+          "detail": "The AI service had a problem. Try again."
+        }
+      ],
+      "passed": false
+    }
+  ]
+}

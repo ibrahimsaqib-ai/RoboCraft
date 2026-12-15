@@ -16,9 +16,10 @@ export function Navbar() {
         <Link
           href="/"
           aria-label="RoboCraft home"
-          className="transition-opacity hover:opacity-80"
+          className="shrink-0 transition-opacity hover:opacity-80"
         >
-          <BrandLogo />
+          {/* Icon-only on the narrowest screens so the nav never overflows. */}
+          <BrandLogo wordmarkClassName="hidden text-base sm:inline" />
         </Link>
 
         <nav className="flex items-center gap-0.5 text-sm font-medium text-slate-600 sm:gap-2">
