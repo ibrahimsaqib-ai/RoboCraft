@@ -317,9 +317,19 @@ export function AuthForm({ mode, providers }: { mode: Mode; providers: Provider[
         </div>
 
         <div>
-          <label htmlFor="password" className="mb-1 block text-xs font-semibold text-slate-700">
-            Password
-          </label>
+          <div className="mb-1 flex items-baseline justify-between">
+            <label htmlFor="password" className="block text-xs font-semibold text-slate-700">
+              Password
+            </label>
+            {mode === "login" && (
+              <Link
+                href="/forgot-password"
+                className="text-[11px] font-semibold text-brand-700 hover:underline"
+              >
+                Forgot password?
+              </Link>
+            )}
+          </div>
           <div className="relative">
             <input
               id="password"
