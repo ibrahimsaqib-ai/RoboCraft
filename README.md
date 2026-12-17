@@ -1,13 +1,5 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Test account
-
-Sign in at `/login` to review the app (browse, publish a project, bookmark, and the AI mentor).
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Student (evaluator) | evaluator@robocraft.dev | evaluator321 |
-
 ## Getting Started
 
 First, run the development server:
