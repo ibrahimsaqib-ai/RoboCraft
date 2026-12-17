@@ -438,3 +438,10 @@ body {
     opacity: 1;
   }
 }
+
+/* Admin trend charts: draw the line on mount (pathLength is normalised to 1). */
+@keyframes trend-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
