@@ -16,7 +16,7 @@ async function main() {
       email: "curator@robocraft.dev",
       username: "robocraft-curator",
       name: "RoboCraft Curators",
-      role: "ADMIN",
+      role: "STUDENT",
       githubUrl: "https://github.com/ibrahimsaqib-ai/RoboCraft",
     },
   });
