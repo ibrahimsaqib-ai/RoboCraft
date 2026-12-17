@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 424" width="1180" height="424">
+<rect width="1180" height="424" fill="#ffffff"/>
+<g opacity="0.5"><defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#e2e8f0"/></pattern></defs><rect width="1180" height="424" fill="url(#g)"/></g>
+<text x="590" y="46" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Bluetooth Gyro Air-Mouse &amp; Presenter</text>
+<text x="590" y="68" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#64748b">Wiring schematic · pin connections</text>
+<path d="M 320 136 C 490 136, 490 136, 660 136" fill="none" stroke="#2563eb" stroke-width="2" opacity="0.75"/>
+<circle cx="320" cy="136" r="3.5" fill="#2563eb"/>
+<circle cx="660" cy="136" r="3.5" fill="#2563eb"/>
+<text x="334" y="130" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#334155">GPIO21 / GPIO22</text>
+<path d="M 320 168 C 490 168, 490 168, 660 168" fill="none" stroke="#2563eb" stroke-width="2" opacity="0.75"/>
+<circle cx="320" cy="168" r="3.5" fill="#2563eb"/>
+<circle cx="660" cy="168" r="3.5" fill="#2563eb"/>
+<text x="334" y="162" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#334155">3V3 / GND</text>
+<path d="M 320 256 C 490 256, 490 256, 660 256" fill="none" stroke="#059669" stroke-width="2" opacity="0.75"/>
+<circle cx="320" cy="256" r="3.5" fill="#059669"/>
+<circle cx="660" cy="256" r="3.5" fill="#059669"/>
+<text x="334" y="250" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#334155">GPIO32</text>
+<path d="M 320 344 C 490 344, 490 344, 660 344" fill="none" stroke="#d97706" stroke-width="2" opacity="0.75"/>
+<circle cx="320" cy="344" r="3.5" fill="#d97706"/>
+<circle cx="660" cy="344" r="3.5" fill="#d97706"/>
+<text x="334" y="338" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="600" fill="#334155">GPIO33</text>
+<rect x="70" y="92" width="250" height="276" rx="14" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+<text x="195" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff">ESP32 DevKit V1</text>
+<text x="195" y="142" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">Controller</text>
+<line x1="306" y1="136" x2="320" y2="136" stroke="#2563eb" stroke-width="2"/>
+<rect x="316" y="132" width="8" height="8" rx="1.5" fill="#2563eb"/>
+<line x1="306" y1="168" x2="320" y2="168" stroke="#2563eb" stroke-width="2"/>
+<rect x="316" y="164" width="8" height="8" rx="1.5" fill="#2563eb"/>
+<line x1="306" y1="256" x2="320" y2="256" stroke="#059669" stroke-width="2"/>
+<rect x="316" y="252" width="8" height="8" rx="1.5" fill="#059669"/>
+<line x1="306" y1="344" x2="320" y2="344" stroke="#d97706" stroke-width="2"/>
+<rect x="316" y="340" width="8" height="8" rx="1.5" fill="#d97706"/>
+<rect x="660" y="92" width="460" height="100" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<rect x="660" y="92" width="460" height="28" rx="12" fill="#2563eb" opacity="0.12"/>
+<text x="676" y="111" text-anchor="start" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2563eb">MPU6050</text>
+<line x1="660" y1="136" x2="674" y2="136" stroke="#2563eb" stroke-width="2"/>
+<rect x="656" y="132" width="8" height="8" rx="1.5" fill="#2563eb"/>
+<text x="684" y="140" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" fill="#0f172a">SDA / SCL</text>
+<text x="1104" y="140" text-anchor="end" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">0x68</text>
+<line x1="660" y1="168" x2="674" y2="168" stroke="#2563eb" stroke-width="2"/>
+<rect x="656" y="164" width="8" height="8" rx="1.5" fill="#2563eb"/>
+<text x="684" y="172" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" fill="#0f172a">VCC / GND</text>
+<rect x="660" y="212" width="460" height="68" rx="12" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<rect x="660" y="212" width="460" height="28" rx="12" fill="#059669" opacity="0.12"/>
+<text x="676" y="231" text-anchor="start" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#059669">Left button</text>
+<line x1="660" y1="256" x2="674" y2="256" stroke="#059669" stroke-width="2"/>
+<rect x="656" y="252" width="8" height="8" rx="1.5" fill="#059669"/>
+<text x="684" y="260" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" fill="#0f172a">One side</text>
+<text x="1104" y="260" text-anchor="end" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">INPUT_PULLUP</text>
+<rect x="660" y="300" width="460" height="68" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+<rect x="660" y="300" width="460" height="28" rx="12" fill="#d97706" opacity="0.12"/>
+<text x="676" y="319" text-anchor="start" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#d97706">Right button</text>
+<line x1="660" y1="344" x2="674" y2="344" stroke="#d97706" stroke-width="2"/>
+<rect x="656" y="340" width="8" height="8" rx="1.5" fill="#d97706"/>
+<text x="684" y="348" text-anchor="start" font-family="ui-monospace, 'SF Mono', Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="600" fill="#0f172a">One side</text>
+<text x="1104" y="348" text-anchor="end" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">INPUT_PULLUP</text>
+<text x="590" y="400" text-anchor="middle" font-family="ui-sans-serif, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#cbd5e1">Generated from the project pinout · RoboCraft</text>
+</svg>

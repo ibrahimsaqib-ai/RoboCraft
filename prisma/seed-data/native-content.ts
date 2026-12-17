@@ -490,7 +490,7 @@ const WEARABLE: NativeContent = {
   ],
 };
 
-export const NATIVE_CONTENT: Record<string, NativeContent> = {
+const RAW_NATIVE_CONTENT: Record<string, NativeContent> = {
   "line-following-robot-l298n": LINE_FOLLOWER,
   "radar-scanner-oled": RADAR,
   "wearable-heart-rate-spo2-monitor": WEARABLE,
@@ -501,3 +501,16 @@ export const NATIVE_CONTENT: Record<string, NativeContent> = {
   ...SENSOR_SYSTEMS_NATIVE,
   ...WEARABLES_NATIVE,
 };
+
+// Every native project ships a wiring schematic served from
+// /public/schematics/<slug>.svg (generated from the project's pinout). Fill in
+// any entry that doesn't set one explicitly so re-seeding keeps the diagrams
+// in sync with the catalog.
+export const NATIVE_CONTENT: Record<string, NativeContent> = Object.fromEntries(
+  Object.entries(RAW_NATIVE_CONTENT).map(([slug, content]) => [
+    slug,
+    content.schematicUrl
+      ? content
+      : { ...content, schematicUrl: `/schematics/${slug}.svg` },
+  ])
+);
