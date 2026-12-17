@@ -28,6 +28,15 @@ export function isModerator(user: SessionUser | null): user is SessionUser {
   return user?.role === "ADMIN" || user?.role === "MODERATOR";
 }
 
+/**
+ * The super-admin. One account holds every privilege the moderator has, plus
+ * the admin dashboard: analytics, full project management (edit/delete/add)
+ * and the review queue. Students are never admins.
+ */
+export function isAdmin(user: SessionUser | null): user is SessionUser {
+  return user?.role === "ADMIN";
+}
+
 function toSessionUser(u: SessionUser): SessionUser {
   return {
     id: u.id,

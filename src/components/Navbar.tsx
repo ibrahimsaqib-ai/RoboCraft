@@ -68,6 +68,7 @@ async function NavAccount() {
           name: user.name,
           avatarUrl: user.avatarUrl,
           isModerator: user.role === "ADMIN" || user.role === "MODERATOR",
+          isAdmin: user.role === "ADMIN",
         }}
       />
     </div>

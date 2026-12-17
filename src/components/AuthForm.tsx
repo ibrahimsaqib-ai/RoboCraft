@@ -33,7 +33,9 @@ const inputClass =
 export function AuthForm({ mode, providers }: { mode: Mode; providers: Provider[] }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = safeNextPath(searchParams.get("next"));
+  // With no explicit target, route through /post-login so admins land on their
+  // dashboard and everyone else continues to Discover.
+  const next = safeNextPath(searchParams.get("next"), "/post-login");
   const nextQuery = searchParams.get("next") ? `?next=${encodeURIComponent(next)}` : "";
   const callbackError = CALLBACK_ERRORS[searchParams.get("error") ?? ""] ?? null;
 

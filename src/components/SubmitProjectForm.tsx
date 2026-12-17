@@ -51,6 +51,11 @@ export interface ProjectDraft {
   codeSnippet: string;
   codeLanguage: string;
   requiredLibraries: string[];
+  // Admin-only: set when editing an existing project in the admin dashboard.
+  sourceType?: string;
+  sourceSite?: string;
+  externalUrl?: string;
+  coverImageUrl?: string;
 }
 
 interface SubmitProjectFormProps {
@@ -58,6 +63,12 @@ interface SubmitProjectFormProps {
   isAuthenticated: boolean;
   /** Set when the author is fixing a project that is pending or was sent back. */
   editing?: { projectId: string; reviewNote: string | null; draft: ProjectDraft };
+  /**
+   * Set when the admin is adding or editing a project from the dashboard. The
+   * admin publishes straight to the live catalog and can pick the source type
+   * (curated external link vs. full native build).
+   */
+  admin?: { mode: "create" | "edit"; projectId?: string; draft?: ProjectDraft };
 }
 
 const DEFAULT_GUIDE =
@@ -69,8 +80,14 @@ export function SubmitProjectForm({
   allComponents,
   isAuthenticated,
   editing,
+  admin,
 }: SubmitProjectFormProps) {
-  const draft = editing?.draft;
+  const draft = editing?.draft ?? admin?.draft;
+  const [sourceType, setSourceType] = useState(draft?.sourceType ?? "CURATED");
+  const [sourceSite, setSourceSite] = useState(draft?.sourceSite ?? "");
+  const [externalUrl, setExternalUrl] = useState(draft?.externalUrl ?? "");
+  const [coverImageUrl, setCoverImageUrl] = useState(draft?.coverImageUrl ?? "");
+  const isCurated = Boolean(admin) && sourceType === "CURATED";
   const [title, setTitle] = useState(draft?.title ?? "");
   const [summary, setSummary] = useState(draft?.summary ?? "");
   const [difficulty, setDifficulty] = useState(draft?.difficulty ?? "BEGINNER");
@@ -188,8 +205,16 @@ export function SubmitProjectForm({
     setSubmitting(true);
 
     try {
-      const res = await fetch(editing ? `/api/my-projects/${editing.projectId}` : "/api/projects", {
-        method: editing ? "PUT" : "POST",
+      const endpoint = admin
+        ? admin.mode === "edit"
+          ? `/api/admin/projects/${admin.projectId}`
+          : "/api/admin/projects"
+        : editing
+          ? `/api/my-projects/${editing.projectId}`
+          : "/api/projects";
+      const method = admin ? (admin.mode === "edit" ? "PUT" : "POST") : editing ? "PUT" : "POST";
+      const res = await fetch(endpoint, {
+        method,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title,
@@ -197,6 +222,9 @@ export function SubmitProjectForm({
           difficulty,
           buildTime,
           domain,
+          ...(admin
+            ? { sourceType, sourceSite, externalUrl, coverImageUrl }
+            : {}),
           tags: tagsRaw
             .split(",")
             .map((t) => t.trim())
@@ -265,6 +293,35 @@ export function SubmitProjectForm({
   };
 
   if (submittedSlug) {
+    if (admin) {
+      return (
+        <div className="rounded-2xl border border-emerald-200 bg-white p-8 text-center shadow-xs">
+          <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
+          <h2 className="mt-3 text-xl font-bold text-slate-900">
+            {admin.mode === "edit" ? "Project saved" : "Project published"}
+          </h2>
+          <p className="mt-2 text-sm text-slate-600">
+            {admin.mode === "edit"
+              ? "Your changes are live in the catalog."
+              : "The project is live in the catalog right away."}
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/admin?tab=projects"
+              className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+            >
+              Back to all projects
+            </Link>
+            <Link
+              href={`/projects/${submittedSlug}`}
+              className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+            >
+              View project
+            </Link>
+          </div>
+        </div>
+      );
+    }
     return (
       <div className="rounded-2xl border border-emerald-200 bg-white p-8 text-center shadow-xs">
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
@@ -339,6 +396,82 @@ export function SubmitProjectForm({
         <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700">
           {error}
         </div>
+      )}
+
+      {/* Admin: source type + curated link + cover image */}
+      {admin && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <h2 className="text-base font-bold text-slate-900">Project type</h2>
+          <p className="text-xs text-slate-500">
+            Curated links to a guide on another site. Native holds the full build (BOM, schematic,
+            code, guide) on RoboCraft. Published projects go live right away.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {[
+              { value: "CURATED", label: "Curated (external link)" },
+              { value: "COMMUNITY", label: "Native (full build)" },
+            ].map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setSourceType(opt.value)}
+                aria-pressed={sourceType === opt.value}
+                className={`rounded-xl border px-4 py-2 text-sm font-semibold transition-colors ${
+                  sourceType === opt.value
+                    ? "border-ink bg-ink text-white"
+                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
+                Cover image URL
+              </label>
+              <input
+                type="url"
+                value={coverImageUrl}
+                onChange={(e) => setCoverImageUrl(e.target.value)}
+                placeholder="https://..."
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm"
+              />
+            </div>
+            {isCurated && (
+              <>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                    Source site name
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={120}
+                    value={sourceSite}
+                    onChange={(e) => setSourceSite(e.target.value)}
+                    placeholder="e.g. Random Nerd Tutorials"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                    External guide URL *
+                  </label>
+                  <input
+                    type="url"
+                    required={isCurated}
+                    value={externalUrl}
+                    onChange={(e) => setExternalUrl(e.target.value)}
+                    placeholder="https://..."
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm"
+                  />
+                </div>
+              </>
+            )}
+          </div>
+        </section>
       )}
 
       {/* Basic Info */}
@@ -850,7 +983,7 @@ export function SubmitProjectForm({
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-900">
-            7. Build Guide (Markdown) *
+            7. Build Guide (Markdown){isCurated ? "" : " *"}
           </h2>
           <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs">
             <button
@@ -877,7 +1010,7 @@ export function SubmitProjectForm({
         {guideTab === "write" ? (
           <textarea
             rows={10}
-            required
+            required={!isCurated}
             value={markdownGuide}
             onChange={(e) => setMarkdownGuide(e.target.value)}
             className="mt-3 w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 font-mono text-xs leading-relaxed focus:border-brand-500 focus:bg-white focus:outline-none"
@@ -896,10 +1029,14 @@ export function SubmitProjectForm({
           className="rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting
-            ? "Submitting..."
-            : editing
-              ? "Send changes for review"
-              : "Submit Project for Moderation"}
+            ? "Saving..."
+            : admin
+              ? admin.mode === "edit"
+                ? "Save changes"
+                : "Publish project"
+              : editing
+                ? "Send changes for review"
+                : "Submit Project for Moderation"}
         </button>
       </div>
 

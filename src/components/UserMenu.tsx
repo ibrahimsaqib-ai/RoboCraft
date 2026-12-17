@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Bookmark, ChevronDown, FolderKanban, LogOut, Settings, ShieldCheck, Upload, User } from "lucide-react";
+import { Bookmark, ChevronDown, FolderKanban, LayoutDashboard, LogOut, Settings, ShieldCheck, Upload, User } from "lucide-react";
 
 export interface UserMenuUser {
   username: string;
   name: string | null;
   avatarUrl: string | null;
   isModerator: boolean;
+  isAdmin: boolean;
 }
 
 export function UserMenu({ user }: { user: UserMenuUser }) {
@@ -76,11 +77,18 @@ export function UserMenu({ user }: { user: UserMenuUser }) {
               <Upload className="h-4 w-4 text-slate-400" />
               Publish a project
             </Link>
-            {user.isModerator && (
-              <Link role="menuitem" href="/admin/moderation" className={itemClass} onClick={() => setOpen(false)}>
-                <ShieldCheck className="h-4 w-4 text-slate-400" />
-                Review queue
+            {user.isAdmin ? (
+              <Link role="menuitem" href="/admin" className={itemClass} onClick={() => setOpen(false)}>
+                <LayoutDashboard className="h-4 w-4 text-slate-400" />
+                Admin dashboard
               </Link>
+            ) : (
+              user.isModerator && (
+                <Link role="menuitem" href="/admin/moderation" className={itemClass} onClick={() => setOpen(false)}>
+                  <ShieldCheck className="h-4 w-4 text-slate-400" />
+                  Review queue
+                </Link>
+              )
             )}
             <Link role="menuitem" href="/settings" className={itemClass} onClick={() => setOpen(false)}>
               <Settings className="h-4 w-4 text-slate-400" />

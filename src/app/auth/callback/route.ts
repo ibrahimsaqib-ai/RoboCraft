@@ -6,7 +6,7 @@ import { safeNextPath } from "@/lib/safe-next";
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const safeNext = safeNextPath(searchParams.get("next"));
+  const safeNext = safeNextPath(searchParams.get("next"), "/post-login");
 
   if (code && isSupabaseConfigured()) {
     const supabase = await createClient();
