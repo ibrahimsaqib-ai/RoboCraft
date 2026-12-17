@@ -22,6 +22,7 @@ export interface DomainSlice {
 export interface AdminStats {
   totals: {
     users: number;
+    blockedUsers: number;
     projects: number;
     approvedProjects: number;
     pendingProjects: number;
@@ -74,6 +75,7 @@ export async function getAdminStats(windowDays = 30): Promise<AdminStats> {
 
   const [
     users,
+    blockedUsers,
     projectsByStatus,
     projectsBySource,
     blueprints,
@@ -88,6 +90,7 @@ export async function getAdminStats(windowDays = 30): Promise<AdminStats> {
     newAiRequests,
   ] = await Promise.all([
     prisma.user.count(),
+    prisma.user.count({ where: { blocked: true } }),
     prisma.project.groupBy({ by: ["status"], _count: { _all: true } }),
     prisma.project.groupBy({ by: ["sourceType"], _count: { _all: true } }),
     prisma.generatedBlueprint.count(),
@@ -131,6 +134,7 @@ export async function getAdminStats(windowDays = 30): Promise<AdminStats> {
   return {
     totals: {
       users,
+      blockedUsers,
       projects,
       approvedProjects: statusCount(ProjectStatus.APPROVED),
       pendingProjects: statusCount(ProjectStatus.PENDING),

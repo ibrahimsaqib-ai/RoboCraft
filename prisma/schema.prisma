@@ -82,6 +82,9 @@ model User {
   githubUrl         String?
   // Preferred code language for new projects and AI output (Phase 12 settings).
   defaultCodeLanguage CodeLanguage?
+  // Admin can block a misbehaving account: a blocked user is treated as signed
+  // out everywhere (can browse as a guest, but cannot publish, verify or use AI).
+  blocked           Boolean              @default(false)
   createdAt         DateTime             @default(now())
   updatedAt         DateTime             @updatedAt
   projects          Project[]            @relation("AuthorProjects")

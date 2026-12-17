@@ -1,10 +1,11 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { BarChart3, FolderKanban, Inbox, ShieldAlert } from "lucide-react";
+import { BarChart3, FolderKanban, Inbox, ShieldAlert, Users } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { AdminOverview } from "@/components/admin/AdminOverview";
 import { AdminQueue } from "@/components/admin/AdminQueue";
 import { AllProjectsManager, type AdminProjectRow } from "@/components/admin/AllProjectsManager";
+import { UsersManager, type AdminUserRow } from "@/components/admin/UsersManager";
 import { getAdminStats } from "@/lib/admin-stats";
 import { getCurrentUser, isAdmin, isModerator } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -13,6 +14,7 @@ const TABS = [
   { id: "overview", label: "Overview", icon: BarChart3 },
   { id: "queue", label: "Review queue", icon: Inbox },
   { id: "projects", label: "All projects", icon: FolderKanban },
+  { id: "users", label: "Users", icon: Users },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -106,6 +108,7 @@ async function DashboardContent({
           <AdminQueue basePath="/admin" baseQuery={{ tab: "queue" }} status={status} page={page} />
         )}
         {tab === "projects" && <ProjectsTab />}
+        {tab === "users" && <UsersTab currentUserId={user.id} />}
       </div>
     </>
   );
@@ -143,4 +146,35 @@ async function ProjectsTab() {
   }));
 
   return <AllProjectsManager projects={rows} />;
+}
+
+async function UsersTab({ currentUserId }: { currentUserId: string }) {
+  const users = await prisma.user.findMany({
+    orderBy: [{ blocked: "desc" }, { createdAt: "desc" }],
+    select: {
+      id: true,
+      name: true,
+      username: true,
+      email: true,
+      role: true,
+      blocked: true,
+      createdAt: true,
+      _count: { select: { projects: true, verifications: true, blueprints: true } },
+    },
+  });
+
+  const rows: AdminUserRow[] = users.map((u) => ({
+    id: u.id,
+    name: u.name,
+    username: u.username,
+    email: u.email,
+    role: u.role,
+    blocked: u.blocked,
+    createdAt: u.createdAt.toISOString(),
+    projects: u._count.projects,
+    verifications: u._count.verifications,
+    blueprints: u._count.blueprints,
+  }));
+
+  return <UsersManager users={rows} currentUserId={currentUserId} />;
 }

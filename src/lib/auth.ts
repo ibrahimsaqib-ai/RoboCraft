@@ -83,6 +83,11 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
     });
 
     if (existing) {
+      // A blocked account is treated as signed out everywhere: no portfolio,
+      // no publishing, verifying or AI. They can still browse as a guest.
+      if (existing.blocked) {
+        return null;
+      }
       return toSessionUser(existing);
     }
 
