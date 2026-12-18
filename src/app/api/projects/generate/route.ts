@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { takeAiQuota } from "@/lib/ai-quota";
+import { refundAiQuota, takeAiQuota } from "@/lib/ai-quota";
 import { MAX_GENERATOR_PARTS, parseFilters } from "@/lib/blueprint";
 import { BlueprintError, findCachedBlueprint, generateBlueprint } from "@/lib/blueprint-service";
 import { isNvidiaConfigured, NvidiaError } from "@/lib/nvidia";
@@ -66,6 +66,8 @@ export async function POST(request: Request) {
     const { id } = await generateBlueprint({ parts, filters, userId: user.id, signal: request.signal });
     return NextResponse.json({ id, cached: false }, { status: 201 });
   } catch (err) {
+    // Generation never produced a blueprint, so give the reserved slot back.
+    await refundAiQuota(quota.requestId);
     console.error("Blueprint generation failed:", err);
     const message =
       err instanceof NvidiaError || err instanceof BlueprintError

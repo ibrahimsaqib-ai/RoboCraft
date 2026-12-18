@@ -18,7 +18,7 @@ const HOUR_MS = 60 * 60 * 1000;
 export async function takeAiQuota(
   userId: string,
   kind: AiRequestKind
-): Promise<{ ok: true } | { ok: false; retryAfterMinutes: number }> {
+): Promise<{ ok: true; requestId: string } | { ok: false; retryAfterMinutes: number }> {
   const since = new Date(Date.now() - HOUR_MS);
   const recent = await prisma.aiRequest.findMany({
     where: { userId, kind, createdAt: { gte: since } },
@@ -33,6 +33,20 @@ export async function takeAiQuota(
     return { ok: false, retryAfterMinutes };
   }
 
-  await prisma.aiRequest.create({ data: { userId, kind } });
-  return { ok: true };
+  const row = await prisma.aiRequest.create({ data: { userId, kind } });
+  return { ok: true, requestId: row.id };
+}
+
+/**
+ * Releases a quota slot taken by takeAiQuota when the AI call it was reserved
+ * for never produced a result (timeout, upstream failure). Safe to call even if
+ * the row was already removed; failures here are swallowed so they never mask
+ * the original error.
+ */
+export async function refundAiQuota(requestId: string): Promise<void> {
+  try {
+    await prisma.aiRequest.delete({ where: { id: requestId } });
+  } catch {
+    // Row already gone or DB hiccup; nothing more to do.
+  }
 }

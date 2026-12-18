@@ -63,10 +63,11 @@ test("catalog-service returns 6 UI trays, starter kits, and accurate kit matches
   assert.ok(matchRes.readyCount >= 3, `Expected >=3 ready projects for Uno kit, got ${matchRes.readyCount}`);
   assert.ok(matchRes.total > matchRes.readyCount);
 
-  // Verify detail lookup for both curated and community projects
-  const curated = await getProjectBySlug("obstacle-avoiding-ultrasonic-car");
-  assert.ok(curated.project);
-  assert.equal(curated.project.sourceType, "CURATED");
+  // Verify detail lookup returns full project data. The seed catalog is all
+  // native builds, so both of these resolve to COMMUNITY projects.
+  const car = await getProjectBySlug("obstacle-avoiding-ultrasonic-car");
+  assert.ok(car.project);
+  assert.equal(car.project.sourceType, "COMMUNITY");
 
   const community = await getProjectBySlug("line-following-robot-l298n");
   assert.ok(community.project);
