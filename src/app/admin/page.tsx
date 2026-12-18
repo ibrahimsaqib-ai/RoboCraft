@@ -29,7 +29,7 @@ export default function AdminDashboardPage({
     <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <BackButton fallbackHref="/discover" className="mb-5" />
+        <BackButton fallbackHref="/discover" hideWithoutHistory className="mb-5" />
         <Suspense
           fallback={<div className="h-96 animate-pulse rounded-2xl border border-slate-200 bg-white" />}
         >
