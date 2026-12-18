@@ -73,6 +73,11 @@ export function ProjectBomTable({
         )}
       </div>
 
+      {bom.length === 0 ? (
+        <div className="px-4 py-8 text-center text-sm text-slate-500">
+          No parts have been listed for this project yet.
+        </div>
+      ) : (
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-slate-200 bg-slate-50/50 text-xs uppercase tracking-wider text-slate-500">
@@ -142,6 +147,7 @@ export function ProjectBomTable({
           </tbody>
         </table>
       </div>
+      )}
     </div>
   );
 }

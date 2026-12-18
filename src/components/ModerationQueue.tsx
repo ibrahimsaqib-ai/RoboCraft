@@ -18,24 +18,34 @@ interface ModerationQueueProps {
 export function ModerationQueue({ initialRequests }: ModerationQueueProps) {
   const [requests, setRequests] = useState(initialRequests);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
 
   const moderateRequest = async (id: string, decision: "APPROVED" | "REJECTED") => {
+    // Ignore repeat clicks while a decision for this row is already in flight.
+    if (busyId) return;
+    setBusyId(id);
     setFeedback(null);
-    const res = await fetch("/api/admin/moderation", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: "componentRequest",
-        id,
-        decision,
-      }),
-    });
-    const data = (await res.json()) as { error?: string };
-    if (!res.ok) {
-      setFeedback(data.error ?? "Request moderation failed.");
-      return;
+    try {
+      const res = await fetch("/api/admin/moderation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "componentRequest",
+          id,
+          decision,
+        }),
+      });
+      const data = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        setFeedback(data.error ?? "Request moderation failed.");
+        return;
+      }
+      setRequests((prev) => prev.filter((r) => r.id !== id));
+    } catch {
+      setFeedback("Request moderation failed. Try again.");
+    } finally {
+      setBusyId(null);
     }
-    setRequests((prev) => prev.filter((r) => r.id !== id));
   };
 
   return (
@@ -77,15 +87,17 @@ export function ModerationQueue({ initialRequests }: ModerationQueueProps) {
                 <div className="flex gap-2">
                   <button
                     type="button"
+                    disabled={busyId === r.id}
                     onClick={() => moderateRequest(r.id, "APPROVED")}
-                    className="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                    className="rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    Approve & Add
+                    {busyId === r.id ? "Working…" : "Approve & Add"}
                   </button>
                   <button
                     type="button"
+                    disabled={busyId === r.id}
                     onClick={() => moderateRequest(r.id, "REJECTED")}
-                    className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                    className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     Reject
                   </button>

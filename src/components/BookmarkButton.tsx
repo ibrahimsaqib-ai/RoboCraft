@@ -17,22 +17,28 @@ export function BookmarkButton({
   const [failed, setFailed] = useState(false);
 
   const handleClick = async () => {
+    // Flip the label right away, then reconcile with the server (or roll back).
+    const previous = bookmarked;
+    setBookmarked(!previous);
     setLoading(true);
     setNeedsLogin(false);
     setFailed(false);
     try {
       const res = await fetch(`/api/projects/${slug}/bookmark`, { method: "POST" });
       if (res.status === 401) {
+        setBookmarked(previous);
         setNeedsLogin(true);
         return;
       }
       if (!res.ok) {
+        setBookmarked(previous);
         setFailed(true);
         return;
       }
       const data = (await res.json()) as { bookmarked: boolean };
       setBookmarked(data.bookmarked);
     } catch {
+      setBookmarked(previous);
       setFailed(true);
     } finally {
       setLoading(false);
