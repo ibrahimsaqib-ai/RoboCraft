@@ -57,10 +57,12 @@ export async function proxy(request: NextRequest) {
 
 function signedInRedirect(request: NextRequest): string | null {
   const { pathname, searchParams } = request.nextUrl;
-  if (pathname === "/") return "/discover";
+  // Route signed-in users through /post-login, which reads their role and sends
+  // admins to the dashboard and everyone else to Discover.
+  if (pathname === "/") return "/post-login";
   if (pathname === "/login" || pathname === "/signup") {
-    const next = safeNextPath(searchParams.get("next"));
-    return next.startsWith("/login") || next.startsWith("/signup") ? "/discover" : next;
+    const next = safeNextPath(searchParams.get("next"), "/post-login");
+    return next.startsWith("/login") || next.startsWith("/signup") ? "/post-login" : next;
   }
   return null;
 }

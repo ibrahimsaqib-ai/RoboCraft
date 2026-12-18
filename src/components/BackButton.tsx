@@ -149,13 +149,14 @@ export function BackButton({
 /**
  * On the landing page: a signed-in user who arrives through the browser's
  * own Back button (served from cache, so the server redirect never runs) is
- * moved on into the app.
+ * moved on into the app. Routed through /post-login so admins land on their
+ * dashboard and everyone else on Discover.
  */
 export function LeaveLandingIfSignedIn() {
   const router = useRouter();
 
   useEffect(() => {
-    if (hasSessionCookie()) router.replace(SIGNED_IN_HOME);
+    if (hasSessionCookie()) router.replace("/post-login");
   }, [router]);
 
   return null;

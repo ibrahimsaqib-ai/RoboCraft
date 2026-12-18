@@ -11,8 +11,9 @@ function applyTheme(dark: boolean) {
 }
 
 function prefersDark(): boolean {
-  const saved = localStorage.getItem(THEME_STORAGE_KEY);
-  return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  // Default to light; the device's own theme is ignored. Only an explicit
+  // saved choice turns on dark.
+  return localStorage.getItem(THEME_STORAGE_KEY) === "dark";
 }
 
 export function ThemeToggle() {
