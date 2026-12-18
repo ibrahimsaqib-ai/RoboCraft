@@ -12,7 +12,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200/60 bg-white/75 shadow-[0_1px_12px_-6px_rgb(15_23_42/0.12)] backdrop-blur-md backdrop-saturate-150">
       <span aria-hidden className="nav-glow absolute inset-x-0 -bottom-px h-px" />
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         <Link
           href="/"
           aria-label="RoboCraft home"
@@ -76,5 +76,5 @@ async function NavAccount() {
 }
 
 function AccountPlaceholder() {
-  return <span aria-hidden className="ml-1 h-8 w-32 animate-pulse rounded-lg bg-slate-100" />;
+  return <span aria-hidden className="ml-1 h-8 w-24 animate-pulse rounded-lg bg-slate-100 sm:w-32" />;
 }

@@ -176,7 +176,7 @@ export function ProjectMentorChat({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 transition-colors hover:bg-ink-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+          className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/20 transition-colors hover:bg-ink-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:bottom-5 sm:right-5"
         >
           <GraduationCap className="h-4.5 w-4.5 text-brand-500" />
           Ask the Mentor
@@ -197,7 +197,7 @@ export function ProjectMentorChat({
             role="dialog"
             aria-modal="true"
             aria-labelledby="mentor-title"
-            className="relative flex h-full w-full flex-col bg-white shadow-2xl motion-safe:animate-[mentor-in_200ms_ease-out] sm:max-w-md"
+            className="relative flex h-dvh w-full flex-col bg-white shadow-2xl motion-safe:animate-[mentor-in_200ms_ease-out] sm:max-w-md"
           >
             <header className="flex items-center gap-3 border-b border-slate-200 px-4 py-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink">
@@ -240,16 +240,16 @@ export function ProjectMentorChat({
                     The mentor knows this project&apos;s parts, wiring, power and code. Create a
                     free account to ask it anything about the build.
                   </p>
-                  <div className="mt-4 flex justify-center gap-2">
+                  <div className="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
                     <Link
                       href={`/login?next=${nextPath}`}
-                      className="rounded-xl bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-ink-hover"
+                      className="rounded-xl bg-ink px-4 py-2 text-center text-sm font-semibold text-white hover:bg-ink-hover"
                     >
                       Sign in
                     </Link>
                     <Link
                       href={`/signup?next=${nextPath}`}
-                      className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+                      className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-center text-sm font-semibold text-slate-800 hover:bg-slate-50"
                     >
                       Create free account
                     </Link>

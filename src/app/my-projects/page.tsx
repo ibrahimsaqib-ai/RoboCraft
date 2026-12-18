@@ -184,7 +184,7 @@ async function ProjectsList({
                   <h2 className="mt-2 text-base font-bold text-slate-900">{project.title}</h2>
                   <p className="mt-1 line-clamp-2 text-sm text-slate-600">{project.summary}</p>
                 </div>
-                <div className="flex shrink-0 flex-col items-end gap-2">
+                <div className="flex shrink-0 flex-row flex-wrap items-center gap-2 sm:flex-col sm:items-end">
                   {project.status === "APPROVED" ? (
                     <Link
                       href={`/projects/${project.slug}`}
@@ -283,7 +283,7 @@ async function BlueprintsList({
                 <h2 className="mt-2 text-base font-bold text-slate-900 group-hover:text-brand-700">{bp.title}</h2>
                 <p className="mt-1 line-clamp-2 text-sm text-slate-600">{bp.summary}</p>
               </Link>
-              <div className="flex shrink-0 flex-col items-end gap-2">
+              <div className="flex shrink-0 flex-row flex-wrap items-center gap-2 sm:flex-col sm:items-end">
                 <Link
                   href={`/blueprints/${bp.id}`}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50"

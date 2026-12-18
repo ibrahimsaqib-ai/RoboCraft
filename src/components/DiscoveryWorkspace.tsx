@@ -248,7 +248,7 @@ export function DiscoveryWorkspace({
         <div className="flex flex-col gap-6 lg:col-span-8">
           {/* Sleek Filter Toolbar */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative min-w-[180px] flex-1">
+            <div className="relative w-full sm:w-auto sm:min-w-[180px] sm:flex-1">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
@@ -263,7 +263,7 @@ export function DiscoveryWorkspace({
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value)}
               aria-label="Filter by difficulty"
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none"
+              className="min-w-[calc(50%-0.25rem)] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:min-w-0 sm:flex-none"
             >
               <option value="">Difficulty</option>
               <option value="BEGINNER">Beginner</option>
@@ -275,7 +275,7 @@ export function DiscoveryWorkspace({
               value={buildTime}
               onChange={(e) => setBuildTime(e.target.value)}
               aria-label="Filter by build time"
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none"
+              className="min-w-[calc(50%-0.25rem)] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:min-w-0 sm:flex-none"
             >
               <option value="">Timeframe</option>
               <option value="WEEKEND">Weekend</option>
@@ -287,7 +287,7 @@ export function DiscoveryWorkspace({
               value={domain}
               onChange={(e) => setDomain(e.target.value)}
               aria-label="Filter by domain"
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none"
+              className="min-w-[calc(50%-0.25rem)] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:min-w-0 sm:flex-none"
             >
               <option value="">Domain</option>
               <option value="ROBOTICS">Robotics</option>
@@ -302,7 +302,7 @@ export function DiscoveryWorkspace({
               value={sourceType}
               onChange={(e) => setSourceType(e.target.value)}
               aria-label="Filter by source type"
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none"
+              className="min-w-[calc(50%-0.25rem)] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:min-w-0 sm:flex-none"
             >
               <option value="">Source</option>
               <option value="COMMUNITY">Community</option>
@@ -350,7 +350,7 @@ export function DiscoveryWorkspace({
 
           {readyProjects.length > 0 && (
             <section className="flex flex-col gap-3">
-              <div className="flex items-baseline justify-between">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <h2 className="text-sm font-semibold uppercase tracking-wider text-emerald-700">
                   Ready to Build ({readyProjects.length})
                 </h2>
@@ -366,7 +366,7 @@ export function DiscoveryWorkspace({
 
           {almostProjects.length > 0 && (
             <section className="flex flex-col gap-3">
-              <div className="flex items-baseline justify-between">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-700">
                   Almost There ({almostProjects.length})
                 </h2>

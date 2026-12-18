@@ -99,11 +99,11 @@ async function ProjectDetailContent({
     : [];
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+    <main className="mx-auto max-w-5xl px-4 pb-24 pt-6 sm:px-6 sm:pb-12 lg:px-8">
         <BackButton fallbackHref="/discover" className="mb-5" />
 
         {/* Project Header Card */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="max-w-3xl">
               <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
@@ -308,7 +308,7 @@ async function ProjectDetailContent({
                   </h2>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
+                  <table className="w-full min-w-[540px] text-left text-sm">
                     <thead className="border-b border-slate-200 bg-slate-50/50 text-xs uppercase tracking-wider text-slate-500">
                       <tr>
                         <th className="px-4 py-2.5">Module / Sensor</th>
@@ -350,7 +350,7 @@ async function ProjectDetailContent({
 
             {/* Markdown Guide */}
             {project.markdownGuide && (
-              <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+              <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
                 <div className="mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
                   <BookOpen className="h-4 w-4 text-brand-600" />
                   <h2 className="text-base font-bold text-slate-900">Build Guide</h2>

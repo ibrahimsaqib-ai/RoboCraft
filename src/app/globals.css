@@ -89,6 +89,7 @@ body {
 .app-shell {
   position: relative;
   isolation: isolate;
+  overflow-x: clip;
   background-color: var(--background);
   --glow-a: rgb(225 6 0 / 0.09);
   --glow-b: rgb(160 160 160 / 0.28);

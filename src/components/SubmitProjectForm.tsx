@@ -333,7 +333,7 @@ export function SubmitProjectForm({
             ? "A moderator will check your changes. You'll get an email as soon as it's approved or if anything else needs fixing."
             : "Your project is now waiting for a moderator. You'll get an email once it's approved and live, or if anything needs fixing first."}
         </p>
-        <div className="mt-6 flex justify-center gap-3">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/my-projects"
             className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
@@ -400,7 +400,7 @@ export function SubmitProjectForm({
 
       {/* Admin: source type + curated link + cover image */}
       {admin && (
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+        <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
           <h2 className="text-base font-bold text-slate-900">Project type</h2>
           <p className="text-xs text-slate-500">
             Curated links to a guide on another site. Native holds the full build (BOM, schematic,
@@ -475,7 +475,7 @@ export function SubmitProjectForm({
       )}
 
       {/* Basic Info */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
         <h2 className="text-base font-bold text-slate-900">1. Project Overview</h2>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
@@ -570,7 +570,7 @@ export function SubmitProjectForm({
       </section>
 
       {/* Canonical BOM Picker */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-slate-900">
@@ -692,7 +692,7 @@ export function SubmitProjectForm({
       </section>
 
       {/* Schematic & Links */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
         <h2 className="text-base font-bold text-slate-900">
           3. Schematic & External Links
         </h2>
@@ -764,7 +764,7 @@ export function SubmitProjectForm({
       </section>
 
       {/* Pinout Table Builder */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-slate-900">
             4. Pinout Wiring Table
@@ -784,9 +784,12 @@ export function SubmitProjectForm({
           </button>
         </div>
 
-        <div className="mt-3 flex flex-col gap-2">
+        <div className="mt-3 flex flex-col gap-3 sm:gap-2">
           {pinouts.map((row, idx) => (
-            <div key={idx} className="grid grid-cols-1 gap-2 sm:grid-cols-12">
+            <div
+              key={idx}
+              className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-slate-50/60 p-3 sm:grid-cols-12 sm:border-0 sm:bg-transparent sm:p-0"
+            >
               <input
                 type="text"
                 placeholder="Module (e.g. HC-SR04)"
@@ -855,7 +858,7 @@ export function SubmitProjectForm({
       </section>
 
       {/* Power & Safety */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
         <h2 className="text-base font-bold text-slate-900">5. Power &amp; Safety</h2>
         <p className="text-xs text-slate-500">
           Tell builders exactly how to power this safely. Shown in a card at the top of your
@@ -925,7 +928,7 @@ export function SubmitProjectForm({
       </section>
 
       {/* Firmware */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
         <h2 className="text-base font-bold text-slate-900">6. Firmware</h2>
         <p className="text-xs text-slate-500">
           Optional. Paste the complete sketch so builders can copy it in one click.
@@ -980,8 +983,8 @@ export function SubmitProjectForm({
       </section>
 
       {/* Markdown Guide */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-        <div className="flex items-center justify-between">
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-bold text-slate-900">
             7. Build Guide (Markdown){isCurated ? "" : " *"}
           </h2>
@@ -1026,7 +1029,7 @@ export function SubmitProjectForm({
         <button
           type="submit"
           disabled={submitting || !isAuthenticated}
-          className="rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           {submitting
             ? "Saving..."

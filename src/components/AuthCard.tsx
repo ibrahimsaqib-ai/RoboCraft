@@ -18,7 +18,7 @@ export function AuthCard({
       <div className="mb-4 w-full max-w-md">
         <BackButton fallbackHref="/" />
       </div>
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <Link href="/" aria-label="RoboCraft home" className="mb-6 inline-flex">
           <BrandLogo size={36} wordmarkClassName="text-lg" />
         </Link>

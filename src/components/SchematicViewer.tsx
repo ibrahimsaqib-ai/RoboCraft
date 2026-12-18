@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useState, type PointerEvent } from "react";
 import { FileText, Maximize2, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 
 interface SchematicViewerProps {
@@ -38,12 +38,13 @@ export function SchematicViewer({
     setOffset({ x: 0, y: 0 });
   };
 
-  const handleMouseDown = (e: MouseEvent<HTMLDivElement>) => {
+  const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
     setDragging(true);
     setDragStart({ x: e.clientX - offset.x, y: e.clientY - offset.y });
   };
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
     if (!dragging) return;
     setOffset({
       x: e.clientX - dragStart.x,
@@ -51,7 +52,7 @@ export function SchematicViewer({
     });
   };
 
-  const handleMouseUp = () => {
+  const handlePointerUp = () => {
     setDragging(false);
   };
 
@@ -112,15 +113,15 @@ export function SchematicViewer({
         <iframe
           src={schematicUrl}
           title={`${projectTitle} schematic PDF`}
-          className="h-[460px] w-full bg-slate-100"
+          className="h-[340px] w-full bg-slate-100 sm:h-[460px]"
         />
       ) : (
         <div
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
-          className={`relative flex h-[420px] w-full select-none items-center justify-center overflow-hidden bg-slate-100 ${
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          className={`relative flex h-[280px] w-full touch-none select-none items-center justify-center overflow-hidden bg-slate-100 sm:h-[380px] lg:h-[420px] ${
             dragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >

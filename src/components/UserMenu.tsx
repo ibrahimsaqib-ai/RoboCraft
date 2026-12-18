@@ -52,7 +52,7 @@ export function UserMenu({ user }: { user: UserMenuUser }) {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 z-40 mt-2 w-60 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
+          className="absolute right-0 z-40 mt-2 w-60 max-w-[calc(100vw-1.5rem)] rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
         >
           <div className="border-b border-slate-100 px-3 pb-2.5 pt-1.5">
             <p className="truncate text-sm font-semibold text-ink">

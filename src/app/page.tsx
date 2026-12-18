@@ -80,13 +80,13 @@ export default function LandingPage() {
       <main>
         {/* Hero */}
         <section className="overflow-x-clip border-b border-slate-200/60">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-24">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:py-24">
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
                 Component-first project discovery
               </span>
-              <h1 className="mt-5 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+              <h1 className="mt-5 text-3xl font-bold tracking-tight text-ink sm:text-5xl">
                 Build real hardware with{" "}
                 <span className="bg-linear-to-r from-brand-700 via-brand-600 to-brand-500 bg-clip-text text-transparent">
                   the parts already on your desk.
@@ -133,7 +133,7 @@ export default function LandingPage() {
             <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-700">
               How it works
             </h2>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-ink">
+            <p className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               From a drawer of parts to a finished build
             </p>
           </div>
@@ -167,7 +167,7 @@ export default function LandingPage() {
                 <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-700">
                   Featured domains
                 </h2>
-                <p className="mt-2 text-3xl font-bold tracking-tight text-ink">
+                <p className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
                   Pick a direction, or let your parts decide
                 </p>
               </div>
@@ -209,7 +209,7 @@ export default function LandingPage() {
             <h2 className="text-sm font-semibold uppercase tracking-wider text-brand-700">
               Free for everyone
             </h2>
-            <p className="mt-2 text-3xl font-bold tracking-tight text-ink">
+            <p className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               Explore freely. Sign up when you&apos;re ready to build in public.
             </p>
           </div>
@@ -265,13 +265,13 @@ export default function LandingPage() {
 
         {/* Closing CTA */}
         <section className="px-4 pb-16 sm:px-6 lg:px-8 lg:pb-20">
-          <div className="theme-fixed relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl bg-linear-to-br from-ink via-slate-900 to-brand-950 p-8 shadow-xl shadow-brand-900/25 sm:flex-row sm:items-center sm:p-10">
+          <div className="theme-fixed relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl bg-linear-to-br from-ink via-slate-900 to-brand-950 p-6 shadow-xl shadow-brand-900/25 sm:flex-row sm:items-center sm:p-10">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.08)_1px,transparent_0)] bg-size-[22px_22px]"
             />
             <div className="relative">
-              <p className="text-2xl font-bold tracking-tight text-white">
+              <p className="text-xl font-bold tracking-tight text-white sm:text-2xl">
                 Your next build is already on your desk.
               </p>
               <p className="mt-1.5 text-sm text-slate-300">
@@ -280,7 +280,7 @@ export default function LandingPage() {
             </div>
             <Link
               href="/discover"
-              className="relative inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition-all hover:-translate-y-0.5 hover:bg-brand-700"
+              className="relative inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition-all hover:-translate-y-0.5 hover:bg-brand-700 sm:w-auto"
             >
               <Search className="h-4 w-4" />
               Find my projects
@@ -322,7 +322,7 @@ function WorkflowPreview() {
 
   return (
     <div aria-hidden className="relative">
-      <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-[radial-gradient(circle_at_30%_20%,rgb(225_6_0/0.13),transparent_60%),radial-gradient(circle_at_85%_85%,rgb(160_160_160/0.3),transparent_55%)] blur-xl" />
+      <div className="absolute -inset-2 -z-10 rounded-[2.5rem] bg-[radial-gradient(circle_at_30%_20%,rgb(225_6_0/0.13),transparent_60%),radial-gradient(circle_at_85%_85%,rgb(160_160_160/0.3),transparent_55%)] blur-xl sm:-inset-6" />
       <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl ring-1 ring-white/60">
         <div className="flex items-center gap-2 border-b border-slate-100 bg-slate-50 px-4 py-2.5">
           <BrandMark size={18} />

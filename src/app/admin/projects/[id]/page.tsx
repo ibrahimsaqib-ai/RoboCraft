@@ -161,7 +161,7 @@ async function ReviewContent({ params }: { params: Promise<{ id: string }> }) {
         </section>
 
         <Section title={`Bill of materials (${project.components.length})`}>
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[520px] text-left text-sm">
             <thead className="text-xs uppercase tracking-wide text-slate-500">
               <tr>
                 <th className="px-4 py-2 font-semibold">Component</th>
@@ -199,7 +199,7 @@ async function ReviewContent({ params }: { params: Promise<{ id: string }> }) {
           {pinouts.length === 0 ? (
             <p className="px-4 py-3 text-sm text-amber-700">No pinout table was given.</p>
           ) : (
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[520px] text-left text-sm">
               <thead className="text-xs uppercase tracking-wide text-slate-500">
                 <tr>
                   <th className="px-4 py-2 font-semibold">Module</th>
@@ -246,7 +246,7 @@ async function ReviewContent({ params }: { params: Promise<{ id: string }> }) {
           <Section title="Links">
             <ul className="divide-y divide-slate-100">
               {links.map((link) => (
-                <li key={link.label} className="flex items-center justify-between gap-3 px-4 py-2.5 text-sm">
+                <li key={link.label} className="flex flex-col items-start justify-between gap-1 px-4 py-2.5 text-sm sm:flex-row sm:items-center sm:gap-3">
                   <span className="text-slate-500">{link.label}</span>
                   <a
                     href={link.url}

@@ -9,7 +9,7 @@ export function SignInGate({ icon, title, body, next }: { icon: ReactNode; title
       <div className="mx-auto flex justify-center text-slate-300">{icon}</div>
       <h2 className="mt-3 text-lg font-bold text-slate-900">{title}</h2>
       <p className="mt-1 text-sm text-slate-600">{body}</p>
-      <div className="mt-5 flex justify-center gap-2">
+      <div className="mt-5 flex flex-wrap justify-center gap-2">
         <Link
           href={`/login?next=${nextParam}`}
           className="inline-flex rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-white hover:bg-ink-hover"

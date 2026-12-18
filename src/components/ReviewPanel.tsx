@@ -158,13 +158,13 @@ export function ReviewPanel({ projectId, checks }: { projectId: string; checks: 
           placeholder="e.g. The schematic is missing the motor driver wiring, and the code doesn't match the pinout (TRIG is on D9, not D7)."
           className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-slate-400 focus:ring-2 focus:ring-slate-200"
         />
-        <div className="mt-2 flex items-center justify-between gap-3">
+        <div className="mt-2 flex flex-col items-stretch justify-between gap-2 sm:flex-row sm:items-center sm:gap-3">
           <span className="text-[11px] text-slate-400">Press Enter to send. Hold Shift and press Enter for a new line.</span>
           <button
             type="button"
             onClick={() => void decide("REJECTED")}
             disabled={!noteReady || busy !== null}
-            className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {busy === "REJECTED" ? <Loader2 className="h-4 w-4 animate-spin" /> : <XCircle className="h-4 w-4" />}
             Reject

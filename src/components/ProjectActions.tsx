@@ -72,6 +72,6 @@ export function ProjectActionsPlaceholder({ showVerify }: { showVerify: boolean 
 
 function ActionsLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-end">{children}</div>
+    <div className="flex shrink-0 flex-row flex-wrap items-center gap-2 sm:flex-col sm:items-end">{children}</div>
   );
 }

@@ -48,7 +48,7 @@ async function BookmarksContent({
         <p className="mt-1 text-sm text-slate-600">
           Save robotics and embedded projects to revisit later.
         </p>
-        <div className="mt-5 flex justify-center gap-2">
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link
             href="/login?next=/bookmarks"
             className="inline-flex rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-white hover:bg-ink-hover"

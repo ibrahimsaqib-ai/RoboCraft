@@ -28,7 +28,7 @@ export function PowerSafetyCard({
 
   return (
     <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
-      <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
         <Zap className="h-4 w-4 text-brand-600" />
         <h2 className="text-sm font-bold text-ink">Power &amp; Safety</h2>
         <span className="ml-auto text-[11px] text-slate-500">Read before powering on</span>

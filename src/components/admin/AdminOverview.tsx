@@ -21,7 +21,7 @@ export function AdminOverview({ stats }: { stats: AdminStats }) {
       {needsAttention > 0 && (
         <Link
           href="/admin?tab=queue"
-          className="flex items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm transition-colors hover:border-amber-300"
+          className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm transition-colors hover:border-amber-300 sm:flex-row sm:items-center"
         >
           <span className="font-semibold text-amber-900">
             {totals.pendingProjects} project{totals.pendingProjects === 1 ? "" : "s"} and{" "}
@@ -147,7 +147,7 @@ function DomainBars({ stats }: { stats: AdminStats }) {
         const hue = DOMAIN_HUES[i % DOMAIN_HUES.length];
         return (
           <li key={d.domain} className="flex items-center gap-3 text-sm">
-            <span className="flex w-32 shrink-0 items-center gap-2 truncate text-slate-600">
+            <span className="flex w-24 shrink-0 items-center gap-2 truncate text-slate-600 sm:w-32">
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: hue }} />
               {d.label}
             </span>

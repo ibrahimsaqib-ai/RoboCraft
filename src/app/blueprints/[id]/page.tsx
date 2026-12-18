@@ -34,7 +34,7 @@ export default function BlueprintPage({ params }: { params: Promise<{ id: string
   return (
     <div className="app-shell min-h-screen text-slate-900">
       <Navbar />
-      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-5xl px-4 pb-24 pt-6 sm:px-6 sm:pb-12 lg:px-8">
         <BackButton fallbackHref="/discover" className="mb-5" />
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl border border-slate-200 bg-white" />}>
           <BlueprintContent params={params} />
@@ -75,7 +75,7 @@ async function BlueprintContent({ params }: { params: Promise<{ id: string }> })
         </div>
       </div>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2.5 py-0.5 font-semibold text-violet-700">
             <Sparkles className="h-3.5 w-3.5" />
@@ -145,7 +145,7 @@ async function BlueprintContent({ params }: { params: Promise<{ id: string }> })
           <h2 className="text-sm font-bold text-slate-900">Pinout Wiring Table</h2>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[540px] text-left text-sm">
             <thead className="border-b border-slate-200 bg-slate-50/50 text-xs uppercase tracking-wider text-slate-500">
               <tr>
                 <th className="px-4 py-2.5">Module / Sensor</th>
@@ -170,7 +170,7 @@ async function BlueprintContent({ params }: { params: Promise<{ id: string }> })
 
       <CodeBlock code={bp.codeSnippet} language={bp.codeLanguage} libraries={bp.requiredLibraries} />
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
         <SafeMarkdown content={bp.markdownGuide} />
       </section>
 
