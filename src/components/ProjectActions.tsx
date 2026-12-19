@@ -14,14 +14,20 @@ export async function ProjectActions({
   slug,
   projectTitle,
   showVerify,
+  authorId,
   verificationsCount,
 }: {
   slug: string;
   projectTitle: string;
   showVerify: boolean;
+  authorId: string | null;
   verificationsCount: number;
 }) {
   const user = await getCurrentUser();
+
+  // Only the user who built (authored) this project may verify it.
+  const canVerify =
+    showVerify && Boolean(user && authorId && user.id === authorId);
 
   let bookmarked = false;
   let verified = false;
@@ -32,7 +38,7 @@ export async function ProjectActions({
           where: { userId: user.id, project: { slug } },
           select: { id: true },
         }),
-        showVerify
+        canVerify
           ? prisma.buildVerification.findFirst({
               where: { userId: user.id, project: { slug } },
               select: { id: true },
@@ -49,7 +55,7 @@ export async function ProjectActions({
   return (
     <ActionsLayout>
       <BookmarkButton slug={slug} initialBookmarked={bookmarked} />
-      {showVerify && (
+      {canVerify && (
         <BuildVerifyButton
           slug={slug}
           initialCount={verificationsCount}

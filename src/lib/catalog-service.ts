@@ -341,6 +341,7 @@ export async function getProjectBySlug(slug: string) {
           requiredLibraries: project.requiredLibraries,
           tags: project.tags,
           createdAt: project.createdAt,
+          authorId: project.authorId,
           author: project.author,
           buildVerificationsCount: project._count.verifications,
           bom: project.components.map((pc) => toBomEntry(pc.component, pc)),
@@ -387,6 +388,7 @@ export async function getProjectBySlug(slug: string) {
       requiredLibraries: seed.requiredLibraries ?? [],
       tags: seed.tags,
       createdAt: "2026-11-24T00:00:00.000Z",
+      authorId: null,
       author: {
         username: "robocraft-curator",
         name: "RoboCraft Curators",

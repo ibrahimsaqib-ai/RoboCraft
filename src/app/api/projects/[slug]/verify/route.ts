@@ -17,11 +17,20 @@ export async function POST(
   const { slug } = await context.params;
   const project = await prisma.project.findUnique({
     where: { slug },
-    select: { id: true, status: true },
+    select: { id: true, status: true, authorId: true },
   });
 
   if (!project || project.status !== "APPROVED") {
     return NextResponse.json({ error: "Project not found." }, { status: 404 });
+  }
+
+  // Only the user who built (authored) this project can verify it. Curated
+  // projects we saved ourselves have no author, so no one can verify them.
+  if (!project.authorId || project.authorId !== user.id) {
+    return NextResponse.json(
+      { error: "Only the builder of this project can verify it." },
+      { status: 403 }
+    );
   }
 
   const existing = await prisma.buildVerification.findUnique({

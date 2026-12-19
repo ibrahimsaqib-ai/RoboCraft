@@ -157,6 +157,7 @@ async function ProjectDetailContent({
                 slug={project.slug}
                 projectTitle={project.title}
                 showVerify={!isCurated}
+                authorId={project.authorId}
                 verificationsCount={project.buildVerificationsCount}
               />
             </Suspense>
