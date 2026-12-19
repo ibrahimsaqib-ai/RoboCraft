@@ -158,7 +158,6 @@ async function ProjectDetailContent({
                 projectTitle={project.title}
                 showVerify={!isCurated}
                 authorId={project.authorId}
-                verificationsCount={project.buildVerificationsCount}
               />
             </Suspense>
           </div>

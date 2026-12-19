@@ -189,6 +189,11 @@ export function AuthForm({ mode, providers }: { mode: Mode; providers: Provider[
           We sent a confirmation link to <strong>{confirmationSentTo}</strong>. Open it
           to activate your account and claim <strong>@{username}</strong>.
         </p>
+        <p className="mt-2 text-xs text-slate-500">
+          Can&apos;t find it? Please check both your inbox and your spam or junk
+          folder, as the email can sometimes land there. It may take a minute or
+          two to arrive.
+        </p>
       </div>
     );
   }

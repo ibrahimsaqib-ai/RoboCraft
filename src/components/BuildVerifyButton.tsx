@@ -1,43 +1,49 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, X } from "lucide-react";
 
 interface BuildVerifyButtonProps {
   slug: string;
-  initialCount: number;
   initialVerified: boolean;
 }
 
+// Shown to the author before they verify. Agreeing records the declaration
+// (one dated BuildVerification row per author + project) so there is proof of
+// who claimed the project as their own original work.
+const DECLARATION =
+  "I confirm that this project is my own original work and was not copied from any other source. I understand I am solely responsible for this claim.";
+
 export function BuildVerifyButton({
   slug,
-  initialCount,
   initialVerified,
 }: BuildVerifyButtonProps) {
-  const [count, setCount] = useState(initialCount);
   const [verified, setVerified] = useState(initialVerified);
   const [loading, setLoading] = useState(false);
-  const [needsLogin, setNeedsLogin] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
 
-  const handleClick = async () => {
+  const submit = async () => {
     setLoading(true);
-    setNeedsLogin(false);
     try {
       const res = await fetch(`/api/projects/${slug}/verify`, {
         method: "POST",
       });
-      if (res.status === 401) {
-        setNeedsLogin(true);
-        return;
-      }
       if (res.ok) {
-        const data = (await res.json()) as { verified: boolean; count: number };
+        const data = (await res.json()) as { verified: boolean };
         setVerified(data.verified);
-        setCount(data.count);
       }
     } finally {
       setLoading(false);
+      setShowConfirm(false);
+    }
+  };
+
+  const handleClick = () => {
+    if (verified) {
+      // Toggling off removes the declaration, so no confirmation gate.
+      submit();
+    } else {
+      setShowConfirm(true);
     }
   };
 
@@ -47,6 +53,11 @@ export function BuildVerifyButton({
         type="button"
         disabled={loading}
         onClick={handleClick}
+        title={
+          verified
+            ? "You declared this as your own original work. Click to remove."
+            : "Confirm you built this project yourself."
+        }
         className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors ${
           verified
             ? "border-emerald-600 bg-emerald-600 text-white"
@@ -56,34 +67,51 @@ export function BuildVerifyButton({
         <ShieldCheck
           className={`h-4 w-4 ${verified ? "text-white" : "text-emerald-600"}`}
         />
-        <span>{verified ? "Verified Build" : "I Built This"}</span>
-        <span
-          className={`rounded-md px-2 py-0.5 font-mono text-xs shadow-2xs ${
-            verified
-              ? "bg-emerald-700 text-white"
-              : "bg-white text-emerald-700"
-          }`}
-        >
-          {count}
-        </span>
+        <span>{verified ? "Verified Original Build" : "Verify My Build"}</span>
       </button>
-      {needsLogin && (
-        <p className="text-right text-xs text-slate-600">
-          <Link
-            href={`/login?next=${encodeURIComponent(`/projects/${slug}`)}`}
-            className="font-semibold text-brand-700 underline"
-          >
-            Sign in
-          </Link>{" "}
-          or{" "}
-          <Link
-            href={`/signup?next=${encodeURIComponent(`/projects/${slug}`)}`}
-            className="font-semibold text-brand-700 underline"
-          >
-            create a free account
-          </Link>{" "}
-          to record your build.
-        </p>
+
+      {showConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 text-left shadow-xl">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-5 w-5 text-emerald-600" />
+                <h2 className="text-base font-bold text-slate-900">
+                  Verify your build
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowConfirm(false)}
+                aria-label="Close"
+                className="text-slate-400 transition-colors hover:text-slate-600"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              {DECLARATION}
+            </p>
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowConfirm(false)}
+                disabled={loading}
+                className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:opacity-60"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={submit}
+                disabled={loading}
+                className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
+              >
+                {loading ? "Saving..." : "I Agree & Verify"}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

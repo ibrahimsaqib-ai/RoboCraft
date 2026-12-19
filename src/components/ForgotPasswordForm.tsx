@@ -59,6 +59,10 @@ export function ForgotPasswordForm() {
             If an account exists for <strong>{sentTo}</strong>, a password-reset link is on its
             way. Open it on this device to set a new password.
           </p>
+          <p className="mt-2 text-xs text-slate-500">
+            Can&apos;t find it? Please check both your inbox and your spam or junk
+            folder, as the email can sometimes land there.
+          </p>
         </div>
         <p className="text-center text-xs text-slate-600">
           Didn&apos;t get it?{" "}
