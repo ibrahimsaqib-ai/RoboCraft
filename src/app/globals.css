@@ -125,6 +125,34 @@ body {
   );
 }
 
+/*
+ * Stop mobile browsers from zooming the page in on input focus.
+ *
+ * iOS Safari (and some Android browsers) zoom the whole page in whenever a
+ * focused text field has a font-size below 16px, and keep that zoom after the
+ * keyboard closes and across navigation, so the user is stuck zoomed in until
+ * they pinch out by hand. Forcing every text field to 16px on touch devices
+ * removes that trigger, so opening the keyboard never changes the zoom, on any
+ * page or tab. Desktop (fine pointer) keeps the original sizes.
+ */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* iPadOS with an external trackpad/keyboard can report pointer: fine while
+   still running iOS WebKit's <16px focus auto-zoom when tapped. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 /* ------------------------------------------------------------------------
  * Dark theme
  *

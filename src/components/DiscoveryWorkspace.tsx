@@ -263,7 +263,7 @@ export function DiscoveryWorkspace({
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value)}
               aria-label="Filter by difficulty"
-              className="min-w-[calc(50%-0.25rem)] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:min-w-0 sm:flex-none"
+              className="min-w-0 grow basis-[calc(50%-0.25rem)] rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:grow-0 sm:basis-auto"
             >
               <option value="">Difficulty</option>
               <option value="BEGINNER">Beginner</option>
@@ -275,7 +275,7 @@ export function DiscoveryWorkspace({
               value={buildTime}
               onChange={(e) => setBuildTime(e.target.value)}
               aria-label="Filter by build time"
-              className="min-w-[calc(50%-0.25rem)] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:min-w-0 sm:flex-none"
+              className="min-w-0 grow basis-[calc(50%-0.25rem)] rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:grow-0 sm:basis-auto"
             >
               <option value="">Timeframe</option>
               <option value="WEEKEND">Weekend</option>
@@ -287,7 +287,7 @@ export function DiscoveryWorkspace({
               value={domain}
               onChange={(e) => setDomain(e.target.value)}
               aria-label="Filter by domain"
-              className="min-w-[calc(50%-0.25rem)] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:min-w-0 sm:flex-none"
+              className="min-w-0 grow basis-[calc(50%-0.25rem)] rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:grow-0 sm:basis-auto"
             >
               <option value="">Domain</option>
               <option value="ROBOTICS">Robotics</option>
@@ -302,7 +302,7 @@ export function DiscoveryWorkspace({
               value={sourceType}
               onChange={(e) => setSourceType(e.target.value)}
               aria-label="Filter by source type"
-              className="min-w-[calc(50%-0.25rem)] flex-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:min-w-0 sm:flex-none"
+              className="min-w-0 grow basis-[calc(50%-0.25rem)] rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 focus:border-slate-400 focus:outline-none sm:grow-0 sm:basis-auto"
             >
               <option value="">Source</option>
               <option value="COMMUNITY">Community</option>
