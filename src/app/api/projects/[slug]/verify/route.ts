@@ -49,9 +49,5 @@ export async function POST(
     verified = true;
   }
 
-  const count = await prisma.buildVerification.count({
-    where: { projectId: project.id },
-  });
-
-  return NextResponse.json({ verified, count });
+  return NextResponse.json({ verified });
 }
